@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="900" height="330" fill="#fff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">Resin mold workflow (V4)</text>
+
+  <!-- row 1 -->
+  <g fill="#eaf2fb" stroke="#4a7fb5" stroke-width="1.5">
+    <rect x="30"  y="60" width="150" height="70" rx="8"/>
+    <rect x="240" y="60" width="150" height="70" rx="8"/>
+    <rect x="450" y="60" width="150" height="70" rx="8"/>
+    <rect x="660" y="60" width="150" height="70" rx="8"/>
+  </g>
+  <g font-size="14" fill="#222" text-anchor="middle">
+    <text x="105" y="88">1. Model</text><text x="105" y="108" font-size="12" fill="#555">Rhino + Grasshopper</text>
+    <text x="315" y="88">2. Prepare</text><text x="315" y="108" font-size="12" fill="#555">PreForm: orient + supports</text>
+    <text x="525" y="88">3. Print</text><text x="525" y="108" font-size="12" fill="#555">Form 4, Clear V5</text>
+    <text x="735" y="88">4. Wash (5 min)</text><text x="735" y="108" font-size="12" fill="#555">remove uncured resin</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="180" y1="95" x2="236" y2="95"/>
+    <line x1="390" y1="95" x2="446" y2="95"/>
+    <line x1="600" y1="95" x2="656" y2="95"/>
+  </g>
+
+  <!-- connector down -->
+  <path d="M735 130 V165 H105 V190" fill="none" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- row 2 -->
+  <g fill="#fdf1e3" stroke="#c9822b" stroke-width="1.5">
+    <rect x="30"  y="195" width="150" height="70" rx="8"/>
+    <rect x="240" y="195" width="150" height="70" rx="8"/>
+    <rect x="450" y="195" width="150" height="70" rx="8"/>
+    <rect x="660" y="195" width="150" height="70" rx="8"/>
+  </g>
+  <g font-size="14" fill="#222" text-anchor="middle">
+    <text x="105" y="223">5. UV post-cure</text><text x="105" y="243" font-size="12" fill="#555">5 min, no heat</text>
+    <text x="315" y="223">6. Supports + sand</text><text x="315" y="243" font-size="12" fill="#555">progressively finer grit</text>
+    <text x="525" y="223">7. Shellac coat</text><text x="525" y="243" font-size="12" fill="#555">smooth mold surface</text>
+    <text x="735" y="223">8. Cast test</text><text x="735" y="243" font-size="12" fill="#555">release spray + clamp + silicone</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="180" y1="230" x2="236" y2="230"/>
+    <line x1="390" y1="230" x2="446" y2="230"/>
+    <line x1="600" y1="230" x2="656" y2="230"/>
+  </g>
+
+  <!-- feedback -->
+  <path d="M735 265 V300 H105 V285" fill="none" stroke="#b03a3a" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="420" y="318" text-anchor="middle" font-size="12" fill="#b03a3a">record defects (leak, incomplete fill, sticking, broken feature) and feed back into step 1</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Arial, Helvetica, sans-serif">
+  <rect width="900" height="400" fill="#fff"/>
+  <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">Panel connection concepts (schematic cross-sections, not to scale)</text>
+
+  <!-- ===== A magnetic ===== -->
+  <g transform="translate(20,50)">
+    <text x="140" y="0" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">A: Magnetic</text>
+    <!-- torso wall with opening -->
+    <path d="M10 40 H90 V160 H190 V40 H270 V260 H10 Z" fill="#dfe6ee" stroke="#456" stroke-width="1.5"/>
+    <!-- seating ledge label -->
+    <!-- panel -->
+    <rect x="98" y="60" width="84" height="90" fill="#f6d9a8" stroke="#a66b10" stroke-width="1.5"/>
+    <!-- magnets -->
+    <circle cx="110" cy="164" r="7" fill="#c0392b" stroke="#600" />
+    <circle cx="170" cy="164" r="7" fill="#c0392b" stroke="#600" />
+    <circle cx="110" cy="150" r="0"/>
+    <!-- pins -->
+    <rect x="136" y="150" width="8" height="20" fill="#7a8" stroke="#354"/>
+    <text x="140" y="200" text-anchor="middle" font-size="12" fill="#222">magnet pockets</text>
+    <text x="140" y="216" text-anchor="middle" font-size="12" fill="#222">+ locating pins</text>
+    <text x="140" y="232" text-anchor="middle" font-size="12" fill="#222">+ seating ledge</text>
+    <text x="140" y="290" text-anchor="middle" font-size="12" fill="#555">retention: magnetic pull</text>
+    <text x="140" y="306" text-anchor="middle" font-size="12" fill="#555">alignment: pins + ledge</text>
+  </g>
+
+  <!-- ===== B battery cover ===== -->
+  <g transform="translate(320,50)">
+    <text x="140" y="0" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">B: Battery-cover snap</text>
+    <path d="M10 40 H90 V160 H190 V40 H270 V260 H10 Z" fill="#dfe6ee" stroke="#456" stroke-width="1.5"/>
+    <rect x="98" y="60" width="84" height="90" fill="#f6d9a8" stroke="#a66b10" stroke-width="1.5"/>
+    <!-- fixed hook left -->
+    <path d="M98 100 H84 V116 H98" fill="#9bc" stroke="#235" stroke-width="1.5"/>
+    <!-- flexible latch right -->
+    <path d="M182 90 H196 V130 H188 V100 H182" fill="#9c9" stroke="#252" stroke-width="1.5"/>
+    <text x="84" y="92" text-anchor="middle" font-size="11" fill="#235">fixed hook</text>
+    <text x="214" y="82" text-anchor="middle" font-size="11" fill="#252">release latch</text>
+    <text x="140" y="200" text-anchor="middle" font-size="12" fill="#222">hook in on one side,</text>
+    <text x="140" y="216" text-anchor="middle" font-size="12" fill="#222">press down, latch locks</text>
+    <text x="140" y="290" text-anchor="middle" font-size="12" fill="#555">retention: latch engagement</text>
+    <text x="140" y="306" text-anchor="middle" font-size="12" fill="#555">release: lift flexible latch</text>
+  </g>
+
+  <!-- ===== C push snap ===== -->
+  <g transform="translate(620,50)">
+    <text x="140" y="0" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">C: Push-to-snap</text>
+    <path d="M10 40 H90 V160 H190 V40 H270 V260 H10 Z" fill="#dfe6ee" stroke="#456" stroke-width="1.5"/>
+    <rect x="98" y="60" width="84" height="90" fill="#f6d9a8" stroke="#a66b10" stroke-width="1.5"/>
+    <!-- clips on both sides -->
+    <path d="M98 96 H88 L92 112 H98" fill="#c9b" stroke="#528" stroke-width="1.5"/>
+    <path d="M182 96 H192 L188 112 H182" fill="#c9b" stroke="#528" stroke-width="1.5"/>
+    <path d="M140 30 V50" stroke="#555" stroke-width="2"/>
+    <path d="M134 44 L140 54 L146 44" fill="#555"/>
+    <text x="140" y="22" text-anchor="middle" font-size="11" fill="#555">press straight in</text>
+    <text x="140" y="200" text-anchor="middle" font-size="12" fill="#222">flexible clips on the</text>
+    <text x="140" y="216" text-anchor="middle" font-size="12" fill="#222">panel edge snap into the wall</text>
+    <text x="140" y="290" text-anchor="middle" font-size="12" fill="#555">retention: clip preload</text>
+    <text x="140" y="306" text-anchor="middle" font-size="12" fill="#555">risk: force, wear, fatigue</text>
+  </g>
+
+  <text x="450" y="385" text-anchor="middle" font-size="12" fill="#555">All three share the same panel outline and torso opening. Alignment and depth stop are independent of the retaining mechanism.</text>
+</svg>
