@@ -96,7 +96,7 @@ The versions below describe **physical design iterations**, not software release
 - [Resin mold notes](docs/RESIN_MOLD_NOTES.md) — V4 resin printing, post-processing, coating, and casting observations (中文).
 - [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) — V5 magnetic vs. battery-cover snap vs. push-to-snap comparison plan (中文).
 
-![Panel connection concepts](assets/diagrams/connection_concepts.svg)
+![Panel connection concepts|700](assets/diagrams/connection_concepts.svg)
 
 ## Current CAD and fabrication workflow
 
