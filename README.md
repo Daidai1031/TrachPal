@@ -1,7 +1,6 @@
 # TrachPal
 
-**A modular, parametric pediatric tracheostomy and feeding-tube caregiver training kit**  
-*Prototype development · Digital fabrication · Work in progress*
+**A modular, parametric pediatric tracheostomy and feeding-tube caregiver training kit**
 
 ## Overview
 
@@ -91,6 +90,13 @@ The versions below describe **physical design iterations**, not software release
 **Shared requirements:** The panel perimeter and torso opening must match; the panel must not sink or leave a pronounced upper gap; alignment and depth stops must be independent of the retaining mechanism.
 
 **Known modeling blocker:** The V1 magnetic Grasshopper definition currently reports errors when constructing the locating-pin mesh patch (`patch boundary too close to the feature`). The test parts are **not yet print-ready**. The error must be fixed, and closed meshes, socket alignment, assembly clearance, and flush seating must be checked in Rhino before printing.
+
+## Detailed notes
+
+- [Resin mold notes](docs/RESIN_MOLD_NOTES.md) — V4 resin printing, post-processing, coating, and casting observations (中文).
+- [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) — V5 magnetic vs. battery-cover snap vs. push-to-snap comparison plan (中文).
+
+![Panel connection concepts](assets/diagrams/connection_concepts.svg)
 
 ## Current CAD and fabrication workflow
 
