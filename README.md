@@ -34,6 +34,9 @@ The versions below describe **physical design iterations**, not software release
 
 **Lesson:** A controlled filling path and stronger, repeatable mold assembly are essential.
 
+![V1: PLA mold halves, a failed cast, and a cleaner insert](assets/v1.jpg)
+*V1: two-part mold (left), a cracked, incompletely filled cast (middle), and a cleaner insert (right).*
+
 ### V2 — Small torso test section + improved pour setup
 
 **Built:** A small cropped torso section containing a single panel, rather than printing the entire torso. A printed funnel was added to improve silicone casting. Hot glue sealed leaking seams, and rubber bands held the mold halves together.
@@ -43,6 +46,9 @@ The versions below describe **physical design iterations**, not software release
 - The design had not yet established a reliable method for swapping inserts of different configurations or sizes.
 
 **Lesson:** The funnel needs a positive attachment mechanism, and the training insert should be replaceable.
+
+![V2: printed funnel, mold halves, and a cast insert on a torso section](assets/v2.jpg)
+*V2: printed funnel, mold halves, and a cast insert on a cropped torso section.*
 
 ### V3 — Modular panels + magnetic attachment
 
@@ -56,6 +62,9 @@ The versions below describe **physical design iterations**, not software release
 - Mold identification became cumbersome; sizes were marked in pencil across many physical parts.
 
 **Lesson:** Retention, positive alignment, mold release, and version identification need to be designed into the system rather than improvised during assembly.
+
+![V3: funnel with collar, mold halves, torso test frame, and cast insert](assets/v3.jpg)
+*V3: funnel, mold halves, torso test frame with magnet holes, and a cast insert on its panel.*
 
 ### V4 — Resin molds, locking funnel, G-tube module, and full torso trial
 
@@ -77,26 +86,31 @@ The versions below describe **physical design iterations**, not software release
 
 **Design consideration:** The torso can be assembled by the fabrication/clinical team; caregivers should not need to assemble the torso themselves. Different split and joining strategies may be needed for different configurations.
 
+![V4: full torso printed in two sections with trach and G-tube panels](assets/v4_torso.jpg)
+*V4: first full-torso print, split into two sections, with a neck (trach) panel and a G-tube panel.*
+
 ### V5 — Connection-method comparison + GitHub workflow (current)
 
-**Current focus:** Use the successful *small torso section + panel* test scale to compare three connections before reprinting a complete torso.
+**Current focus:** Use the successful *small torso section + panel* test scale to compare three panel connections before reprinting a complete torso. V1–V3 below are the names of the **connection test variants** (matching the CAD files), not the physical prototype generations above.
 
 | Test | Connection concept | Main evaluation questions |
 | --- | --- | --- |
-| **A — Magnetic** | Round magnet pockets + locating pins + seating ledge | Does the panel stay flush and resist tube insertion/removal without slipping or detaching? |
-| **B — Battery-cover snap** | Fixed hooks on one side + releasable flexible latch on the other | Can it be assembled and released reliably without broken clips? |
-| **C — Push-to-snap** | Direct-press flexible clips | Can it be installed repeatedly without excessive force or loss of retention? |
+| **V1 — Magnetic + alignment pins** | Four magnet pockets, two locating pins, seating ledge (a variant stacks more magnets on the torso side) | Does the panel stay flush and resist tube insertion/removal? Early test: magnet pull was too weak. |
+| **V2 — Battery-cover snap fit** | Two fixed hooks on one side and a flexible release arm on the other (straight cantilever and inverted-U clip variants) | Can it be assembled and released reliably without broken clips? |
+| **V3 — Slide lock + magnets** | Four mushroom-head pins on the panel enter keyhole slots in the torso, then slide 2.4 mm to lock; magnets assist | Does it lock firmly, release by sliding back, and avoid visible gaps or thin-wall failures? |
 
 **Shared requirements:** The panel perimeter and torso opening must match; the panel must not sink or leave a pronounced upper gap; alignment and depth stops must be independent of the retaining mechanism.
 
-**Known modeling blocker:** The V1 magnetic Grasshopper definition currently reports errors when constructing the locating-pin mesh patch (`patch boundary too close to the feature`). The test parts are **not yet print-ready**. The error must be fixed, and closed meshes, socket alignment, assembly clearance, and flush seating must be checked in Rhino before printing.
+**Design question — who needs to remove the panel?** Clinicians/trainers may swap panels often and need a quick, repeatable release. Caregivers usually do not swap and benefit more from a stable, hard-to-dislodge fit. These may end up as two configurations rather than one mechanism (see [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md), section 1.1). This is a hypothesis to confirm with clinical collaborators.
+
+![Panel connection tests: V1 magnetic, V2 snap fit, V3 slide lock](assets/diagrams/connection_concepts.svg)
+
+**Known modeling blockers:** The V3 keyhole-slot cuts have repeatedly produced non-manifold mesh errors, and the V3 frame (48 × 48) does not yet match the V1-reinforced/V2 frame (48 × 78). The earlier V1 locating-pin patch error (`patch boundary too close to the feature`) should be re-checked in Rhino against the latest definition. No test part is **print-ready** until closed meshes, alignment, assembly clearance, and flush seating are verified in Rhino.
 
 ## Detailed notes
 
 - [Resin mold notes](docs/RESIN_MOLD_NOTES.md) — V4 resin printing, post-processing, coating, and casting observations (中文).
-- [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) — V5 magnetic vs. battery-cover snap vs. push-to-snap comparison plan (中文).
-
-![Panel connection concepts|700](assets/diagrams/connection_concepts.svg)
+- [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) — V1 magnetic vs. V2 battery-cover snap vs. V3 slide-lock comparison plan (中文).
 
 ## Current CAD and fabrication workflow
 
@@ -136,9 +150,9 @@ The tree describes the **intended layout**; some files may still be in the repos
 
 ## Development priorities
 
-- [ ] Resolve the locating-pin mesh-patch errors in the magnetic-panel test definition.
+- [ ] Resolve the V3 keyhole-slot mesh errors and re-check the V1 locating-pin patch in Rhino.
 - [ ] Verify a closed, printable torso test section and matching flush panel, with no vertical sinking.
-- [ ] Print and evaluate magnetic, battery-cover snap, and push-to-snap variants under the same test conditions.
+- [ ] Print and evaluate the V1 magnetic, V2 snap-fit, and V3 slide-lock variants under the same test conditions.
 - [ ] Measure assembly force, resistance to dislodging, repeated-use wear, visible gaps, and part failures.
 - [ ] Strengthen the funnel twist-lock and confirm that it can stay attached during silicone pouring.
 - [ ] Improve resin mold demolding and document a repeatable release/coating/clamping process.

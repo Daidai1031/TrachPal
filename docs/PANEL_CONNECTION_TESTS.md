@@ -168,7 +168,7 @@ CAD 版本目前分布在不同分支，以下链接指向对应文件的**实�
 - [V3 下滑卡口＋磁吸（main）](https://github.com/Daidai1031/TrachPal/blob/main/grasshopper/TrachPal_V3_SlideLock.ghx)
 - [完整 TrachPal GHX（main）](https://github.com/Daidai1031/TrachPal/blob/main/grasshopper/TrachPal_Full.ghx)
 
-已有的 V1/V2/V3 测试图片可在 [tests/test 目录](https://github.com/Daidai1031/TrachPal/tree/fix/v1-magnetic-shoulder-resolution/tests/test) 查看。**图片仅说明已有的建模/测试记录，不等于已经通过力学、打印或临床验证。** 旧的 `connection_concepts.svg` 是早期概念示意，其中第三项“直压卡扣”并不是本轮实际的 V3，不应作为最新版本说明。
+已有的 V1/V2/V3 测试图片可在 [tests/test 目录](https://github.com/Daidai1031/TrachPal/tree/fix/v1-magnetic-shoulder-resolution/tests/test) 查看。**图片仅说明已有的建模/测试记录，不等于已经通过力学、打印或临床验证。** `assets/diagrams/connection_concepts.svg` 已更新为 V1 磁吸＋定位销 / V2 电池盖卡扣 / V3 滑动锁止＋磁铁的概念示意（非按比例，未经验证）。
 
 ## 7. 下一步
 

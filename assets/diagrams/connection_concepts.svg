@@ -1,61 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Arial, Helvetica, sans-serif">
-  <rect width="900" height="400" fill="#fff"/>
-  <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">Panel connection concepts (schematic cross-sections, not to scale)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Arial, Helvetica, sans-serif">
+  <rect width="900" height="420" fill="#fff"/>
+  <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">Panel connection tests: V1 / V2 / V3 (schematic cross-sections, not to scale)</text>
 
-  <!-- ===== A magnetic ===== -->
+  <!-- ===== V1 magnetic + alignment pins ===== -->
   <g transform="translate(20,50)">
-    <text x="140" y="0" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">A: Magnetic</text>
-    <!-- torso wall with opening -->
+    <text x="140" y="0" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">V1: Magnetic + alignment pins</text>
     <path d="M10 40 H90 V160 H190 V40 H270 V260 H10 Z" fill="#dfe6ee" stroke="#456" stroke-width="1.5"/>
-    <!-- seating ledge label -->
+    <!-- seating ledge -->
+    <rect x="90" y="150" width="10" height="10" fill="#b9c6d4" stroke="#456"/>
+    <rect x="180" y="150" width="10" height="10" fill="#b9c6d4" stroke="#456"/>
     <!-- panel -->
     <rect x="98" y="60" width="84" height="90" fill="#f6d9a8" stroke="#a66b10" stroke-width="1.5"/>
-    <!-- magnets -->
-    <circle cx="110" cy="164" r="7" fill="#c0392b" stroke="#600" />
-    <circle cx="170" cy="164" r="7" fill="#c0392b" stroke="#600" />
-    <circle cx="110" cy="150" r="0"/>
-    <!-- pins -->
-    <rect x="136" y="150" width="8" height="20" fill="#7a8" stroke="#354"/>
-    <text x="140" y="200" text-anchor="middle" font-size="12" fill="#222">magnet pockets</text>
-    <text x="140" y="216" text-anchor="middle" font-size="12" fill="#222">+ locating pins</text>
-    <text x="140" y="232" text-anchor="middle" font-size="12" fill="#222">+ seating ledge</text>
-    <text x="140" y="290" text-anchor="middle" font-size="12" fill="#555">retention: magnetic pull</text>
-    <text x="140" y="306" text-anchor="middle" font-size="12" fill="#555">alignment: pins + ledge</text>
+    <!-- magnets: panel side (1) over torso side stack (3 target) -->
+    <rect x="104" y="138" width="12" height="10" fill="#c0392b" stroke="#600"/>
+    <rect x="164" y="138" width="12" height="10" fill="#c0392b" stroke="#600"/>
+    <rect x="104" y="164" width="12" height="8" fill="#c0392b" stroke="#600"/>
+    <rect x="104" y="173" width="12" height="8" fill="#c0392b" stroke="#600"/>
+    <rect x="164" y="164" width="12" height="8" fill="#c0392b" stroke="#600"/>
+    <rect x="164" y="173" width="12" height="8" fill="#c0392b" stroke="#600"/>
+    <!-- locating pin -->
+    <rect x="136" y="148" width="8" height="26" fill="#7a8" stroke="#354"/>
+    <text x="140" y="212" text-anchor="middle" font-size="12" fill="#222">4 magnet pockets (torso side</text>
+    <text x="140" y="228" text-anchor="middle" font-size="12" fill="#222">can stack more) + 2 pins + ledge</text>
+    <text x="140" y="290" text-anchor="middle" font-size="12" fill="#555">retention: magnetic pull (weak in early test)</text>
+    <text x="140" y="306" text-anchor="middle" font-size="12" fill="#555">alignment: pins; depth: seating ledge</text>
   </g>
 
-  <!-- ===== B battery cover ===== -->
+  <!-- ===== V2 battery cover ===== -->
   <g transform="translate(320,50)">
-    <text x="140" y="0" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">B: Battery-cover snap</text>
+    <text x="140" y="0" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">V2: Battery-cover snap fit</text>
     <path d="M10 40 H90 V160 H190 V40 H270 V260 H10 Z" fill="#dfe6ee" stroke="#456" stroke-width="1.5"/>
     <rect x="98" y="60" width="84" height="90" fill="#f6d9a8" stroke="#a66b10" stroke-width="1.5"/>
     <!-- fixed hook left -->
     <path d="M98 100 H84 V116 H98" fill="#9bc" stroke="#235" stroke-width="1.5"/>
-    <!-- flexible latch right -->
+    <!-- flexible release arm right -->
     <path d="M182 90 H196 V130 H188 V100 H182" fill="#9c9" stroke="#252" stroke-width="1.5"/>
-    <text x="84" y="92" text-anchor="middle" font-size="11" fill="#235">fixed hook</text>
-    <text x="214" y="82" text-anchor="middle" font-size="11" fill="#252">release latch</text>
-    <text x="140" y="200" text-anchor="middle" font-size="12" fill="#222">hook in on one side,</text>
-    <text x="140" y="216" text-anchor="middle" font-size="12" fill="#222">press down, latch locks</text>
-    <text x="140" y="290" text-anchor="middle" font-size="12" fill="#555">retention: latch engagement</text>
-    <text x="140" y="306" text-anchor="middle" font-size="12" fill="#555">release: lift flexible latch</text>
+    <text x="70" y="92" text-anchor="middle" font-size="11" fill="#235">2 fixed hooks</text>
+    <text x="224" y="82" text-anchor="middle" font-size="11" fill="#252">release arm</text>
+    <text x="140" y="212" text-anchor="middle" font-size="12" fill="#222">hooks go in first, press down,</text>
+    <text x="140" y="228" text-anchor="middle" font-size="12" fill="#222">flexible arm snaps behind its slot</text>
+    <text x="140" y="290" text-anchor="middle" font-size="12" fill="#555">retention: mechanical snap</text>
+    <text x="140" y="306" text-anchor="middle" font-size="12" fill="#555">variants: straight cantilever / inverted-U clip</text>
   </g>
 
-  <!-- ===== C push snap ===== -->
+  <!-- ===== V3 slide lock + magnets ===== -->
   <g transform="translate(620,50)">
-    <text x="140" y="0" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">C: Push-to-snap</text>
+    <text x="140" y="0" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">V3: Slide lock + magnets</text>
     <path d="M10 40 H90 V160 H190 V40 H270 V260 H10 Z" fill="#dfe6ee" stroke="#456" stroke-width="1.5"/>
+    <!-- keyhole cavities (white): neck channel + wider head cavity -->
+    <rect x="106" y="160" width="12" height="12" fill="#fff" stroke="#456"/>
+    <rect x="100" y="172" width="32" height="18" fill="#fff" stroke="#456"/>
+    <rect x="162" y="160" width="12" height="12" fill="#fff" stroke="#456"/>
+    <rect x="156" y="172" width="32" height="18" fill="#fff" stroke="#456"/>
+    <!-- panel -->
     <rect x="98" y="60" width="84" height="90" fill="#f6d9a8" stroke="#a66b10" stroke-width="1.5"/>
-    <!-- clips on both sides -->
-    <path d="M98 96 H88 L92 112 H98" fill="#c9b" stroke="#528" stroke-width="1.5"/>
-    <path d="M182 96 H192 L188 112 H182" fill="#c9b" stroke="#528" stroke-width="1.5"/>
-    <path d="M140 30 V50" stroke="#555" stroke-width="2"/>
-    <path d="M134 44 L140 54 L146 44" fill="#555"/>
-    <text x="140" y="22" text-anchor="middle" font-size="11" fill="#555">press straight in</text>
-    <text x="140" y="200" text-anchor="middle" font-size="12" fill="#222">flexible clips on the</text>
-    <text x="140" y="216" text-anchor="middle" font-size="12" fill="#222">panel edge snap into the wall</text>
-    <text x="140" y="290" text-anchor="middle" font-size="12" fill="#555">retention: clip preload</text>
-    <text x="140" y="306" text-anchor="middle" font-size="12" fill="#555">risk: force, wear, fatigue</text>
+    <!-- mushroom pins on panel back -->
+    <rect x="109" y="150" width="6" height="24" fill="#9c9" stroke="#252"/>
+    <rect x="105" y="174" width="14" height="10" fill="#9c9" stroke="#252"/>
+    <rect x="165" y="150" width="6" height="24" fill="#9c9" stroke="#252"/>
+    <rect x="161" y="174" width="14" height="10" fill="#9c9" stroke="#252"/>
+    <!-- magnet assist -->
+    <rect x="132" y="138" width="16" height="10" fill="#c0392b" stroke="#600"/>
+    <rect x="132" y="162" width="16" height="8" fill="#c0392b" stroke="#600"/>
+    <!-- slide arrow -->
+    <path d="M104 198 H128" stroke="#555" stroke-width="2"/>
+    <path d="M122 193 L130 198 L122 203" fill="#555"/>
+    <text x="150" y="202" font-size="11" fill="#555">slide 2.4 mm</text>
+    <text x="140" y="222" text-anchor="middle" font-size="12" fill="#222">4 mushroom pins enter keyhole slots,</text>
+    <text x="140" y="238" text-anchor="middle" font-size="12" fill="#222">panel slides to lock; magnets assist</text>
+    <text x="140" y="290" text-anchor="middle" font-size="12" fill="#555">retention: pin heads behind slot necks</text>
+    <text x="140" y="306" text-anchor="middle" font-size="12" fill="#555">release: slide back to entrance, lift out</text>
   </g>
 
-  <text x="450" y="385" text-anchor="middle" font-size="12" fill="#555">All three share the same panel outline and torso opening. Alignment and depth stop are independent of the retaining mechanism.</text>
+  <text x="450" y="395" text-anchor="middle" font-size="12" fill="#555">Concept sketches of the three CAD variants in docs/PANEL_CONNECTION_TESTS.md; none is validated yet.</text>
+  <text x="450" y="411" text-anchor="middle" font-size="12" fill="#555">Panel outline, torso opening, alignment and depth stop are intended to be shared across all three.</text>
 </svg>
