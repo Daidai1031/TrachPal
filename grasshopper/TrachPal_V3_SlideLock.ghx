@@ -5079,7 +5079,7 @@
                     <item name="InstanceGuid" type_name="gh_guid" type_code="9">d05df490-4b5a-4010-bab7-01aa07dbebd3</item>
                     <item name="MarshalGuids" type_name="gh_bool" type_code="1">true</item>
                     <item name="Name" type_name="gh_string" type_code="10">Script</item>
-                    <item name="NickName" type_name="gh_string" type_code="10">V3 NECK | 4 magnets + 2 locating pins + seating ledge</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">V3 NECK | 4 sliding keys + 4 magnet seats</item>
                     <item name="Tooltip" type_name="gh_string" type_code="10"/>
                     <item name="UsingLibraryInputParam" type_name="gh_bool" type_code="1">false</item>
                     <item name="UsingScriptInputParam" type_name="gh_bool" type_code="1">false</item>
@@ -5587,7 +5587,7 @@
                     <item name="InstanceGuid" type_name="gh_guid" type_code="9">90fb39bc-ddad-4177-a31c-e23157600ab5</item>
                     <item name="MarshalGuids" type_name="gh_bool" type_code="1">true</item>
                     <item name="Name" type_name="gh_string" type_code="10">Script</item>
-                    <item name="NickName" type_name="gh_string" type_code="10">V3 G-TUBE | 4 magnets + 2 locating pins + seating ledge</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">V3 G-TUBE | 4 sliding keys + 4 magnet seats</item>
                     <item name="Tooltip" type_name="gh_string" type_code="10"/>
                     <item name="UsingLibraryInputParam" type_name="gh_bool" type_code="1">false</item>
                     <item name="UsingScriptInputParam" type_name="gh_bool" type_code="1">false</item>
@@ -6089,7 +6089,7 @@
                     <item name="Description" type_name="gh_string" type_code="10">V3 sliding-key fit-test; original slide-lock bake is archived in this file.</item>
                     <item name="InstanceGuid" type_name="gh_guid" type_code="9">6ed43dbe-273b-491c-bff9-cf4aee841a10</item>
                     <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
-                    <item name="NickName" type_name="gh_string" type_code="10">V3 BAKE 01 | Neck torso test frame (no slide)</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">V3 BAKE 01 | Neck sliding-lock torso frame</item>
                     <item name="Optional" type_name="gh_bool" type_code="1">false</item>
                     <item name="Source" index="0" type_name="gh_guid" type_code="9">9c328f82-7b53-421c-991c-1be1d8ec2ad7</item>
                     <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
@@ -6124,7 +6124,7 @@
                     <item name="Description" type_name="gh_string" type_code="10">V3 sliding-key fit-test; original slide-lock bake is archived in this file.</item>
                     <item name="InstanceGuid" type_name="gh_guid" type_code="9">3d9c7230-ad4e-4f39-bb3e-aaac247659e0</item>
                     <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
-                    <item name="NickName" type_name="gh_string" type_code="10">V3 BAKE 02 | Trach magnetic panel (4 seats + 2 pins)</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">V3 BAKE 02 | Trach sliding panel + 4 keys</item>
                     <item name="Optional" type_name="gh_bool" type_code="1">false</item>
                     <item name="Source" index="0" type_name="gh_guid" type_code="9">fefa0b57-5ad7-4278-b123-7d7da6b56244</item>
                     <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
@@ -6159,7 +6159,7 @@
                     <item name="Description" type_name="gh_string" type_code="10">V3 sliding-key fit-test; original slide-lock bake is archived in this file.</item>
                     <item name="InstanceGuid" type_name="gh_guid" type_code="9">fccd8ee3-8681-43e0-bdcf-a277813f9662</item>
                     <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
-                    <item name="NickName" type_name="gh_string" type_code="10">V3 BAKE 04 | G-tube magnetic panel (4 seats + 2 pins)</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">V3 BAKE 04 | G-tube sliding panel + 4 keys</item>
                     <item name="Optional" type_name="gh_bool" type_code="1">false</item>
                     <item name="Source" index="0" type_name="gh_guid" type_code="9">f9273822-afa2-42a3-a378-8a7d842e230e</item>
                     <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
@@ -6584,7 +6584,7 @@
                     <item name="Description" type_name="gh_string" type_code="10">V3 sliding-key fit-test; original slide-lock bake is archived in this file.</item>
                     <item name="InstanceGuid" type_name="gh_guid" type_code="9">050fd21a-adbe-4b4d-af59-3bcd185bd970</item>
                     <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
-                    <item name="NickName" type_name="gh_string" type_code="10">V3 BAKE 03 | G-tube torso test frame</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">V3 BAKE 03 | G-tube sliding-lock torso frame</item>
                     <item name="Optional" type_name="gh_bool" type_code="1">false</item>
                     <item name="Source" index="0" type_name="gh_guid" type_code="9">e6f26f5d-f16e-4adb-bd52-edaf7843f9b4</item>
                     <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
@@ -6696,7 +6696,7 @@
                     <item name="ID" index="0" type_name="gh_guid" type_code="9">d05df490-4b5a-4010-bab7-01aa07dbebd3</item><item name="ID" index="1" type_name="gh_guid" type_code="9">4119650f-af22-4884-aa34-261d284328d6</item><item name="ID_Count" type_name="gh_int32" type_code="3">2</item>
                     <item name="InstanceGuid" type_name="gh_guid" type_code="9">4697b598-c699-4202-a699-55af314d09b7</item>
                     <item name="Name" type_name="gh_string" type_code="10">Group</item>
-                    <item name="NickName" type_name="gh_string" type_code="10">D  V3 ACTIVE | neck module + trach passage cut</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">D  V3 ACTIVE | neck slide-lock + trach passage</item>
                   </items>
                   <chunks count="1">
                     <chunk name="Attributes"/>
@@ -6720,7 +6720,7 @@
                     <item name="ID" index="0" type_name="gh_guid" type_code="9">90fb39bc-ddad-4177-a31c-e23157600ab5</item><item name="ID" index="1" type_name="gh_guid" type_code="9">277b717d-48e9-4693-9b7b-5f959b7ff7af</item><item name="ID_Count" type_name="gh_int32" type_code="3">2</item>
                     <item name="InstanceGuid" type_name="gh_guid" type_code="9">8c0583ea-3a12-4046-8fa4-7c74ffd346c5</item>
                     <item name="Name" type_name="gh_string" type_code="10">Group</item>
-                    <item name="NickName" type_name="gh_string" type_code="10">E  V3 ACTIVE | g-tube module + tube passage cut</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">E  V3 ACTIVE | g-tube slide-lock + passage</item>
                   </items>
                   <chunks count="1">
                     <chunk name="Attributes"/>
