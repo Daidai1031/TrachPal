@@ -112,8 +112,8 @@ Initial files being organized for version control:
 TrachPal/
 ├── README.md
 ├── grasshopper/
-│   ├── TrachPal_Organized_FULL_V1_WIP.ghx
-│   └── TrachPal_V1_FOCUS_Clean_WIP.ghx
+│   ├── TrachPal_Full.ghx
+│   └── TrachPal_V1_Magnetic.ghx
 ├── models/
 │   ├── torso_basic.stl
 │   ├── trach_center.3dm
@@ -126,7 +126,7 @@ TrachPal/
 └── tests/                            # planned: print/fit logs
 ```
 
-The tree describes the **intended layout**; some files may still be in the repository root until reorganized. The `FULL` definition retains more of the torso, mold, and insert workflow; the `FOCUS` definition isolates the current V5 connection experiments. Both are works in progress. `.ghx` is Grasshopper's XML format and is convenient for reviewing code and component changes; `.gh` is its binary alternative.
+The tree describes the **intended layout**; some files may still be in the repository root until reorganized. The `TrachPal_Full.ghx` definition retains more of the torso, mold, and insert workflow; the `TrachPal_V1_Magnetic.ghx` definition isolates the V1 magnetic-panel test. Both are works in progress. `.ghx` is Grasshopper's XML format and is convenient for reviewing code and component changes; `.gh` is its binary alternative.
 
 ## Development priorities
 
