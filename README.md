@@ -103,14 +103,14 @@ The versions below describe **physical design iterations**, not software release
 
 **Design question — who needs to remove the panel?** Clinicians/trainers may swap panels often and need a quick, repeatable release. Caregivers usually do not swap and benefit more from a stable, hard-to-dislodge fit. These may end up as two configurations rather than one mechanism (see [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md), section 1.1). This is a hypothesis to confirm with clinical collaborators.
 
-![Panel connection tests: V1 magnetic, V2 snap fit, V3 slide lock](assets/diagrams/connection_concepts.svg)
+![Panel connection tests: V1 magnetic, V2 snap fit, V3 slide lock|700](assets/diagrams/connection_concepts.svg)
 
 **Known modeling blockers:** The V3 keyhole-slot cuts have repeatedly produced non-manifold mesh errors, and the V3 frame (48 × 48) does not yet match the V1-reinforced/V2 frame (48 × 78). The earlier V1 locating-pin patch error (`patch boundary too close to the feature`) should be re-checked in Rhino against the latest definition. No test part is **print-ready** until closed meshes, alignment, assembly clearance, and flush seating are verified in Rhino.
 
 ## Detailed notes
 
-- [Resin mold notes](docs/RESIN_MOLD_NOTES.md) — V4 resin printing, post-processing, coating, and casting observations (中文).
-- [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) — V1 magnetic vs. V2 battery-cover snap vs. V3 slide-lock comparison plan (中文).
+- Resin mold notes ([English](docs/RESIN_MOLD_NOTES_EN.md) · [中文](docs/RESIN_MOLD_NOTES.md)) — V4 resin printing, post-processing, coating, and casting observations.
+- Panel connection tests ([English](docs/PANEL_CONNECTION_TESTS_EN.md) · [中文](docs/PANEL_CONNECTION_TESTS.md)) — V1 magnetic vs. V2 battery-cover snap vs. V3 slide-lock comparison plan.
 
 ## Current CAD and fabrication workflow
 
