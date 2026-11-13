@@ -1,0 +1,4 @@
+node_modules
+dist
+# Copied from ../models and ../tests by scripts/sync-models.mjs; the originals are the source of truth.
+public/models
