@@ -105,6 +105,18 @@ The versions below describe **physical design iterations**, not software release
 
 ![Panel connection tests: V1 magnetic, V2 snap fit, V3 slide lock|700](assets/diagrams/connection_concepts.svg)
 
+![V1 torso test with replaceable panel](<assets/v1_torso(replaceble panel).jpg>)
+
+*V1 (magnetic): torso test section with a replaceable panel.*
+
+![V2 torso test without screw, laid down](<assets/v2_torso(no screw-laydown).jpg>)
+
+*V2 (snap fit): torso test section without a screw, laid down.*
+
+![V3 torso test with screw](<assets/v3_torso(have screw).jpg>)
+
+*V3 (slide lock): torso test section with screw.*
+
 **Known modeling blockers:** The V3 keyhole-slot cuts have repeatedly produced non-manifold mesh errors, and the V3 frame (48 × 48) does not yet match the V1-reinforced/V2 frame (48 × 78). The earlier V1 locating-pin patch error (`patch boundary too close to the feature`) should be re-checked in Rhino against the latest definition. No test part is **print-ready** until closed meshes, alignment, assembly clearance, and flush seating are verified in Rhino.
 
 ## Detailed notes
@@ -147,6 +159,14 @@ TrachPal/
 ```
 
 The tree describes the **intended layout**; some files may still be in the repository root until reorganized. The `TrachPal_Full.ghx` definition retains more of the torso, mold, and insert workflow; the `TrachPal_V1_Magnetic.ghx` definition isolates the V1 magnetic-panel test. Both are works in progress. `.ghx` is Grasshopper's XML format and is convenient for reviewing code and component changes; `.gh` is its binary alternative.
+
+## Configurator web prototype
+
+A frontend-only kit configurator (see [web/](web/)) walks through five stages: Project, Model, Placement, Kit, and Review. It previews the torso, tube sites, and silicone mold reference meshes in 3D. It is a research prototype: the geometry is illustrative, not anatomically accurate, and it does not generate CAD.
+
+![TrachPal kit configurator: Stage 01 Create project](<assets/customize platform.png>)
+
+*Configurator, Stage 01 (Create project): 3D torso preview with trach and G-tube sites.*
 
 ## Development priorities
 
