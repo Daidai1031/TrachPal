@@ -1,0 +1,37 @@
+{
+  "2": {
+    "upper": {
+      "faces": 8496,
+      "volume": 296856.95959143474,
+      "watertight": true,
+      "oriented": true,
+      "components": 1
+    },
+    "lower": {
+      "faces": 7852,
+      "volume": 294581.41728607245,
+      "watertight": true,
+      "oriented": true,
+      "components": 1
+    },
+    "test_upper": {
+      "faces": 396,
+      "volume": 2370.70869103284,
+      "watertight": true,
+      "oriented": true,
+      "components": 1
+    },
+    "test_lower": {
+      "faces": 228,
+      "volume": 2056.49981521932,
+      "watertight": true,
+      "oriented": true,
+      "components": 1
+    }
+  },
+  "preservation": {
+    "max_surface_distance_outside_seam_mm": 1.2986999650392665e-05,
+    "sampled_faces": 8978
+  },
+  "invalid_input_rejected": "Input cleanup could not produce one closed manifold shell. No hole filling performed. Export the selected torso mesh as STL for diagnosis. bounded weld: constructed mesh invalid/empty: Error.NotManifold"
+}

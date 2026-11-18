@@ -11,6 +11,16 @@ The current prototype combines a 3D-printed torso or small torso test section wi
 
 **This repository documents design experiments and fabrication files. TrachPal is a research prototype, not a clinically validated medical device or a substitute for professional training.** Clinical collaborators must review anatomical locations, tube compatibility, training tasks, and any proposed caregiver-facing use.
 
+## 2026-11-17–18 — Full torso assembly session
+
+A separate full-torso prototype track now uses an already-opened hollow torso mesh, direct silicone inserts, compact mating rings, six locator pins, small rigid front stops, and one rear screw/nut. The latest archived definition is **R6**; the upper half has coplanar print footprints and a second inner receiving rim.
+
+- [Torso assembly documentation and latest GHX](docs/torso-assembly/README.md)
+- [Conversation record](docs/torso-assembly/SESSION_2026-11-17_18.md) · [Decisions](docs/torso-assembly/DECISIONS.md) · [Version history](docs/torso-assembly/VERSION_HISTORY.md)
+- [Printing, operation, and validation limits](docs/torso-assembly/PRINT_AND_VALIDATION.md)
+
+These **R1–R6 torso assembly revisions are distinct from the V1–V5 project history and the V1/V2/V3 panel tests below**. Early failed or superseded GHX files are retained for traceability. Independent mesh checks and the user's reports of no red components do not establish physical fit, strength, or clinical readiness. The existing modular-panel experiments and Markdown records remain available.
+
 ## Design goals
 
 - **Repeatable practice:** provide a tactile training surface that supports repeated tube-handling exercises.

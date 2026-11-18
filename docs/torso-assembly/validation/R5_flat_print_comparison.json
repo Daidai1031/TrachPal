@@ -1,0 +1,12 @@
+{
+  "R4": {
+    "bed_contact_area_mm2": 2357.656917055404,
+    "elevated_near_horizontal_underside_area_mm2": 2919.340297026253,
+    "min_z_delta_mm": -5.340576166190658e-06
+  },
+  "R5": {
+    "bed_contact_area_mm2": 2738.7388685248125,
+    "elevated_near_horizontal_underside_area_mm2": 2310.8857213657457,
+    "min_z_delta_mm": -5.340576166190658e-06
+  }
+}

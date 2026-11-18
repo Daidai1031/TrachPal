@@ -1,0 +1,38 @@
+{
+  "repeated_index_face": {
+    "note": "Input cleanup: exact; removed 1 collapsed, 0 collinear, 0 duplicate face(s). Maximum weld displacement 0.000000000 mm. Closed connected shell verified; no holes capped.",
+    "volume_mm3": 578080.4118259338
+  },
+  "same_coordinate_different_indices": {
+    "note": "Input cleanup: exact; removed 1 collapsed, 0 collinear, 0 duplicate face(s). Maximum weld displacement 0.000000000 mm. Closed connected shell verified; no holes capped.",
+    "volume_mm3": 578080.4118259338
+  },
+  "same_orientation_duplicate_faces": {
+    "note": "Input cleanup: exact; removed 0 collapsed, 0 collinear, 20 duplicate face(s). Maximum weld displacement 0.000000000 mm. Closed connected shell verified; no holes capped.",
+    "volume_mm3": 578080.4118259338
+  },
+  "real_submicron_edge_preserved": {
+    "note": "Input cleanup: exact; removed 0 collapsed, 0 collinear, 0 duplicate face(s). Maximum weld displacement 0.000000000 mm. Closed connected shell verified; no holes capped.",
+    "volume_mm3": 6.666666666666666e-06
+  },
+  "collinear_loose_face": {
+    "note": "Input cleanup: exact; removed 0 collapsed, 1 collinear, 0 duplicate face(s). Maximum weld displacement 0.000000000 mm. Closed connected shell verified; no holes capped.",
+    "volume_mm3": 578080.4118259338
+  },
+  "real_hole": {
+    "rejected": true,
+    "reason": "Input cleanup could not produce one closed manifold shell. No hole filling performed. Export the selected torso mesh as STL for diagnosis. bounded weld: constructed mesh invalid/empty: Error.NotManifold"
+  },
+  "real_hole_with_scrap": {
+    "rejected": true,
+    "reason": "Input cleanup could not produce one closed manifold shell. No hole filling performed. Export the selected torso mesh as STL for diagnosis. bounded weld: constructed mesh invalid/empty: Error.NotManifold"
+  },
+  "combined_dirty_source": {
+    "note": "Input cleanup: exact; removed 1 collapsed, 0 collinear, 1 duplicate face(s). Maximum weld displacement 0.000000000 mm. Closed connected shell verified; no holes capped.",
+    "volume_mm3": 578080.4118259338
+  },
+  "dirty_source_snap_build": {
+    "passed": true,
+    "overlap_mm3": 0.0
+  }
+}
