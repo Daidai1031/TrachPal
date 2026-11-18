@@ -86,7 +86,7 @@ The versions below describe **physical design iterations**, not software release
 
 **Design consideration:** The torso can be assembled by the fabrication/clinical team; caregivers should not need to assemble the torso themselves. Different split and joining strategies may be needed for different configurations.
 
-![V4: full torso printed in two sections with trach and G-tube panels](assets/v4_torso.jpg)
+![V4: full torso printed in two sections with trach and G-tube panels](<assets/v1_torso(replaceble panel).jpg>)
 *V4: first full-torso print, split into two sections, with a neck (trach) panel and a G-tube panel.*
 
 ### V5 — Connection-method comparison + GitHub workflow (current)
