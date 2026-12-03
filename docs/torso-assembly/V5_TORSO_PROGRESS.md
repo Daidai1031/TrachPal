@@ -2,6 +2,18 @@
 
 更新：2026-12-03（America/New_York）。本页记录 V5 的 torso 分支，不给模具／漏斗 V5.0–V5.3 追加或重排版本号。
 
+## 当前集成版：Torso V4
+
+新增 [TrachPal_Torso_V4.ghx](../../grasshopper/TrachPal_Torso_V4.ghx)，把三个已连线的阶段放在同一文档：**原始 hollow torso＋原始两点 → 定制尺寸／Y深度（默认0.88）→ 固定毫米自动开孔 → 根据真实 G-tube 外侧孔缘生成 R2 FIX1 接缝**。
+
+`Seam Offset ABOVE GTUBE TOP` 默认 **25 mm**，slider 可调 **10–50 mm**。不再手动指定上缘点；不把孔径、卡扣和距孔距离随整体 torso 一起缩放。输入须已有中空壁厚；本版不重新掏空或恢复恒定壁厚。输出仍是完整上下两片，`MODE=2` 默认；右侧 TEST 对独立显示。
+
+[使用说明](../TORSO_V4.md) · [三阶段源码](../../grasshopper/torso-assembly/source/torso_v4/) · [独立检查](validation/Torso_V4.json)
+
+七组比例／距离组合通过独立检查，GHX 连线已检查；集成版 Rhino 主程序运行、切片和实物配合尚待验证。独立 Customization V1 和腰部接缝 R1 都保留，不覆盖单独展示文件。
+
+以下保留独立阶段的接口契约和此前决定，V4 负责自动完成阶段之间的传递。
+
 ## 当前决定
 
 - 用户明确选择已修好的 **R2 FIX1 直接弹性卡入接口** 作为本轮基础，而非 R6 的双圈／背部螺丝方案。
@@ -19,7 +31,7 @@
 5. 保持 `SeamOffset=25` mm，生成完整 `UpperTorso / LowerTorso`。默认 `Mode=2`；辅助 TEST 输出不与 FULL 混合导出。
 6. Bake 两个 FULL 输出 → STL → Bambu Studio 切片／打印。
 
-上游 [TrachPal_Torso_Customization_V1.ghx](../../grasshopper/TrachPal_Torso_Customization_V1.ghx) 已在另一会话的提交 `3cb0d90` 中归档；本次只记录连接契约，尚未完成串联。其脚本声明输出 `ScaledTorso`、`TrachPoint`、`GTubePoint`，后两者是中心点，不能直接当作本阶段的开口上缘点。可在同一个 Grasshopper 文档里把上游输出连入本组件，也可先 Bake 上游结果再 Set Mesh／Set Point。本次只发布接缝定义，不修改另一会话的缩放实现。
+上游 [TrachPal_Torso_Customization_V1.ghx](../../grasshopper/TrachPal_Torso_Customization_V1.ghx) 已在另一会话的提交 `3cb0d90` 中归档；此前只记录连接契约；现已由 Torso V4 自动串联，主程序运行仍待验证。其脚本声明输出 `ScaledTorso`、`TrachPoint`、`GTubePoint`，后两者是中心点，不能直接当作本阶段的开口上缘点。可在同一个 Grasshopper 文档里把上游输出连入本组件，也可先 Bake 上游结果再 Set Mesh／Set Point。独立缩放定义保持原位，V4 复用相同的定制脚本。
 
 **25 mm、卡扣尺寸和配合间隙是在最终尺度下定义的毫米尺寸。** 不应先生成接口，再把 torso 连同卡扣整体缩放，否则会同时改变切缝距孔的距离、管孔尺寸、壁厚和配合间隙。改变上游几何后，应更新开口上缘参考并重新生成接缝。
 
@@ -35,7 +47,8 @@
 
 | 范围 | 文件／记录 | 状态 |
 | --- | --- | --- |
-| 当前 V5 torso 接缝 | [R2 FIX1 Waist +25 mm GHX](../../grasshopper/torso-assembly/TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1.ghx) | 已交付并归档；独立几何检查通过，当前实际 mesh／Rhino 主程序／切片／实物待验证 |
+| 当前集成版 | [Torso V4](../../grasshopper/TrachPal_Torso_V4.ghx) | 定制→开孔→接缝已连接；独立检查通过，Rhino运行／切片／实物待验证 |
+| 保留的独立接缝阶段 | [R2 FIX1 Waist +25 mm GHX](../../grasshopper/torso-assembly/TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1.ghx) | 已交付并归档；独立几何检查通过，当前实际 mesh／Rhino 主程序／切片／实物待验证 |
 | 使用与验证细节 | [腰部接缝说明](R2_FIX1_WAIST_GTubeTop25_R1.md) | 保留本轮 MD，含参数、操作和边界 |
 | 审阅源码 | [嵌入 Python](../../grasshopper/torso-assembly/source/TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1.py) | 与 GHX 内嵌脚本逐字一致 |
 | 上游缩放与点位映射 | [Customization V1](../../grasshopper/TrachPal_Torso_Customization_V1.ghx) | 已在 Rhino 8 打开并完成独立视觉测试；默认深度 0.88；串联待验证；[详细记录](../TORSO_CUSTOMIZATION.md) |
@@ -54,11 +67,13 @@
 
 [独立检查 JSON](validation/R2_FIX1_Waist_GTubeTop25_R1.json) · [源码比较](validation/R2_FIX1_Waist_GTubeTop25_R1_source_comparison.json) · [文件清单](../../grasshopper/torso-assembly/manifest_waist_R1.json)
 
-独立检查覆盖：闭合和连通、STL 往返、rhino3dm 转换、组装终点干涉、旧挡肩几何阻挡、切缝区域外表面保留、整体平移一致性，以及设回旧高度时与旧脚本的输出对照。未完成 Rhino 主程序执行、上游缩放 GHX 集成、用户实际 mesh 的本轮生成、切片或实体装拆／疲劳测试。
+独立检查覆盖：闭合和连通、STL 往返、rhino3dm 转换、组装终点干涉、旧挡肩几何阻挡、切缝区域外表面保留、整体平移一致性，以及设回旧高度时与旧脚本的输出对照。独立 R1 的记录未覆盖集成；现 Torso V4 已完成连线和独立几何检查。仍未完成集成 V4 的 Rhino 主程序执行、用户实际 mesh 的本轮生成、切片或实体装拆／疲劳测试。
 
 - [x] 复查缩放会话修复后的上游 GHX XML 结构（`d1c592f`）。
 - [x] 在 Rhino 中完成 torso 缩放和点位重映射预览的独立视觉测试（优选 0.88）。
-- [ ] 核对最终壁厚、开孔和实际开口上缘；接入本阶段。
+- [x] 在 Torso V4 连接缩放、自动开孔、真实外侧上缘和接缝阶段，距离默认25 mm可调。
+- [ ] 在实际输入上核对最终壁厚、孔径和自动上缘，再验证完整流程。
 - [ ] 在 Rhino 中确认接缝高于开口上缘 25 mm、完整两半可输出且无红色组件。
 - [ ] 记录完整模型的打印方向、支撑、配合与拆卸结果。
 - [ ] 根据十二片小样的实际结果，再决定四片方案及曲面交点处理。
+

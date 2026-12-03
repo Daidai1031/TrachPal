@@ -4,7 +4,15 @@
 
 本目录记录这次会话中 torso 接缝的需求、方案选择、GHX 调试、打印方向修改及关键文件。这里的 **R1–R6 是完整 torso 上下两半的装配修订**，与项目整体 V1–V5、以及 [panel V1/V2/V3 连接测试](../PANEL_CONNECTION_TESTS.md) 是不同命名体系。
 
-## 当前 V5 续作：R2 FIX1 腰部接缝
+## 当前集成版：Torso V4
+
+[**TrachPal_Torso_V4.ghx**](../../grasshopper/TrachPal_Torso_V4.ghx) 已串联定制尺寸／Y深度、固定毫米开孔、自动 G-tube 外侧上缘与 R2 FIX1 接缝。默认深度0.88，距孔25 mm可用slider调10–50 mm，仍输出上下两片。
+
+[V4 使用说明](../TORSO_V4.md) · [V5 进度](V5_TORSO_PROGRESS.md) · [检查记录](validation/Torso_V4.json)
+
+以下保留独立接缝阶段与历史记录；它们不再是当前的一体化入口。
+
+## 独立阶段：R2 FIX1 腰部接缝
 
 **当前文件：[TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1.ghx](../../grasshopper/torso-assembly/TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1.ghx)**
 
@@ -74,4 +82,5 @@ docs/torso-assembly/
 2. 先检查并打印 TEST 试件，确认 1.5 mm 滑入动作与销/孔间隙。
 3. 在切片预览中检查双圈槽顶部、孔顶、止退槽和螺母仓的支撑；不要把“共面底面”理解为“整件完全免支撑”。
 4. 记录完整两半的最大接缝、前侧抬起、螺丝/螺母实际尺寸及装拆损伤，再决定下一次 CAD 修改。
+
 

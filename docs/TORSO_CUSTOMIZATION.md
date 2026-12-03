@@ -58,8 +58,13 @@ Original mesh hidden to inspect the customized torso and point previews.
 - Mapped G-Tube Point
 - Report (depth change and mapping offsets)
 
+## Connected Torso V4
+
+The standalone file remains unchanged for its separate demonstration. [Torso V4](../grasshopper/TrachPal_Torso_V4.ghx) now reuses the same customization script before fixed-mm trach/G-tube opening generation and the lowered R2 FIX1 seam. Seam offset defaults to 25 mm above the actual outer G-tube opening upper edge and is slider-adjustable. See [V4 usage and validation](TORSO_V4.md). Integrated Rhino execution and physical fit are pending.
+
 ## Integration and limitations
 
 Raw torso + original points → Torso Customization → opening / shell generation → seam / assembly generation → fabrication export.
 
 This module intentionally does not generate openings, wall thickness, inserts or seams. The separate torso assembly work remains unchanged. Visual testing is complete for the demonstrated workflow; clinical placement, manufacturing fit and downstream integration are not yet validated.
+

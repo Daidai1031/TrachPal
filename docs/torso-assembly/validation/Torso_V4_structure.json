@@ -1,0 +1,21 @@
+{
+  "component_count": 36,
+  "scripts": 3,
+  "input_refs": 3,
+  "default_overall": 1.0,
+  "default_depth": 0.88,
+  "default_seam_offset_mm": 25.0,
+  "offset_slider_mm": [
+    10,
+    50
+  ],
+  "default_opening_diameters_mm": [
+    16.3,
+    24.3
+  ],
+  "customization_source_unchanged": true,
+  "seam_geometry_backend_unchanged": true,
+  "automatic_outer_rim_reference": true,
+  "rawmesh_to_customization_to_openings_to_seam_wired": true,
+  "source_snapshot_commit": "255bef5d96262ae5f705fc28367e6a939d1195ca"
+}

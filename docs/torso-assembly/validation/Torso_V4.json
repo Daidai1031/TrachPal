@@ -1,0 +1,222 @@
+{
+  "version": "Torso V4",
+  "scope": "Repository raw hollow torso with the historical diagnostic reference points; independent CPython, not Rhino/Grasshopper host execution",
+  "cases": [
+    {
+      "overall": 1.0,
+      "depth": 0.88,
+      "offset_mm": 25,
+      "scale_xyz": [
+        1.0,
+        0.88,
+        1.0
+      ],
+      "seam_z_mm": 180.92678986794732,
+      "gtube_outer_top": [
+        21.039113984491824,
+        -68.7867683880091,
+        155.92678986794732
+      ],
+      "opening_diameters_mm": [
+        16.3,
+        24.3
+      ],
+      "outer_rim_vertices": 103,
+      "assembly_overlap_mm3": 0.0,
+      "meshes": {
+        "opened": {
+          "triangles": 5366,
+          "volume_mm3": 506362.8305529984,
+          "closed": true,
+          "oriented": true,
+          "connected": true,
+          "STL_roundtrip": true,
+          "rhino3dm_valid_and_closed": true
+        },
+        "upper": {
+          "triangles": 5412,
+          "volume_mm3": 383160.6876586676,
+          "closed": true,
+          "oriented": true,
+          "connected": true,
+          "STL_roundtrip": true,
+          "rhino3dm_valid_and_closed": true
+        },
+        "lower": {
+          "triangles": 4010,
+          "volume_mm3": 135664.78220090052,
+          "closed": true,
+          "oriented": true,
+          "connected": true,
+          "STL_roundtrip": true,
+          "rhino3dm_valid_and_closed": true
+        },
+        "test_upper": {
+          "triangles": 210,
+          "volume_mm3": 2092.582454936032,
+          "closed": true,
+          "oriented": true,
+          "connected": true,
+          "STL_roundtrip": true,
+          "rhino3dm_valid_and_closed": true
+        },
+        "test_lower": {
+          "triangles": 516,
+          "volume_mm3": 2803.169521518906,
+          "closed": true,
+          "oriented": true,
+          "connected": true,
+          "STL_roundtrip": true,
+          "rhino3dm_valid_and_closed": true
+        }
+      },
+      "max_surface_distance_outside_seam_band_mm": 5.449712358402686e-06,
+      "outer_rim_verified_against_source_face_normal": true
+    },
+    {
+      "overall": 1.0,
+      "depth": 1.0,
+      "offset_mm": 25,
+      "scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "seam_z_mm": 180.92303529496013,
+      "gtube_outer_top": [
+        20.247468589362885,
+        -78.28452684075222,
+        155.92303529496013
+      ],
+      "opening_diameters_mm": [
+        16.3,
+        24.3
+      ],
+      "outer_rim_vertices": 103,
+      "assembly_overlap_mm3": 0.0
+    },
+    {
+      "overall": 1.0,
+      "depth": 0.86,
+      "offset_mm": 25,
+      "scale_xyz": [
+        1.0,
+        0.86,
+        1.0
+      ],
+      "seam_z_mm": 180.92752402373918,
+      "gtube_outer_top": [
+        21.02751724250168,
+        -67.21789910407742,
+        155.92752402373918
+      ],
+      "opening_diameters_mm": [
+        16.3,
+        24.3
+      ],
+      "outer_rim_vertices": 103,
+      "assembly_overlap_mm3": 0.0
+    },
+    {
+      "overall": 0.9,
+      "depth": 0.88,
+      "offset_mm": 25,
+      "scale_xyz": [
+        0.9,
+        0.792,
+        0.9
+      ],
+      "seam_z_mm": 176.74920108385905,
+      "gtube_outer_top": [
+        18.962125384588518,
+        -61.93288691772962,
+        151.74920108385905
+      ],
+      "opening_diameters_mm": [
+        16.3,
+        24.3
+      ],
+      "outer_rim_vertices": 103,
+      "assembly_overlap_mm3": 0.0
+    },
+    {
+      "overall": 1.1,
+      "depth": 0.88,
+      "offset_mm": 25,
+      "scale_xyz": [
+        1.1,
+        0.9680000000000001,
+        1.1
+      ],
+      "seam_z_mm": 185.10437865203554,
+      "gtube_outer_top": [
+        23.116102584395144,
+        -75.64064985828858,
+        160.10437865203554
+      ],
+      "opening_diameters_mm": [
+        16.3,
+        24.3
+      ],
+      "outer_rim_vertices": 103,
+      "assembly_overlap_mm3": 0.0
+    },
+    {
+      "overall": 1.0,
+      "depth": 0.88,
+      "offset_mm": 10,
+      "scale_xyz": [
+        1.0,
+        0.88,
+        1.0
+      ],
+      "seam_z_mm": 165.92678986794732,
+      "gtube_outer_top": [
+        21.039113984491824,
+        -68.7867683880091,
+        155.92678986794732
+      ],
+      "opening_diameters_mm": [
+        16.3,
+        24.3
+      ],
+      "outer_rim_vertices": 103,
+      "assembly_overlap_mm3": 0.0
+    },
+    {
+      "overall": 1.0,
+      "depth": 0.88,
+      "offset_mm": 50,
+      "scale_xyz": [
+        1.0,
+        0.88,
+        1.0
+      ],
+      "seam_z_mm": 205.92678986794732,
+      "gtube_outer_top": [
+        21.039113984491824,
+        -68.7867683880091,
+        155.92678986794732
+      ],
+      "opening_diameters_mm": [
+        16.3,
+        24.3
+      ],
+      "outer_rim_vertices": 103,
+      "assembly_overlap_mm3": 0.0
+    }
+  ],
+  "mode1_test_only": true,
+  "translation_invariance": true,
+  "solid_filled_input_rejected": true,
+  "invalid_opening_size_rejected": true,
+  "three_stage_graph_wired_and_checked": true,
+  "embedded_sources_match": true,
+  "elapsed_seconds": 1.9173771189999798,
+  "not_tested": [
+    "Rhino / Grasshopper host execution of integrated V4",
+    "Bambu Studio slicing",
+    "actual physical fit, release and fatigue",
+    "clinical placement"
+  ]
+}

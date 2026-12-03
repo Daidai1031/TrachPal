@@ -25,6 +25,14 @@
 
 工作顺序确定为：缩放 torso／重映射点位 → 完成最终壁厚与开孔 → 生成接缝 → Bake／切片。源码与文件哈希见 [本版清单](../../grasshopper/torso-assembly/manifest_waist_R1.json)；原十文件完整性索引保持如下。
 
+## Torso V4：集成工作流
+
+| 文件版本 | GHX | 变化 | 状态 |
+| --- | --- | --- | --- |
+| Torso V4 | [TrachPal_Torso_V4.ghx](../../grasshopper/TrachPal_Torso_V4.ghx) | 已测试的定制脚本→固定毫米自动开孔→真实外侧 G-tube 孔缘→R2 FIX1 接缝；距离默认25 mm，slider10–50 mm；默认Y深度0.88 | 连线及七组独立几何检查通过；集成Rhino运行、切片和实物待验证 |
+
+Torso V4 是集成 GHX 版本，不等于旧接缝 R4 或项目整体 V4。独立定制、独立腰部接缝及历史文件都保留。
+
 ## 完整性索引
 
 以下 SHA-256 用于识别文件字节，不是性能或强度认证。完整文件大小和 Git blob 哈希另见 [manifest.json](../../grasshopper/torso-assembly/manifest.json)。
@@ -53,4 +61,5 @@
 - 原仓库 `TrachPal_Full.ghx` 及 panel GHX 保持原位，不把本轮独立接缝定义覆盖到它们上面。
 
 归档中的文件保持原始字节，因此早期文件的画布说明可能仍含其当时的目标和状态；应结合本表与用户实际报错阅读，不能因为画布写有检查通过就忽略之后用户反馈。
+
 
