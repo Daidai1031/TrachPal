@@ -292,7 +292,7 @@ Volumes are per insert, calculated analytically from V5.3 geometry (including th
 | Document | Contents |
 | --- | --- |
 | [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) | Magnetic, snap-fit, and slide-lock samples |
-| [Grasshopper organization](docs/TrachPal_GHX_整理说明.md) | Early component layout, data flow, and legacy cleanup |
+| [Grasshopper organization](docs/GHX_ORGANIZATION.md) | Early component layout, data flow, and legacy cleanup |
 | [Torso assembly archive](docs/torso-assembly/README.md) | Historical R1–R6 definitions and documentation index |
 | [Design decisions](docs/torso-assembly/DECISIONS.md) | Requirements, rejected concepts, and rationale |
 | [Revision history](docs/torso-assembly/VERSION_HISTORY.md) | GHX revisions, status, and file hashes |
@@ -321,7 +321,7 @@ STL does not encode units: **all model dimensions should be checked in millimete
 | [Torso customization](docs/TORSO_CUSTOMIZATION.md) | Overall size, chest depth, point remapping and standalone visual test |
 | [Torso assembly](docs/torso-assembly/README.md) | Historical R1–R6 revisions and current V5 lowered R2 FIX1 continuation |
 | [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) | Historical sample and mechanism studies |
-| [GHX organization](docs/TrachPal_GHX_整理说明.md) | Historical Grasshopper component organization |
+| [GHX organization](docs/GHX_ORGANIZATION.md) | Historical Grasshopper component organization |
 
 Original GHX filenames retain their engineering revision identifiers for traceability; V5.0–V5.3 are the product-facing mold iteration labels.
 
