@@ -2,7 +2,7 @@
 
 Updated: 2026-12-02
 
-Scope: V5 product development after Freda's November 24 visit. Small removable panels are demonstration/selection samples, not the final product architecture. The final direction is silicone inserts fitted directly into customized torso openings. Product-facing mold iterations use V5.0–V5.2; original GHX engineering filenames are retained for traceability.
+Scope: V5 product development after Freda's November 24 visit. Small removable panels are demonstration/selection samples, not the final product architecture. The final direction is silicone inserts fitted directly into customized torso openings. Product-facing mold iterations use V5.0–V5.3; original GHX engineering filenames are retained for traceability.
 
 ## Product versions and CAD aliases
 
@@ -13,7 +13,8 @@ Scope: V5 product development after Freda's November 24 visit. Small removable p
 | V5.0 | [External bridge (engineering V3)](../grasshopper/TrachPal_Insert_Only_Funnel_V3_Bridge_1202.ghx) | Printed bridge reported to lack longitudinal positioning |
 | V5.1 development | [Locating groove (engineering V3.1)](../grasshopper/TrachPal_Insert_Only_Funnel_V3_1_Locating_Groove_1202.ghx) | Add locating rails and anti-spill interface |
 | V5.1 development | [Clamp clearance (engineering V3.2)](../grasshopper/TrachPal_Insert_Only_Funnel_V3_2_Clamp_Clearance_1202.ghx) | Shorten legs and rails; restore mesh initialization |
-| V5.2 | [Flat print faces (engineering V3.3)](../grasshopper/TrachPal_Insert_Only_Funnel_V3_3_Flat_Print_Faces_1202.ghx) | Latest candidate; relocate four stops to roof |
+| V5.2 | [Flat print faces (engineering V3.3)](../grasshopper/TrachPal_Insert_Only_Funnel_V3_3_Flat_Print_Faces_1202.ghx) | Printed; funnel did not fit over inner ring |
+| V5.3 | [External collar](../grasshopper/TrachPal_V5_3_External_Collar_1202.ghx) | Latest candidate; reverse ring/nozzle interface; pending fit and casting tests |
 
 The mapping follows the chronological design sequence and the user's slicer labels. Exact STL-to-GHX provenance for the three screenshot plates is not independently confirmed.
 
@@ -58,15 +59,19 @@ The bridge rests on outer roof edges, with external legs limiting lateral moveme
 - External clamps compress the mold halves; the bridge supports the funnel. Neither the ring nor the bridge is a validated liquid seal.
 - The user reported physical bridge instability and the need for clamp access and flat print faces. Full casting performance remains unverified.
 
+## V5.3 — External anti-spill collar
+
+Physical feedback: V5.2 was printed, but its inner male ring was too large for the funnel recess after fabrication. The selected V5.3 reverses the fit: a thin external mold collar receives a straight funnel nozzle. The collar is 1.8 mm high, 0.8 mm thick, with radial clearance at least 0.4 mm (diametral at least 0.8 mm). The nozzle wall is at least 0.8 mm; its bottom is chamfered and nominally 0.10 mm above the roof. The script attempts local collar relief at nearby vents and rejects nozzle interference. Four roof stops, flat printing faces and 4 mm bridge legs are retained. This is a design target, not a tested liquid seal. Both mold types have been updated; Rhino execution, slicing and physical fit are pending.
+
 ## Final output guide
 
 | Output | Fabricate? |
 | --- | --- |
 | TRACH Funnel + Bridge (2 parts) | Yes, two separate parts |
-| Mold A - Final V3.3 / Mold B - Final V3.3 | Yes, both final engraved Trach mold halves |
+| Mold A - Final V5.3 / Mold B - Final V5.3 | Yes, both final engraved Trach mold halves |
 | Core Pin | Yes, removable channel former |
 | G-TUBE Funnel + Bridge (2 parts) | Yes for G-tube; separate parts |
-| G Mold A - Final V3.3 / G Mold B - Final V3.3 | Yes for G-tube |
+| G Mold A - Final V5.3 / G Mold B - Final V5.3 | Yes for G-tube |
 | G Removable Core - Pull from Front | Yes for G-tube |
 | Core Seat Cutter, other cutters, Silicone Insert reference | No; auxiliary or cast-result geometry |
 
@@ -74,11 +79,11 @@ Bake only final outputs. The cast silicone insert itself is not a rigid printed 
 
 ## Validation checklist (pending)
 
-- [ ] Open latest V5.2 (engineering V3.3) in Rhino 8 / Grasshopper; verify each tube preset, including 6.0, and both mold types without red components.
+- [ ] Open latest V5.3 in Rhino 8 / Grasshopper; verify each tube preset, including 6.0, and both mold types without red components.
 - [ ] Verify final engraving, closed Breps / meshes, normals, nonmanifold edges and actual dimensions in mm.
 - [ ] Inspect assembled section: nozzle-to-inlet alignment, open vents, core removal path, bridge support and leg clearance.
 - [ ] Print only the funnel, bridge and a representative roof coupon first; test seating, rocking, insertion/removal, sliding and clamp compatibility.
 - [ ] Test silicone pouring for leaks, trapped air, fill completeness and repeat-use damage before committing to a full mold print.
 - [ ] Record material, printer, orientation, gap, actual dimensions and results.
 
-Repository upload and static source-reference checks do not establish Rhino execution, mesh validity at runtime, print success, physical fit, or clinical readiness. No successful V5.2 casting test has been recorded in this session. Research/training prototype only; clinical review remains required.
+Repository upload and static source-reference checks do not establish Rhino execution, mesh validity at runtime, print success, physical fit, or clinical readiness. No successful V5.3 casting test has been recorded in this session. Research/training prototype only; clinical review remains required.
