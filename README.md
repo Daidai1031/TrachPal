@@ -76,7 +76,7 @@ The versions below describe **physical design iterations**, not software release
 - Tapered mold alignment features in place of fragile cylindrical connectors.
 - A funnel attachment with an insert-and-twist locking concept.
 - A G-tube opening and corresponding casting mold.
-- A first full-torso print, split into two sections to address print size, with a perimeter mating lip and a screw for assembly. A full torso is needed, in addition to the small test section, to simulate how a caregiver's hand is placed on the torso during care.
+- A first full-torso print, split into two sections to address print size, with a perimeter mating lip and a screw for assembly.
 - Engraved dates and relevant dimensions/parameters for part identification.
 
 **Observed problems still unresolved:**
