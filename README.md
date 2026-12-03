@@ -113,7 +113,7 @@ Small torso sections and removable panels were used to compare magnetic retentio
 
 #### Full torso assembly — November 17–18
 
-The full torso prototype uses an already-opened hollow torso, compact mating rings, six locating pins, rigid front stops and one rear screw/nut. The R6 revision includes coplanar upper-half print footprints and a second inner receiving rim.
+The November 17–18 R6 branch uses an already-opened hollow torso, compact mating rings, six locating pins, rigid front stops and one rear screw/nut. R6 remains archived; the December 3 continuation below returns to the user's selected R2 FIX1 elastic snap interface.
 
 [Full torso assembly: latest CAD, decisions and validation](docs/torso-assembly/README.md)
 
@@ -130,7 +130,19 @@ After a hands-on trial of the torso, further problems were identified. They are 
 3. **Scale the chest height.** The chest area of the current child model is slightly too tall. It will be scaled down vertically (flattened) to better match a typical child's proportions.
 4. **Simulate the airway.** A transparent tube could connect to the back of the tracheostomy insert to represent the airway, so that a caregiver practising suction can see how deep the catheter should go.
 
-All four are design intentions from the trial, not yet modelled or tested. Final proportions, split positions and tube dimensions should be confirmed with clinical collaborators.
+These items began as design intentions from the trial. A standalone lowered-seam definition is now available below; torso scaling and airway integration are separate upstream/future tasks. Four-piece junction coupons have been sent for printing, with assembly results pending. Final proportions, split positions and tube dimensions still require review.
+
+#### Torso scaling and lowered snap seam — December 3
+
+The user selected the previously fixed **R2 FIX1 elastic snap interface** for this V5 torso continuation. The new definition keeps its four snap latches and optional four short guides, and regenerates them at a split **25 mm above the upper edge of the G-tube opening**. It still produces two torso halves; the separate four-piece packaging study has not been adopted as the final interface.
+
+**Pipeline order:** torso scaling and trach/G-tube point remapping → final wall/opening generation or verification → lowered-seam definition → Bake/export → slicing. The separate [upstream customization GHX](grasshopper/TrachPal_Torso_Customization_V1.ghx) was committed in the scaling conversation; this commit does not modify or connect it. Its declared outputs are a scaled torso and remapped centre points; the repaired upstream XML was rechecked, while Rhino execution and integration remain pending in the V5 torso record. The seam definition takes the final complete, pre-opened hollow mesh and a G-tube opening upper-edge point in the same coordinates. A scaled raw torso or a remapped centre point alone is not its complete input. Generate the seam after scaling so that the 25 mm offset, latch dimensions and fit clearances remain in final millimetres.
+
+- [Current lowered R2 FIX1 torso GHX](grasshopper/torso-assembly/TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1.ghx)
+- [V5 torso progress and upstream/downstream contract](docs/torso-assembly/V5_TORSO_PROGRESS.md)
+- [Usage and validation notes](docs/torso-assembly/R2_FIX1_WAIST_GTubeTop25_R1.md)
+
+Standalone geometry checks passed on a repository-derived diagnostic model. Rhino host execution, the current actual torso mesh, upstream scaling integration, slicing and physical fit remain unverified. The original R2 FIX1 and historical R6 files are retained.
 
 #### Mold and funnel iterations — December 2
 
@@ -165,8 +177,8 @@ The bridge prototype was physically printed and its lack of longitudinal positio
 
 ## Current CAD and fabrication workflow
 
-1. Start with an appropriate torso reference and define the tracheostomy and/or G-tube training regions.
-2. Generate the customized full torso with direct insert openings and matching insert/mold geometry in **Rhino + Grasshopper**; use cropped samples only for demonstration or testing.
+1. Start with an appropriate torso reference and define the tracheostomy and/or G-tube training regions. Complete torso scaling and remap the site points before adding assembly features.
+2. Generate or verify final wall thickness, direct insert openings and matching insert/mold geometry in **Rhino + Grasshopper**. Pass the final pre-opened torso and its G-tube opening upper-edge point to the lowered-seam definition; use cropped samples only for demonstration or testing.
 3. Add torso assembly features, mold alignment, bridge-supported pouring hardware, and engraved fabrication identifiers.
 4. Check dimensional fit, minimum wall thickness, mesh closure, part interference, and print orientation.
 5. Export STL files and prepare them in **Bambu Studio** (FDM) or **Formlabs PreForm** (resin), as appropriate.
@@ -182,7 +194,7 @@ STL does not encode units: **all model dimensions should be checked in millimete
 | [grasshopper/](grasshopper/) | Parametric CAD definitions, including historical experiments and current V5 mold revisions |
 | [models/](models/) | Torso and placement reference geometry |
 | [V5 mold progress](docs/INSERT_AND_FUNNEL_PROGRESS.md) | Product subversions, original CAD filenames and fabrication checks |
-| [Torso assembly](docs/torso-assembly/README.md) | R1–R6 engineering revisions and assembly records |
+| [Torso assembly](docs/torso-assembly/README.md) | Historical R1–R6 revisions and current V5 lowered R2 FIX1 continuation |
 | [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) | Historical sample and mechanism studies |
 | [GHX organization](docs/TrachPal_GHX_整理说明.md) | Historical Grasshopper component organization |
 
@@ -199,10 +211,10 @@ A frontend-only kit configurator (see [web/](web/)) walks through five stages: P
 ## Development priorities
 
 - [ ] Verify direct silicone insert fit and retention in the customized torso openings.
-- [ ] Verify the R6 torso assembly, including flush mating surfaces and rear fastening.
-- [ ] Move the upper/lower torso split down, to about 2.5 cm above the upper edge of the G-tube opening, so pressing does not separate the halves.
+- [ ] Verify the current lowered R2 FIX1 waist seam on the final scaled, pre-opened torso; retain R6 as a historical comparison.
+- [ ] Validate the implemented split 25 mm above the G-tube opening upper edge in Rhino and physical tests; confirm that pressing does not separate the halves.
 - [ ] Add side split lines (four-piece torso) for boxed packaging, and test the lowered-split option where the lower part slides into the upper torso.
-- [ ] Scale the chest height down to better match a child's proportions.
+- [ ] Complete the upstream chest/overall scaling and site-point remapping before final opening and seam generation.
 - [ ] Prototype a transparent airway tube connected to the tracheostomy insert to show suction depth.
 - [ ] Validate V5.3 mold, bridge and funnel geometry across supported tube presets.
 - [ ] Test bridge positioning, clamp access, vent clearance, injection leakage and demolding.
@@ -227,3 +239,4 @@ Some reference materials may require access permission. Review permissions and c
 ## Acknowledgment and project status
 
 TrachPal builds on earlier pediatric tracheostomy training-model work and ongoing conversations among clinical collaborators and the Cornell Tech MakerLAB. This repository records an evolving design and fabrication process; inclusion of a prototype or experiment does not imply clinical approval, safety validation, or readiness for caregiver distribution.
+

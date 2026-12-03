@@ -1,0 +1,112 @@
+{
+  "base": "R2 FIX1",
+  "reference_scope": "Repository torso_basic with diagnostic openings reconstructed at the archived R2 standalone test sites; not the user-selected unsplit production mesh",
+  "gtube_upper_edge_xyz": [
+    18.117773784511076,
+    -74.55016349226318,
+    156.2553117038657
+  ],
+  "seam_z_mm": 181.2553117038657,
+  "offset_mm": 25.0,
+  "resolved_ratio": 0.25085194567533103,
+  "legacy_default_seam_z_mm": 247.32350692749023,
+  "modes": {
+    "1": {
+      "log": "PASS | SEAM ONLY R2 | LOCAL TEST\nExisting holes and wall retained; no new bores, offset or global remesh.\nSplit Z 181.255 mm | 1 snap(s), 0 guide(s).\nSlot gap 0.35 mm per side | hook undercut 0.45 mm.\nClosed oriented manifold solids; one connected body per part.\nAssembly overlap 0.000000 mm3; overlap at 1 mm axial lift 3.825 mm3.\nGeometry time 0.03 s on THIS computer (not a runtime guarantee).\nPrint TEST pair first. Flexure, fit and durability remain untested.\nFull outputs are released only in MODE 2.\nInput cleanup: not run.",
+      "parts": {
+        "test_upper": {
+          "watertight": true,
+          "winding_consistent": true,
+          "connected_components": 1,
+          "faces": 208,
+          "volume_mm3": 2158.9527440252605,
+          "STL_roundtrip": true,
+          "rhino3dm_mesh_valid_and_closed": true
+        },
+        "test_lower": {
+          "watertight": true,
+          "winding_consistent": true,
+          "connected_components": 1,
+          "faces": 500,
+          "volume_mm3": 2963.5581264740554,
+          "STL_roundtrip": true,
+          "rhino3dm_mesh_valid_and_closed": true
+        }
+      }
+    },
+    "2": {
+      "log": "PASS | SEAM ONLY R2 | FULL BODY\nExisting holes and wall retained; no new bores, offset or global remesh.\nSplit Z 181.255 mm | 4 snap(s), 4 guide(s).\nSlot gap 0.35 mm per side | hook undercut 0.45 mm.\nClosed oriented manifold solids; one connected body per part.\nAssembly overlap 0.000000 mm3; overlap at 1 mm axial lift 15.300 mm3.\nGeometry time 0.09 s on THIS computer (not a runtime guarantee).\nPrint TEST pair first. Flexure, fit and durability remain untested.\nFull outputs are released only in MODE 2.\nInput cleanup: not run.",
+      "parts": {
+        "upper": {
+          "watertight": true,
+          "winding_consistent": true,
+          "connected_components": 1,
+          "faces": 5406,
+          "volume_mm3": 433082.67973973835,
+          "STL_roundtrip": true,
+          "rhino3dm_mesh_valid_and_closed": true
+        },
+        "lower": {
+          "watertight": true,
+          "winding_consistent": true,
+          "connected_components": 1,
+          "faces": 3996,
+          "volume_mm3": 153893.55182206136,
+          "STL_roundtrip": true,
+          "rhino3dm_mesh_valid_and_closed": true
+        },
+        "test_upper": {
+          "watertight": true,
+          "winding_consistent": true,
+          "connected_components": 1,
+          "faces": 208,
+          "volume_mm3": 2158.952744025261,
+          "STL_roundtrip": true,
+          "rhino3dm_mesh_valid_and_closed": true
+        },
+        "test_lower": {
+          "watertight": true,
+          "winding_consistent": true,
+          "connected_components": 1,
+          "faces": 500,
+          "volume_mm3": 2963.5581264740576,
+          "STL_roundtrip": true,
+          "rhino3dm_mesh_valid_and_closed": true
+        }
+      },
+      "assembled_overlap_mm3": 0.0,
+      "retention_overlap_at_1mm_lift_mm3": 15.300000000000184,
+      "max_bidirectional_surface_distance_outside_seam_band_mm": 6.0642981237290495e-06,
+      "preservation_sample_count": 9468,
+      "seam_band_mm": [
+        151.2553117038657,
+        211.2553117038657
+      ]
+    }
+  },
+  "translation_check": {
+    "shift_xyz_mm": [
+      35.0,
+      1174.0,
+      -12.0
+    ],
+    "max_bidirectional_surface_distance_after_inverse_translation_mm": 6.0642981237290495e-06
+  },
+  "legacy_height_regression": {
+    "scope": "Original and new core at the same .46 height on the same reference shell",
+    "max_part_volume_difference_mm3": 0.0,
+    "triangle_counts_match": true
+  },
+  "invalid_references_rejected": [
+    "centre_from_another_model",
+    "nonfinite",
+    "invalid_offset"
+  ],
+  "elapsed_seconds": 1.520612956999912,
+  "not_tested": [
+    "Rhino / Grasshopper host execution",
+    "Bambu Studio slicing",
+    "user-selected mesh with current actual opening",
+    "physical fit, release force and fatigue"
+  ]
+}

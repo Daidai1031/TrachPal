@@ -1,0 +1,68 @@
+{
+  "project_version": "V5",
+  "engineering_revision": "TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1",
+  "upstream": "torso scaling and point remapping; final wall/opening generation or verification",
+  "current_input": "Final complete pre-opened hollow torso mesh + its G-tube opening upper-edge point",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 21427,
+      "sha256": "da57ac2f11d8d8d09bcf473da77b16a72976de13b19d96c1de0ceb766256edcf",
+      "git_blob_sha1": "f4544ab8bca93dc4157f2fe51a4a5e484ce5b441"
+    },
+    {
+      "path": "assets/v5/torso/R2_FIX1_Waist_Preview.png",
+      "bytes": 310856,
+      "sha256": "5a817f9d71f4fae8ee49a901403ff2124babad83d621d689b2b425f19d48bdc6",
+      "git_blob_sha1": "ece456b3184fdc121f36fd2ca500ead020fe9881"
+    },
+    {
+      "path": "docs/torso-assembly/R2_FIX1_WAIST_GTubeTop25_R1.md",
+      "bytes": 7722,
+      "sha256": "b01945fabf08be4469e2a073ad1fefc991341f18b6df9e65c12b207b2f12c45d",
+      "git_blob_sha1": "810d923ba597b9627a6a313fa28fc004e6354413"
+    },
+    {
+      "path": "docs/torso-assembly/README.md",
+      "bytes": 5330,
+      "sha256": "e75069e5218d63d3f9ea59f8a0a6bf48258d02aadcca7c07c19b1185b322a6e9",
+      "git_blob_sha1": "f739ada41f8d91540479dec9ad16f23101318ba6"
+    },
+    {
+      "path": "docs/torso-assembly/V5_TORSO_PROGRESS.md",
+      "bytes": 6248,
+      "sha256": "5847a4d6d097fc959fcf0567056caf50e493bcd5b4c252ea639e9087fe6cdd2f",
+      "git_blob_sha1": "c4aea472b5e13c00df51e2f638e778faf4ad42b4"
+    },
+    {
+      "path": "docs/torso-assembly/VERSION_HISTORY.md",
+      "bytes": 6762,
+      "sha256": "fbf457d72c22ab7f83199c407188cd07f90f9c0ceeff333f4f050c9bc129db0e",
+      "git_blob_sha1": "a13462503db9506643f1e847f6461ca2cab3752f"
+    },
+    {
+      "path": "docs/torso-assembly/validation/R2_FIX1_Waist_GTubeTop25_R1.json",
+      "bytes": 4443,
+      "sha256": "f0a184c0c1bb784585d00d231294216061c7002170d04850e7aacb9ab0d5078e",
+      "git_blob_sha1": "077db613c0e7f2609363cae6fd148d77ada4c076"
+    },
+    {
+      "path": "docs/torso-assembly/validation/R2_FIX1_Waist_GTubeTop25_R1_source_comparison.json",
+      "bytes": 630,
+      "sha256": "db8c757e111b6e607331438bcce9b6a174668f47a0a0cf2d8d8b15e626f87330",
+      "git_blob_sha1": "41e3e58d3de99dff916b3451d7dba8f99d76e611"
+    },
+    {
+      "path": "grasshopper/torso-assembly/TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1.ghx",
+      "bytes": 132038,
+      "sha256": "9ddf60956442b8fe0337c6860d22520082c6ccfa56dcc6676497356120687ac0",
+      "git_blob_sha1": "ff8a70074ebdd1fc4934109dd0753ab680fcbe97"
+    },
+    {
+      "path": "grasshopper/torso-assembly/source/TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1.py",
+      "bytes": 23740,
+      "sha256": "b026629a2b6d8656547a060156477b3a56c3447ff4b27aa2ed62e92a90a6fdd6",
+      "git_blob_sha1": "1e2ba65a242f1ee693b704c35393c9d5365686a8"
+    }
+  ]
+}

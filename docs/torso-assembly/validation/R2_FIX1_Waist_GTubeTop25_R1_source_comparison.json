@@ -1,0 +1,31 @@
+{
+  "base_sha256": "1f6e37b5979474b849c3737ee76cd8633a2bd5c301af93a50dced6b80dcf97a4",
+  "baseline_embedded_source_matches_current_GitHub": true,
+  "unchanged_definitions": [
+    "vadd",
+    "vmul",
+    "dot",
+    "unit",
+    "cross",
+    "triangulate",
+    "prism",
+    "rect",
+    "bridge",
+    "rooted_prism",
+    "latch",
+    "guide",
+    "SeamBackend"
+  ],
+  "clarification_only_error_messages": [
+    "inner_v",
+    "make_site"
+  ],
+  "changes": [
+    "build_seam height source and bounds check",
+    "resolve_waist_height",
+    "Rhino entry point and UI"
+  ],
+  "input_count": 12,
+  "output_count": 6,
+  "default_mode": 2
+}
