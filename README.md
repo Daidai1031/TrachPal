@@ -153,7 +153,7 @@ The initial depth factor was 0.78. After visual testing in Rhino, the designer p
 - [Standalone Torso Customization GHX](grasshopper/TrachPal_Torso_Customization_V1.ghx)
 - [Customization parameters, visual tests and standalone demo](docs/TORSO_CUSTOMIZATION.md)
 
-The module has been opened and visually tested in Rhino 8. Screenshot uploads are pending. Clinical placement, downstream integration and physical fabrication remain unverified.
+The module has been opened and visually tested in Rhino 8. Clinical placement, downstream integration and physical fabrication remain unverified.
 
 #### Lowered snap seam — December 3
 
@@ -186,54 +186,30 @@ The designer confirmed that the two-piece V4 runs in Rhino. It is retained uncha
 
 #### Torso V4 — Bambu Studio slicing note (December 3)
 
-- **Observed:** The two-piece upper STL (`torsov4_2pieces_upper_0.88d.stl`) triggered an unsupported-overhang warning for five regions. The three-piece upper shell was also reviewed for print orientation and its limited bed-contact area.
-- **User-confirmed adjustment:** Add a **brim with an 8 mm width** in Bambu Studio. This helped with the slicing/setup issue reported during the torso print preparation.
-- Recommended starting point for thin, upright torso shells: use an outer brim, 8 mm wide, and inspect the first layer and support coverage in Preview. A brim improves bed adhesion; it does not replace overhang supports.
-- December 3 three-piece slicing previews confirm Outer brim (8 mm), brim-object gap 0.1 mm, Tree (auto) support at 30°, and PLA Basic on a Bambu Lab H2S with a 0.4 mm nozzle and 0.20 mm Standard profile. Physical print completion and elimination of every overhang warning remain unconfirmed.
+- **Observed:** The two-piece upper STL (`torsov4_2pieces_upper_0.88d.stl`) triggered an unsupported-overhang warning for five regions. The three-piece upper shells were also reviewed for print orientation and their limited bed-contact area.
+- **User-confirmed adjustment:** Add an **outer brim, 8 mm wide**, in Bambu Studio. A brim improves bed adhesion; it does not replace overhang supports.
+- **Settings in the previews:** Bambu Lab H2S, 0.4 mm nozzle, 0.20 mm Standard, PLA Basic, brim-object gap 0.1 mm, Tree (auto) support at 30°.
 
-| Three-piece print plate | Total filament | Support filament | Estimated time |
-| --- | ---: | ---: | --- |
-| Plate 1 — Lower | 107.45 g | 6.32 g | 3h30m |
-| Plate 3 — Upper shell | 157.66 g | 26.86 g | 4h56m |
-| Plate 4 — Upper shell | 217.17 g | 53.55 g | 8h19m |
-| **Total** | **482.28 g** | **86.73 g** | **16h45m** |
+<table>
+  <tr>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/plate1_lower.png" alt="Plate 1 lower torso slicing" width="230"><br><sub>Plate 1 — Lower<br>107.45 g · 3h30m</sub></td>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/plate2_upper_2pieces.png" alt="Plate 2 two-piece upper slicing" width="230"><br><sub>Plate 2 — Upper (two-piece)<br>343.18 g · 11h12m</sub></td>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/plate3_upper.png" alt="Plate 3 upper front shell slicing" width="230"><br><sub>Plate 3 — Upper front<br>157.66 g · 4h56m</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/plate4_upper.png" alt="Plate 4 upper back shell slicing" width="230"><br><sub>Plate 4 — Upper back<br>217.17 g · 8h19m</sub></td>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/plate5_upper_combined.png" alt="Plate 5 both upper shells slicing" width="230"><br><sub>Plate 5 — Both upper shells<br>375.33 g · 13h13m</sub></td>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/support_settings.png" alt="Support settings" width="230"><br><sub>Support: tree (auto), 30° threshold</sub></td>
+  </tr>
+</table>
 
-[Full slicing parameters, material breakdown and screenshot references](docs/TORSO_V4_3PIECES.md#bambu-studio-slicing-record--2026-12-03). Upper front/back plate mapping is not yet confirmed. These figures are slicer estimates, not measured fabrication results.
+| Layout (shared lower torso, Plate 1) | Plates | Total filament | Support | Est. time |
+| --- | ---: | ---: | ---: | ---: |
+| Two-piece (1 + 2) | 2 | **450.63 g** | 65.01 g | **14h42m** |
+| Three-piece, separate uppers (1 + 3 + 4) | 3 | 482.28 g | 86.73 g | 16h45m |
+| Three-piece, combined upper (1 + 5) | 2 | 482.78 g | 87.38 g | 16h43m |
 
-**Two-piece vs. three-piece slicing comparison (shared lower torso):**
-
-| Metric | Two-piece | Three-piece | Three-piece increase |
-| --- | ---: | ---: | ---: |
-| Model filament | 385.62 g | 395.56 g | 9.94 g |
-| Support filament | 65.01 g | 86.73 g | 21.72 g |
-| Total filament | **450.63 g** | **482.28 g** | **31.65 g (+7.0%)** |
-| Filament length | 148.69 m | 159.13 m | 10.44 m |
-| Estimated print time | **14h42m** | **16h45m** | **2h03m (+13.9%)** |
-| Estimated cost (currency unspecified) | 7.21 | 7.71 | 0.50 (+6.9%) |
-
-Plate 2 (complete upper, two-piece variant): 343.18 g total, including 58.69 g support, 11h12m estimated time. Both totals reuse Plate 1 because the three-piece GHX passes through the original lower torso; identical lower slicing settings are assumed. Most of the additional material is support. Packaging benefits and physical assembly remain to be tested.
-
-![Two-piece upper slicing preview](assets/torso-v4-3pieces/plate2_upper_2pieces.png)
-
-[Two-piece detailed slicing record and comparison](docs/TORSO_V4.md#bambu-studio-two-piece-slicing-record--2026-12-03). Screenshot upload pending.
-
-**Alternative: three-piece upper shells printed together (Plate 5).** The December 3 preview estimates 375.33 g (294.27 g model + 81.06 g support), 123.84 m, 13h13m and cost 6.00 for both upper shells on one plate.
-
-| Complete torso metric | Two-piece (1+2) | Three-piece separate (1+3+4) | Three-piece combined upper (1+5) |
-| --- | ---: | ---: | ---: |
-| Plates | 2 | 3 | 2 |
-| Model filament | 385.62 g | 395.56 g | 395.40 g |
-| Support filament | 65.01 g | 86.73 g | 87.38 g |
-| Total filament | **450.63 g** | **482.28 g** | **482.78 g** |
-| Filament length | 148.69 m | 159.13 m | 159.29 m |
-| Estimated time | **14h42m** | **16h45m** | **16h43m** |
-| Estimated cost (currency unspecified) | 7.21 | 7.71 | 7.72 |
-
-Combined upper printing saves one plate and 2 minutes versus separate upper printing, at 0.50 g additional filament. Compared with the two-piece torso it adds 32.15 g (7.1%) and 2h01m (13.7%). The primary benefit is fewer print starts and plate changes, not a substantial material or time saving. These are slicer estimates using the same lower plate; physical reliability remains unverified.
-
-![Plate 5 — Both upper shells on one plate](assets/torso-v4-3pieces/plate5_upper_combined.png)
-
-Screenshot upload pending. [Detailed Plate 5 settings and comparison](docs/TORSO_V4_3PIECES.md).
+The three-piece layout adds about 31–32 g (+7%) and roughly 2 h (+14%) over the two-piece torso, mostly as support material. Printing both upper shells on one plate saves a plate change, not meaningful material or time. These are slicer estimates, not measured results; physical printing, assembly and packaging benefits remain to be tested. Full settings and comparison: [two-piece record](docs/TORSO_V4.md#bambu-studio-two-piece-slicing-record--2026-12-03) · [three-piece record](docs/TORSO_V4_3PIECES.md#bambu-studio-slicing-record--2026-12-03).
 
 #### Mold and funnel iterations — December 2
 
