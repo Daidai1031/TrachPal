@@ -23,7 +23,6 @@ TrachPal supports repeated caregiver practice at the bedside and at home after d
 | --- | --- |
 | [Basic Rhino model](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/models/torso_scale_1.0.3dm) | Original torso and two center points |
 | [Insert & Mold GHX](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_V5_3_External_Collar_1202.ghx) | Generate silicone reference and V5.3 molds |
-| [Torso Customization GHX](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_Torso_Customization_V1.ghx) | Demonstrate size and depth changes |
 | [Three-Piece Torso GHX](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_Torso_V4_3Pieces.ghx) | Generate openings and three final shells |
 
 **Workflow:** Configure → confirm tube locations → generate CAD → bake → export STL → slice → print → cast silicone → assemble.
@@ -73,6 +72,10 @@ Tools: Rhino 8 + Grasshopper, Bambu Studio (PLA), Formlabs PreForm (resin). Use 
 <td width="50%"><img src="assets/torso-v4/torso_depth_preview_086.png" alt="Scaled torso and reference points"><br><sub>Customized torso and mapped points</sub></td>
 </tr>
 </table>
+
+<img src="assets/guide/bake%20back.png" alt="Baking the upper back shell in Grasshopper" width="720">
+
+*Three-piece torso: baking the upper back shell.*
 
 - Two-piece V4 runs in Rhino; three-piece V4 uses an additional upper front/back split.
 - Assemble the upper shells first, then attach the lower torso.
