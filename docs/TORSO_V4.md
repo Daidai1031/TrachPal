@@ -74,7 +74,37 @@ G-tube 孔沿局部表面法线开出，倾斜或曲率会改变其外侧边缘�
 - 接缝区域以外的开孔壳体表面保留、整体平移后高度一致、MODE=1 行为、实心输入与非法孔径拒绝。
 - 三个组件的实际连线、XML、GUID、参数计数和源码一致性；定制脚本与旧接缝几何核心保持不变。
 
-**未完成：集成 V4 在 Rhino／Grasshopper 主程序中的运行、Bambu Studio 切片、用户当前实际 mesh 的生成、实物配合／释放／疲劳和临床点位核对。** 独立定制模块的视觉测试记录不等于本集成版已经在 Rhino 中运行。
+**更新：** 用户已确认两片 V4 可在 Rhino 中运行，并提供 Bambu Studio 切片预览。实际打印、实物配合／释放／疲劳和临床点位核对仍待确认。
+
+## Bambu Studio 两片式切片记录 — 2026-12-03
+
+| 打印板 | 模型 (g) | 支撑 (g) | 总耗材 (g) | 总长度 (m) | 总时间 | 软件估算成本 |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| Plate 1 — Lower（共用） | 101.13 | 6.32 | 107.45 | 35.45 | 3h30m | 1.72 |
+| Plate 2 — Full Upper | 284.49 | 58.69 | 343.18 | 113.24 | 11h12m | 5.49 |
+| **合计** | **385.62** | **65.01** | **450.63** | **148.69** | **14h42m** | **7.21** |
+
+Plate 2 截图确认 Bambu Lab H2S、PLA Basic、0.4 mm Standard nozzle、0.20 mm Standard profile、Tree (auto) / Default、30° threshold、On build plate only / Support critical regions only / Remove small overhangs 均关闭、Raft layers 0、Initial layer density 90%、Initial layer expansion -1 mm。支撑基底与界面材料为 Default。此前记录的 Outer brim 8 mm 为项目切片设置，本张截图没有显示 Brim 参数。
+
+![Plate 2 — Full Upper slicing preview](../assets/torso-v4-3pieces/plate2_upper_2pieces.png)
+
+图片等待用户上传 PNG；以下均为切片估算，不代表实物打印成功。
+
+### 两片式与三片式对比
+
+| 指标 | 两片式（Plate 1 + 2） | 三片式（Plate 1 + 3 + 4） | 三片式增量 |
+| --- | ---: | ---: | ---: |
+| 模型耗材 | 385.62 g | 395.56 g | +9.94 g |
+| 支撑耗材 | 65.01 g | 86.73 g | +21.72 g |
+| 总耗材 | **450.63 g** | **482.28 g** | +31.65 g (+7.0%) |
+| 耗材长度 | 148.69 m | 159.13 m | +10.44 m |
+| 支撑占比 | 14.4% | 18.0% | +3.6 percentage points |
+| 总时间 | **14h42m** | **16h45m** | +2h03m (+13.9%) |
+| 软件估算成本 | 7.21 | 7.71 | +0.50 (+6.9%) |
+
+两种方案共用 Plate 1 Lower（依据三片 GHX 直接传递原下半身的设计），比较假设其切片设置与耗材不变。时间为各板顺序打印的总时间之和；成本币种未显示。三片式额外支撑占新增耗材约 68.6%，可能换来更紧凑的包装及更容易接触内部支撑，但实际拆支撑、装配、包装和耐久性尚未验证。
+
+[三片式详细打印记录](TORSO_V4_3PIECES.md)
 
 ## 文件
 
