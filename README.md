@@ -198,7 +198,7 @@ The designer confirmed that the two-piece V4 runs in Rhino. It is retained uncha
 | Plate 4 — Upper shell | 217.17 g | 53.55 g | 8h19m |
 | **Total** | **482.28 g** | **86.73 g** | **16h45m** |
 
-[Full slicing parameters, material breakdown and screenshot references](docs/TORSO_V4_3PIECES.md#bambu-studio-切片记录--2026-12-03). Upper front/back plate mapping is not yet confirmed. These figures are slicer estimates, not measured fabrication results.
+[Full slicing parameters, material breakdown and screenshot references](docs/TORSO_V4_3PIECES.md#bambu-studio-slicing-record--2026-12-03). Upper front/back plate mapping is not yet confirmed. These figures are slicer estimates, not measured fabrication results.
 
 **Two-piece vs. three-piece slicing comparison (shared lower torso):**
 
@@ -215,7 +215,7 @@ Plate 2 (complete upper, two-piece variant): 343.18 g total, including 58.69 g s
 
 ![Two-piece upper slicing preview](assets/torso-v4-3pieces/plate2_upper_2pieces.png)
 
-[Two-piece detailed slicing record and comparison](docs/TORSO_V4.md#bambu-studio-两片式切片记录--2026-12-03). Screenshot upload pending.
+[Two-piece detailed slicing record and comparison](docs/TORSO_V4.md#bambu-studio-two-piece-slicing-record--2026-12-03). Screenshot upload pending.
 
 **Alternative: three-piece upper shells printed together (Plate 5).** The December 3 preview estimates 375.33 g (294.27 g model + 81.06 g support), 123.84 m, 13h13m and cost 6.00 for both upper shells on one plate.
 
@@ -289,8 +289,34 @@ Volumes are per insert, calculated analytically from V5.3 geometry (including th
 
 ## Detailed notes
 
-- Resin mold notes ([English](docs/RESIN_MOLD_NOTES_EN.md) · [中文](docs/RESIN_MOLD_NOTES.md)) — V4 resin printing, post-processing, coating, and casting observations.
-- Panel connection tests ([English](docs/PANEL_CONNECTION_TESTS_EN.md) · [中文](docs/PANEL_CONNECTION_TESTS.md)) — V1 magnetic vs. V2 battery-cover snap vs. V3 slide-lock comparison.
+### Torso design and fabrication
+
+| Document | Contents |
+| --- | --- |
+| [Torso customization](docs/TORSO_CUSTOMIZATION.md) | Overall scale, chest depth (0.88), and site remapping |
+| [Torso V4 — Two-piece](docs/TORSO_V4.md) | Integrated customization, automatic openings, waist seam, and slicing |
+| [Torso V4 — Three-piece](docs/TORSO_V4_3PIECES.md) | Upper front/back split, assembly, print settings, and three-layout comparison |
+| [V5 torso progress](docs/torso-assembly/V5_TORSO_PROGRESS.md) | Design decisions, CAD workflow, and validation status |
+| [Standalone lowered waist seam](docs/torso-assembly/R2_FIX1_WAIST_GTubeTop25_R1.md) | R2 FIX1 snap interface, 25 mm offset, and parameters |
+
+### Silicone inserts and casting
+
+| Document | Contents |
+| --- | --- |
+| [Insert and funnel development](docs/INSERT_AND_FUNNEL_PROGRESS.md) | V5.0–V5.3 molds, funnel revisions, tube presets, and slicing estimates |
+| [Resin mold notes](docs/RESIN_MOLD_NOTES.md) | Resin printing, post-processing, coating, and casting observations |
+
+### Historical experiments and engineering records
+
+| Document | Contents |
+| --- | --- |
+| [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) | Magnetic, snap-fit, and slide-lock samples |
+| [Grasshopper organization](docs/TrachPal_GHX_整理说明.md) | Early component layout, data flow, and legacy cleanup |
+| [Torso assembly archive](docs/torso-assembly/README.md) | Historical R1–R6 definitions and documentation index |
+| [Design decisions](docs/torso-assembly/DECISIONS.md) | Requirements, rejected concepts, and rationale |
+| [Revision history](docs/torso-assembly/VERSION_HISTORY.md) | GHX revisions, status, and file hashes |
+| [Printing and validation](docs/torso-assembly/PRINT_AND_VALIDATION.md) | Historical R6 assembly, orientation, support troubleshooting, and checks |
+| [November 17–18 session notes](docs/torso-assembly/SESSION_2026-11-17_18.md) | Chronological design discussion and debugging record |
 
 ## Current CAD and fabrication workflow
 
