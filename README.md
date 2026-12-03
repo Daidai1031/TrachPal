@@ -22,10 +22,12 @@ TrachPal supports repeated caregiver practice at the bedside and at home after d
 | Download | Purpose |
 | --- | --- |
 | [Basic Rhino model](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/models/torso_scale_1.0.3dm) | Original torso and two center points |
-| [Insert & Mold GHX](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_V5_3_External_Collar_1202.ghx) | Generate silicone reference and V5.3 molds |
-| [Three-Piece Torso GHX](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_Torso_V4_3Pieces.ghx) | Generate openings and three final shells |
+| [Insert & Mold GHX](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_V5_3_External_Collar_1202.ghx) | Generate silicone reference and V5.3 molds (verified) |
+| [Three-Piece Torso GHX](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_Torso_V4_3Pieces.ghx) | Generate openings and three final shells (verified) |
 
 **Workflow:** Configure → confirm tube locations → generate CAD → bake → export STL → slice → print → cast silicone → assemble.
+
+The two GHX files above are the verified versions. Other GHX files in `grasshopper/` are kept as iteration history.
 
 Tools: Rhino 8 + Grasshopper, Bambu Studio (PLA), Formlabs PreForm (resin). Use millimeters.
 
