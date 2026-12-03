@@ -217,6 +217,24 @@ Plate 2 (complete upper, two-piece variant): 343.18 g total, including 58.69 g s
 
 [Two-piece detailed slicing record and comparison](docs/TORSO_V4.md#bambu-studio-两片式切片记录--2026-12-03). Screenshot upload pending.
 
+**Alternative: three-piece upper shells printed together (Plate 5).** The December 3 preview estimates 375.33 g (294.27 g model + 81.06 g support), 123.84 m, 13h13m and cost 6.00 for both upper shells on one plate.
+
+| Complete torso metric | Two-piece (1+2) | Three-piece separate (1+3+4) | Three-piece combined upper (1+5) |
+| --- | ---: | ---: | ---: |
+| Plates | 2 | 3 | 2 |
+| Model filament | 385.62 g | 395.56 g | 395.40 g |
+| Support filament | 65.01 g | 86.73 g | 87.38 g |
+| Total filament | **450.63 g** | **482.28 g** | **482.78 g** |
+| Filament length | 148.69 m | 159.13 m | 159.29 m |
+| Estimated time | **14h42m** | **16h45m** | **16h43m** |
+| Estimated cost (currency unspecified) | 7.21 | 7.71 | 7.72 |
+
+Combined upper printing saves one plate and 2 minutes versus separate upper printing, at 0.50 g additional filament. Compared with the two-piece torso it adds 32.15 g (7.1%) and 2h01m (13.7%). The primary benefit is fewer print starts and plate changes, not a substantial material or time saving. These are slicer estimates using the same lower plate; physical reliability remains unverified.
+
+![Plate 5 — Both upper shells on one plate](assets/torso-v4-3pieces/plate5_upper_combined.png)
+
+Screenshot upload pending. [Detailed Plate 5 settings and comparison](docs/TORSO_V4_3PIECES.md).
+
 #### Mold and funnel iterations — December 2
 
 The standalone Grasshopper definition isolates silicone insert and mold fabrication from the historical panel experiments. A fourth tracheostomy tube preset (6.0) was added alongside 4.0, 4.5 and 5.0. The earlier twist-lock funnel was fragile; a raised socket experiment was abandoned after vent interference. The subsequent iterations change both the mold and the pouring assembly, so they are numbered as V5 product subversions rather than separate funnel releases.
