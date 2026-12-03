@@ -1,7 +1,5 @@
 # Resin Mold Notes
 
-[中文版](RESIN_MOLD_NOTES.md) | English
-
 > Scope: Experience using resin 3D printing to make silicone casting molds during TrachPal V4.
 > Status: Process notes for a research prototype, **not a validated standard procedure**. Items marked “to be confirmed” have not been documented and need further testing or comparison with the resin manufacturer's instructions.
 
@@ -34,7 +32,7 @@
 
 ### 2.1 Modeling and print preparation
 
-- Molds are generated in Rhino + Grasshopper and include A/B cavity halves, a core, alignment pins/holes, a pouring inlet, vents, and engraved dates/tube models (see the [Grasshopper organization notes, in Chinese](TrachPal_GHX_整理说明.md)).
+- Molds are generated in Rhino + Grasshopper and include A/B cavity halves, a core, alignment pins/holes, a pouring inlet, vents, and engraved dates/tube models (see the [Grasshopper organization notes](TrachPal_GHX_整理说明.md)).
 - Set the orientation and generate supports in Formlabs PreForm. Internal cavity surfaces and mold mating faces are critical; avoid support marks on these surfaces where possible. Current orientation angles: to be confirmed.
 - STL files do not encode units. Confirm dimensions in **mm** before printing.
 
