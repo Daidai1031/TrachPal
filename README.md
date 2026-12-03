@@ -244,15 +244,16 @@ The standalone Grasshopper definition isolates silicone insert and mold fabricat
 | **V5.0** | External removable bridge replaces fragile twist-lock; separate funnel, core and two mold halves. | 42m 11s; 15.69 g |
 | **V5.1** | Add bridge locating stops and a shallow anti-spill ring with matching funnel recess; shorten bridge legs and stops to accommodate external clamps. | 50m 35s; 15.91 g including 0.09 g support |
 | **V5.2** | Move four locating stops to the mold roof, keeping outer print faces flush; retain short bridge legs, anti-spill interface and clamp access. | 42m 49s; 15.66 g |
-| **V5.3** | Reverse the anti-spill interface: a thin raised collar surrounds the funnel nozzle, with increased slip clearance and local vent relief. | Pending slicing |
+| **V5.3** | Reverse the anti-spill interface: a thin raised collar surrounds the funnel nozzle, with increased slip clearance and local vent relief. | 42m 1s; 15.28 g |
 
-The estimates are from the three user-provided Bambu Studio previews, not measured print results. The association of V5.1 with the intermediate locating-stop/short-leg CAD revisions and V5.2 with the roof-stop revision follows the design sequence; the exact exported STL provenance has not been independently confirmed.
+The estimates are from the four user-provided Bambu Studio previews, not measured print results. The association of V5.1 with the intermediate locating-stop/short-leg CAD revisions and V5.2 with the roof-stop revision follows the design sequence; the exact exported STL provenance has not been independently confirmed.
 
 <table>
   <tr>
-    <td align="center"><img src="assets/v5/v5.0_bambu-slicing.png" alt="V5.0 Bambu Studio slicing preview" width="260"><br><sub>V5.0 — 42m 11s; 15.69 g</sub></td>
-    <td align="center"><img src="assets/v5/v5.1_bambu-slicing.png" alt="V5.1 Bambu Studio slicing preview" width="260"><br><sub>V5.1 — 50m 35s; 15.91 g</sub></td>
-    <td align="center"><img src="assets/v5/v5.2_bambu-slicing.png" alt="V5.2 Bambu Studio slicing preview" width="260"><br><sub>V5.2 — 42m 49s; 15.66 g</sub></td>
+    <td align="center"><img src="assets/insert-v5/v5.0_bambu-slicing.png" alt="V5.0 Bambu Studio slicing preview" width="200"><br><sub>V5.0 — 42m 11s; 15.69 g</sub></td>
+    <td align="center"><img src="assets/insert-v5/v5.1_bambu-slicing.png" alt="V5.1 Bambu Studio slicing preview" width="200"><br><sub>V5.1 — 50m 35s; 15.91 g</sub></td>
+    <td align="center"><img src="assets/insert-v5/v5.2_bambu-slicing.png" alt="V5.2 Bambu Studio slicing preview" width="200"><br><sub>V5.2 — 42m 49s; 15.66 g</sub></td>
+    <td align="center"><img src="assets/insert-v5/v5.3_bambu-slicing.png" alt="V5.3 Bambu Studio slicing preview" width="200"><br><sub>V5.3 — 42m 1s; 15.28 g</sub></td>
   </tr>
 </table>
 

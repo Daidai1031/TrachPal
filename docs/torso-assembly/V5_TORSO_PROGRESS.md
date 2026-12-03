@@ -63,7 +63,7 @@ The upstream [TrachPal_Torso_Customization_V1.ghx](../../grasshopper/TrachPal_To
 | Historical flexible latch basis | [Original R2 FIX1](../../grasshopper/torso-assembly/archive/TrachPal_Torso_SeamOnly_R2_FIX1.ghx) | Original bytes retained |
 | Historical screw design | [R6 double-rim](../../grasshopper/torso-assembly/TrachPal_Torso_OptionB_DoubleRim_FlatBase_R6.ghx) | Comparison only; not the selected interface basis |
 
-![Lowered seam on reference torso](../../assets/v5/torso/R2_FIX1_Waist_Preview.png)
+![Lowered seam on reference torso](../../assets/insert-v5/torso/R2_FIX1_Waist_Preview.png)
 
 The illustration uses the repository reference torso and diagnostic holes reconstructed from historical parameters, not the designer's current model or a verified scaling output. Actual seam height follows the current input edge.
 

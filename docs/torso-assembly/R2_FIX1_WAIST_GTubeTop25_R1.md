@@ -83,7 +83,7 @@ Completed checks:
 
 For the reference model, old default seam Z ≈247.324 mm, new Z ≈181.255 mm, lowering approximately 66.068 mm. Actual input height is determined by the selected edge point.
 
-![Lowered seam on reference model](../../assets/v5/torso/R2_FIX1_Waist_Preview.png)
+![Lowered seam on reference model](../../assets/insert-v5/torso/R2_FIX1_Waist_Preview.png)
 
 Outstanding for this standalone revision: Rhino/Grasshopper host execution, generation using the actual input mesh, Bambu Studio slicing and physical assembly/disassembly. Independent rhino3dm checks are not Rhino host execution. Material, orientation and curvature require physical verification.
 
