@@ -178,6 +178,12 @@ The **Seam Offset ABOVE GTUBE TOP** slider defaults to **25 mm** and adjusts fro
 
 The three stages are wired and seven parameter combinations passed standalone geometry checks. Rhino/Grasshopper execution of the integrated definition, slicing and physical fit remain pending. The standalone customization GHX remains available for its separate demonstration.
 
+#### Torso V4 — Three-piece upper front/back variant
+
+The designer confirmed that the two-piece V4 runs in Rhino. It is retained unchanged. [**Torso V4 3Pieces**](grasshopper/TrachPal_Torso_V4_3Pieces.ghx) adds an upper-only split along the two body sides: upper front, upper back and the original lower torso. Assemble the upper front/back along Y first, then join the complete upper to lower along Z. Original-style R2 side latches and short guides stay away from the waist junction; the lower mesh and waist connection remain as in V4.
+
+[Three-piece use and validation notes](docs/TORSO_V4_3PIECES.md). Independent geometry checks passed; Rhino host execution of the new three-piece stage, slicing and physical fit remain pending.
+
 #### Mold and funnel iterations — December 2
 
 The standalone Grasshopper definition isolates silicone insert and mold fabrication from the historical panel experiments. A fourth tracheostomy tube preset (6.0) was added alongside 4.0, 4.5 and 5.0. The earlier twist-lock funnel was fragile; a raised socket experiment was abandoned after vent interference. The subsequent iterations change both the mold and the pouring assembly, so they are numbered as V5 product subversions rather than separate funnel releases.
@@ -275,5 +281,6 @@ Some reference materials may require access permission. Review permissions and c
 ## Acknowledgment and project status
 
 TrachPal builds on earlier pediatric tracheostomy training-model work and ongoing conversations among clinical collaborators and the Cornell Tech MakerLAB. This repository records an evolving design and fabrication process; inclusion of a prototype or experiment does not imply clinical approval, safety validation, or readiness for caregiver distribution.
+
 
 

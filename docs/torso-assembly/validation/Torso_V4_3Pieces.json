@@ -1,0 +1,416 @@
+{
+  "version": "Torso V4 3Pieces",
+  "reference": "Repository torso_basic with historical diagnostic site points, not Rhino host execution",
+  "cases": [
+    {
+      "overall": 1,
+      "depth": 0.88,
+      "offset_mm": 25,
+      "side_ratio": 0.5,
+      "info": {
+        "split_y_mm": 0.28850555419921875,
+        "levels_z_mm": [
+          233.06203611164733,
+          275.71814667467464
+        ],
+        "connectors": [
+          {
+            "side": -1,
+            "world_z": 233.06203611164733,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 275.71814667467464,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 254.390091393161,
+            "kind": "guide"
+          },
+          {
+            "side": 1,
+            "world_z": 233.06203611164733,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 275.71814667467464,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 254.390091393161,
+            "kind": "guide"
+          }
+        ],
+        "upper_retention_overlap_at_1mm_mm3": 15.300000000000042,
+        "waist_retention_overlap_at_1mm_mm3": 15.299999999999894
+      },
+      "overlaps_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower_object_identity_preserved": true,
+      "meshes": {
+        "front": {
+          "triangles": 4790,
+          "volume_mm3": 173178.90398132603,
+          "closed": true,
+          "oriented": true,
+          "connected": true,
+          "STL_roundtrip": true,
+          "rhino3dm_valid_and_closed": true
+        },
+        "back": {
+          "triangles": 4486,
+          "volume_mm3": 219739.74382529242,
+          "closed": true,
+          "oriented": true,
+          "connected": true,
+          "STL_roundtrip": true,
+          "rhino3dm_valid_and_closed": true
+        },
+        "lower": {
+          "triangles": 4010,
+          "volume_mm3": 135664.78220090052,
+          "closed": true,
+          "oriented": true,
+          "connected": true,
+          "STL_roundtrip": true,
+          "rhino3dm_valid_and_closed": true
+        }
+      }
+    },
+    {
+      "overall": 1,
+      "depth": 0.86,
+      "offset_mm": 25,
+      "side_ratio": 0.5,
+      "info": {
+        "split_y_mm": 0.28850555419921875,
+        "levels_z_mm": [
+          233.062608753165,
+          275.7185871681498
+        ],
+        "connectors": [
+          {
+            "side": -1,
+            "world_z": 233.062608753165,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 275.7185871681498,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 254.39059796065737,
+            "kind": "guide"
+          },
+          {
+            "side": 1,
+            "world_z": 233.062608753165,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 275.7185871681498,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 254.39059796065737,
+            "kind": "guide"
+          }
+        ],
+        "upper_retention_overlap_at_1mm_mm3": 15.299999999999814,
+        "waist_retention_overlap_at_1mm_mm3": 15.300000000000084
+      },
+      "overlaps_mm3": [
+        1.1102230246251565e-16,
+        0.0,
+        0.0
+      ],
+      "lower_object_identity_preserved": true
+    },
+    {
+      "overall": 0.9,
+      "depth": 0.88,
+      "offset_mm": 25,
+      "side_ratio": 0.5,
+      "info": {
+        "split_y_mm": 0.28850555419921875,
+        "levels_z_mm": [
+          222.85389306550283,
+          260.57591377775685
+        ],
+        "connectors": [
+          {
+            "side": -1,
+            "world_z": 222.85389306550283,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 260.57591377775685,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 241.71490342162986,
+            "kind": "guide"
+          },
+          {
+            "side": 1,
+            "world_z": 222.85389306550283,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 260.57591377775685,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 241.71490342162986,
+            "kind": "guide"
+          }
+        ],
+        "upper_retention_overlap_at_1mm_mm3": 15.2999999999998,
+        "waist_retention_overlap_at_1mm_mm3": 15.30000000000001
+      },
+      "overlaps_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower_object_identity_preserved": true
+    },
+    {
+      "overall": 1.1,
+      "depth": 0.88,
+      "offset_mm": 25,
+      "side_ratio": 0.5,
+      "info": {
+        "split_y_mm": 0.28850555419921875,
+        "levels_z_mm": [
+          243.27017915779183,
+          290.86037957159243
+        ],
+        "connectors": [
+          {
+            "side": -1,
+            "world_z": 243.27017915779183,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 290.86037957159243,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 267.0652793646921,
+            "kind": "guide"
+          },
+          {
+            "side": 1,
+            "world_z": 243.27017915779183,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 290.86037957159243,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 267.0652793646921,
+            "kind": "guide"
+          }
+        ],
+        "upper_retention_overlap_at_1mm_mm3": 15.300000000000047,
+        "waist_retention_overlap_at_1mm_mm3": 15.300000000000146
+      },
+      "overlaps_mm3": [
+        4.440892098500626e-16,
+        0.0,
+        0.0
+      ],
+      "lower_object_identity_preserved": true
+    },
+    {
+      "overall": 1,
+      "depth": 0.88,
+      "offset_mm": 50,
+      "side_ratio": 0.5,
+      "info": {
+        "split_y_mm": 1.9276364119495923,
+        "levels_z_mm": [
+          248.56203611164733,
+          286.71814667467464
+        ],
+        "connectors": [
+          {
+            "side": -1,
+            "world_z": 248.56203611164733,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 286.71814667467464,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 267.640091393161,
+            "kind": "guide"
+          },
+          {
+            "side": 1,
+            "world_z": 248.56203611164733,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 286.71814667467464,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 267.640091393161,
+            "kind": "guide"
+          }
+        ],
+        "upper_retention_overlap_at_1mm_mm3": 15.29999999999984,
+        "waist_retention_overlap_at_1mm_mm3": 15.300000000000093
+      },
+      "overlaps_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower_object_identity_preserved": true
+    },
+    {
+      "overall": 1,
+      "depth": 0.88,
+      "offset_mm": 10,
+      "side_ratio": 0.5,
+      "info": {
+        "split_y_mm": 0.28850555419921875,
+        "levels_z_mm": [
+          221.36203611164734,
+          266.71814667467464
+        ],
+        "connectors": [
+          {
+            "side": -1,
+            "world_z": 221.36203611164734,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 266.71814667467464,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 244.040091393161,
+            "kind": "guide"
+          },
+          {
+            "side": 1,
+            "world_z": 221.36203611164734,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 266.71814667467464,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 244.040091393161,
+            "kind": "guide"
+          }
+        ],
+        "upper_retention_overlap_at_1mm_mm3": 15.300000000000082,
+        "waist_retention_overlap_at_1mm_mm3": 15.299999999999951
+      },
+      "overlaps_mm3": [
+        1.1102230246251565e-16,
+        0.0,
+        0.0
+      ],
+      "lower_object_identity_preserved": true
+    },
+    {
+      "overall": 1,
+      "depth": 0.88,
+      "offset_mm": 35,
+      "side_ratio": 0.5,
+      "info": {
+        "split_y_mm": 0.7383036199900204,
+        "levels_z_mm": [
+          240.86203611164734,
+          281.71814667467464
+        ],
+        "connectors": [
+          {
+            "side": -1,
+            "world_z": 240.86203611164734,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 281.71814667467464,
+            "kind": "snap"
+          },
+          {
+            "side": -1,
+            "world_z": 261.290091393161,
+            "kind": "guide"
+          },
+          {
+            "side": 1,
+            "world_z": 240.86203611164734,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 281.71814667467464,
+            "kind": "snap"
+          },
+          {
+            "side": 1,
+            "world_z": 261.290091393161,
+            "kind": "guide"
+          }
+        ],
+        "upper_retention_overlap_at_1mm_mm3": 15.299999999999534,
+        "waist_retention_overlap_at_1mm_mm3": 15.300000000000187
+      },
+      "overlaps_mm3": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lower_object_identity_preserved": true
+    }
+  ],
+  "original_first_three_scripts_identical": true,
+  "lower_Rhino_output_is_direct_passthrough": true,
+  "assembly_order": "Join upper front/back along Y, then join assembled upper to lower along Z",
+  "not_tested": [
+    "Rhino host execution",
+    "slicing",
+    "elastic assembly and release forces",
+    "durability",
+    "user actual mesh"
+  ]
+}
