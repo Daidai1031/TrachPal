@@ -26,6 +26,26 @@ Type `Grasshopper` in the Rhino command line to launch Grasshopper.
 
 Rhino 8, Grasshopper, Bambu Studio, FDM printer, PLA, two-part silicone, mixing cups, stirring sticks, compatible mold release, clamps and PPE. For resin molds, use PreForm and follow the resin manufacturer's instructions.
 
+## Estimated materials and cost per kit
+
+One kit = one three-piece torso + one trach insert + one G-tube insert.
+
+| Material | Estimated quantity per kit |
+| --- | ---: |
+| Mixed silicone, net | ~9.1–9.97 mL |
+| Mixed silicone, including 10–15% extra | **~10.0–11.5 mL (prepare 12 mL)** |
+| Three-piece torso PLA, highest recorded layout | 482.78 g |
+| Trach V5.3 mold set, example | 15.28 g |
+| G-tube 12 Fr mold set | 27.47 g |
+| Total PLA, example with both new molds | 525.53 g |
+| PLA planning allowance | **550–600 g** |
+
+At the default 15 mm G-tube tract length, the minimum is approximately 9.1 mL net (Trach 6.0 + G-tube 24 Fr), and the maximum is 9.97 mL net (Trach 4.0 + G-tube 12 Fr). The 24 Fr estimate extrapolates recorded geometry volumes; verify in Rhino.
+
+Material-only estimate (USD): assuming PLA $16/kg and mixed silicone $76/L, the example uses about $8.41 PLA + $0.76–$0.87 silicone = $9.17–$9.28. Budget approximately $10–11 per kit; with reusable molds already available, approximately $8.50–$8.60 for torso and silicone alone.
+
+Prices are planning assumptions, not purchase quotes. Excludes tubes, equipment, resin, labor, electricity and failed prints. These are not absolute maxima: larger torso scales, other tract lengths, mold sizes and slicing settings change consumption.
+
 # Part A — Silicone Inserts and Casting Molds
 
 ## A1. Open the insert definition
@@ -119,6 +139,12 @@ Save the editable .3mf project if needed. Choose Export plate sliced file to sav
 ![Export the sliced mold plate](../assets/guide/export%20the%20plate.png)
 
 ## A7. Silicone casting
+
+Optional resin mold preparation: import the STL files into Formlabs PreForm, orient the parts and generate supports. Keep cavity and mating surfaces clear of support marks where possible.
+
+![Resin mold preparation in PreForm](../assets/v4_resin_software.png)
+
+*Historical V4 resin mold preparation in PreForm.*
 
 1. Prepare the mold. Remove supports and check the mating faces, core and vents. For resin molds, wash and post-cure as directed by the resin manufacturer.
 
