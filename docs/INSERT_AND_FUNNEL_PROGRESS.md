@@ -1,18 +1,31 @@
-# TrachPal — Insert and casting funnel development
+# TrachPal V5 — Insert, mold and pouring assembly development
 
 Updated: 2026-12-02
 
-Scope: standalone tracheostomy and G-tube silicone inserts, casting molds, removable cores, and pouring hardware. Funnel V1–V3 are independent of the panel V1–V3 tests, overall prototype V1–V5 history, and torso assembly R1–R6.
+Scope: V5 product development after Freda's November 24 visit. Small removable panels are demonstration/selection samples, not the final product architecture. The final direction is silicone inserts fitted directly into customized torso openings. Product-facing mold iterations use V5.0–V5.2; original GHX engineering filenames are retained for traceability.
 
-## Current CAD files
+## Product versions and CAD aliases
 
-| Definition | Change | Status |
+| Product version | Original CAD definition | Status |
 | --- | --- | --- |
-| [Insert Only 1202](../grasshopper/TrachPal_Insert_Only_1202.ghx) | Isolate insert/mold workflow from magnetic panel scripts; add 6.0 tube preset | Archived baseline; 280 objects |
-| [Funnel V2 — reinforced socket](../grasshopper/TrachPal_Insert_Only_Funnel_V2_1202.ghx) | Raised slip-fit socket, no twist-lock lug | Superseded after user-reported vent interference |
-| [Funnel V3 — external bridge](../grasshopper/TrachPal_Insert_Only_Funnel_V3_Bridge_1202.ghx) | Separate funnel and removable external bridge for each mold type | Latest candidate; 278 objects; Rhino and physical validation pending |
+| V5 development baseline | [Insert Only 1202](../grasshopper/TrachPal_Insert_Only_1202.ghx) | Archived standalone baseline with fourth tube preset |
+| V5 abandoned experiment | [Reinforced socket](../grasshopper/TrachPal_Insert_Only_Funnel_V2_1202.ghx) | Vent interference; superseded |
+| V5.0 | [External bridge (engineering V3)](../grasshopper/TrachPal_Insert_Only_Funnel_V3_Bridge_1202.ghx) | Printed bridge reported to lack longitudinal positioning |
+| V5.1 development | [Locating groove (engineering V3.1)](../grasshopper/TrachPal_Insert_Only_Funnel_V3_1_Locating_Groove_1202.ghx) | Add locating rails and anti-spill interface |
+| V5.1 development | [Clamp clearance (engineering V3.2)](../grasshopper/TrachPal_Insert_Only_Funnel_V3_2_Clamp_Clearance_1202.ghx) | Shorten legs and rails; restore mesh initialization |
+| V5.2 | [Flat print faces (engineering V3.3)](../grasshopper/TrachPal_Insert_Only_Funnel_V3_3_Flat_Print_Faces_1202.ghx) | Latest candidate; relocate four stops to roof |
 
-V3 commit: [7ae22b3](https://github.com/Daidai1031/TrachPal/commit/7ae22b3afc3c48d3a55c74195333d5acdc41ba33). Earlier files are preserved.
+The mapping follows the chronological design sequence and the user's slicer labels. Exact STL-to-GHX provenance for the three screenshot plates is not independently confirmed.
+
+## Bambu Studio slicing records
+
+| Plate label | Model mass | Support mass | Total mass | Estimated total duration | Estimated material cost |
+| --- | ---: | ---: | ---: | --- | ---: |
+| V5.0 | 15.69 g | No separate support listed | 15.69 g | 42m 11s | 0.25 |
+| V5.1 | 15.81 g | 0.09 g | 15.91 g | 50m 35s | 0.25 |
+| V5.2 | 15.66 g | No separate support listed | 15.66 g | 42m 49s | 0.25 |
+
+Values transcribed from user-provided screenshots; slicer rounding explains the displayed mass totals. Currency is not identified in the screenshot. These are estimates, not measured print or casting results.
 
 ## December 2 session: decisions and debugging
 
@@ -23,7 +36,7 @@ V3 commit: [7ae22b3](https://github.com/Daidai1031/TrachPal/commit/7ae22b3afc3c4
 5. V2 produced `Vent is too close to the funnel neck; relocate vent before printing`, followed by `No Brep geometry could be reconstructed`. The second message is consistent with missing upstream geometry. Do not bypass clearance checks to force a print.
 6. User selected option C, an external bridge rather than further enlarging the socket or moving the vents. V3 removes roof-collar and seat-cutter dependencies from the final Trach mold path and removes the corresponding G-tube collar/seat operations. The original inlet and vent geometry are retained. Trach and G-tube have separate parametric bridge/funnel generators.
 
-## V3 design and fabrication intent
+## V5.0 bridge design and fabrication intent
 
 | Feature | CAD target |
 | --- | --- |
@@ -38,15 +51,22 @@ V3 commit: [7ae22b3](https://github.com/Daidai1031/TrachPal/commit/7ae22b3afc3c4
 
 The bridge rests on outer roof edges, with external legs limiting lateral movement; the funnel shoulder rests on the bridge and the nozzle meets the pour opening. No fragile locking lug. The bridge is removable and is not a replacement for mold clamps or a verified liquid seal. The nozzle retains an explicit vent-clearance check. Check access around the actual vents and removable core, including under the beam, and verify that the bridge cannot slide along the mold or lift during pouring. The two mold types need not share identical bridge dimensions.
 
+## V5.1 and V5.2 changes
+
+- V5.1: add four stops to locate the bridge longitudinally, and a 1.2 mm raised anti-spill ring with matching funnel recess (0.15 mm radial clearance). Shorten bridge legs from 10 to 4 mm and side rails from 10.85 to 4.35 mm for clamp access.
+- V5.2: relocate four stops to the mold roof, 2.5 mm above the roof and 3 mm inward from the outer faces. Their outer faces are coplanar with the original printing faces. Keep the 4 mm bridge legs and anti-spill ring.
+- External clamps compress the mold halves; the bridge supports the funnel. Neither the ring nor the bridge is a validated liquid seal.
+- The user reported physical bridge instability and the need for clamp access and flat print faces. Full casting performance remains unverified.
+
 ## Final output guide
 
 | Output | Fabricate? |
 | --- | --- |
 | TRACH Funnel + Bridge (2 parts) | Yes, two separate parts |
-| Mold A - Final / Mold B - Final | Yes, both final engraved Trach mold halves |
+| Mold A - Final V3.3 / Mold B - Final V3.3 | Yes, both final engraved Trach mold halves |
 | Core Pin | Yes, removable channel former |
 | G-TUBE Funnel + Bridge (2 parts) | Yes for G-tube; separate parts |
-| G Mold A - Pins / G Mold B - Sockets | Yes for G-tube |
+| G Mold A - Final V3.3 / G Mold B - Final V3.3 | Yes for G-tube |
 | G Removable Core - Pull from Front | Yes for G-tube |
 | Core Seat Cutter, other cutters, Silicone Insert reference | No; auxiliary or cast-result geometry |
 
@@ -54,11 +74,11 @@ Bake only final outputs. The cast silicone insert itself is not a rigid printed 
 
 ## Validation checklist (pending)
 
-- [ ] Open V3 in Rhino 8 / Grasshopper; verify each tube preset, including 6.0, and both mold types without red components.
+- [ ] Open latest V5.2 (engineering V3.3) in Rhino 8 / Grasshopper; verify each tube preset, including 6.0, and both mold types without red components.
 - [ ] Verify final engraving, closed Breps / meshes, normals, nonmanifold edges and actual dimensions in mm.
 - [ ] Inspect assembled section: nozzle-to-inlet alignment, open vents, core removal path, bridge support and leg clearance.
 - [ ] Print only the funnel, bridge and a representative roof coupon first; test seating, rocking, insertion/removal, sliding and clamp compatibility.
 - [ ] Test silicone pouring for leaks, trapped air, fill completeness and repeat-use damage before committing to a full mold print.
 - [ ] Record material, printer, orientation, gap, actual dimensions and results.
 
-Repository upload and static source-reference checks do not establish Rhino execution, mesh validity at runtime, print success, physical fit, or clinical readiness. No successful V3 casting test has been recorded in this session. Research/training prototype only; clinical review remains required.
+Repository upload and static source-reference checks do not establish Rhino execution, mesh validity at runtime, print success, physical fit, or clinical readiness. No successful V5.2 casting test has been recorded in this session. Research/training prototype only; clinical review remains required.
