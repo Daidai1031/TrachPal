@@ -64,7 +64,7 @@ export function migrateConfiguration(input: unknown): Configuration {
       method: fab.method ?? base.fabrication.method,
       scope: fab.scope ?? base.fabrication.scope,
       includeMolds: fab.includeMolds ?? base.fabrication.includeMolds,
-      pieces: fab.pieces ?? (v1 ? 2 : base.fabrication.pieces),
+      pieces: fab.pieces === 2 || fab.pieces === 3 || fab.pieces === 4 ? fab.pieces : v1 ? 2 : base.fabrication.pieces,
     },
     seam: { ...base.seam, ...raw.seam },
     airway: { ...base.airway, ...raw.airway },
@@ -101,6 +101,20 @@ export const SAMPLE_PROJECTS: SampleProject[] = [
         projectName: 'Two-piece torso kit',
         sampleId: 'demo-two-piece',
         fabrication: { ...c.fabrication, pieces: 2 },
+      }
+    },
+  },
+  {
+    id: 'demo-four-piece',
+    title: 'Four-piece packaging study',
+    summary: 'Upper and lower each split front / back · boxed kit · FDM',
+    build: () => {
+      const c = demoDefaults()
+      return {
+        ...c,
+        projectName: 'Four-piece packaging study',
+        sampleId: 'demo-four-piece',
+        fabrication: { ...c.fabrication, pieces: 4 },
       }
     },
   },

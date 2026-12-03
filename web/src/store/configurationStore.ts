@@ -301,9 +301,11 @@ export const useStore = create<State>((set, get) => {
                 ? 'Silicone molds included'
                 : 'Silicone molds removed'
               : patch.pieces !== undefined
-                ? patch.pieces === 3
-                  ? 'Three-piece torso: upper front + upper back + lower'
-                  : 'Two-piece torso: upper + lower'
+                ? patch.pieces === 4
+                  ? 'Four-piece torso: upper and lower, each front + back'
+                  : patch.pieces === 3
+                    ? 'Three-piece torso: upper front + upper back + lower'
+                    : 'Two-piece torso: upper + lower'
                 : undefined
       update((c) => ({ ...c, fabrication: { ...c.fabrication, ...patch } }), msg)
     },

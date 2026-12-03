@@ -48,6 +48,13 @@ const PIECE_OPTIONS = [
     estimate: '2–3 plates · 482.3 g · 16h45m',
     ghx: 'TrachPal_Torso_V4_3Pieces.ghx',
   },
+  {
+    pieces: 4 as const,
+    title: 'Four-piece',
+    description: 'Upper and lower torso each split front / back, for boxed packaging',
+    estimate: 'Packaging study · no print estimate yet',
+    ghx: 'TrachPal_Torso_V4_4Pieces_Packaging.ghx',
+  },
 ]
 
 type SectionId = 'modules' | 'trach' | 'airway' | 'gtube' | 'torso' | 'interface' | 'fabrication' | 'advanced'
@@ -293,7 +300,7 @@ export function KitCustomization() {
           title="Torso split & seams"
           summary={
             full
-              ? `${fab.pieces}-piece · waist +${c.seam.waistOffsetMm} mm${fab.pieces === 3 ? ` · side ${c.seam.sideSplitRatio.toFixed(2)}` : ''} · ${c.torso.overallScale.toFixed(2)}× / ${c.torso.chestDepthScale.toFixed(2)}`
+              ? `${fab.pieces}-piece · waist +${c.seam.waistOffsetMm} mm${fab.pieces >= 3 ? ` · side ${c.seam.sideSplitRatio.toFixed(2)}` : ''} · ${c.torso.overallScale.toFixed(2)}× / ${c.torso.chestDepthScale.toFixed(2)}`
               : 'Cropped test sections (legacy)'
           }
           open={open === 'torso'}
@@ -313,7 +320,7 @@ export function KitCustomization() {
           ) : (
             <>
               <div>
-                <FieldLabel info="Torso V4 joins at the waist with four R2 FIX1 latches. The three-piece variant also splits the upper torso along both sides; assemble the upper shells first, then press onto the lower torso.">
+                <FieldLabel info="Torso V4 joins at the waist with four R2 FIX1 latches. Three-piece also splits the upper torso along both sides; assemble the upper shells first, then press onto the lower torso. Four-piece (packaging study) splits the lower torso at the same depth, blending to the hem, with snaps on every seam.">
                   Torso pieces
                 </FieldLabel>
                 <div className="space-y-2">
@@ -348,11 +355,15 @@ export function KitCustomization() {
                 onChange={(waistOffsetMm) => setSeam({ waistOffsetMm })}
               />
 
-              {fab.pieces === 3 && (
+              {fab.pieces >= 3 && (
                 <div className="space-y-2">
                   <SliderField
-                    label="Upper side split"
-                    info="GHX Upper SIDE Split Ratio: position of the side plane across the upper torso depth, measured from the front. The trach opening must stay entirely in the front shell, and the GHX rejects planes without safe latch surfaces."
+                    label={fab.pieces === 4 ? 'Side split (upper + lower)' : 'Upper side split'}
+                    info={
+                      fab.pieces === 4
+                        ? 'GHX Waist SIDE Split Ratio: one ratio of the upper torso depth, measured from the front, splits both the upper and the lower torso. Above the waist strip the seam follows the body front/back centre (and stays 12 mm behind the trach); below, it blends to the body centre at the hem with a smoothstep. The GHX also searches strength and bias for the best volume balance; the preview shows its first candidate.'
+                        : 'GHX Upper SIDE Split Ratio: position of the side plane across the upper torso depth, measured from the front. The trach opening must stay entirely in the front shell, and the GHX rejects planes without safe latch surfaces.'
+                    }
                     value={c.seam.sideSplitRatio}
                     min={TORSO_LIMITS.sideSplitRatio.min}
                     max={TORSO_LIMITS.sideSplitRatio.max}
@@ -365,6 +376,12 @@ export function KitCustomization() {
                     <div className="flex items-start gap-1.5 text-[11px] text-warn-ink">
                       <AlertTriangle className="mt-px size-3 shrink-0 text-warn" />
                       Only 0.50 has been geometry-checked. Other ratios need a separate run in Rhino.
+                    </div>
+                  )}
+                  {fab.pieces === 4 && (
+                    <div className="flex items-start gap-1.5 text-[11px] text-warn-ink">
+                      <AlertTriangle className="mt-px size-3 shrink-0 text-warn" />
+                      Packaging study: junction coupons are still being printed and the four-piece interface is not adopted yet.
                     </div>
                   )}
                 </div>
@@ -531,7 +548,7 @@ export function KitCustomization() {
           />
           <Toggle
             label="Short latch guides"
-            info="Four waist guides (6 mm); the three-piece variant adds two side guides."
+            info="Four waist guides (6 mm); three- and four-piece variants add side guides."
             checked={c.advanced.latchGuides}
             onChange={(latchGuides) => setAdvanced({ latchGuides })}
           />

@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useLoader } from '@react-three/fiber'
 import { CameraControls, ContactShadows, Line } from '@react-three/drei'
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js'
@@ -9,7 +9,7 @@ import type { SiteId, ViewPreset } from '../../types/configuration'
 import { prepareDisplayGeometry } from '../../lib/stl'
 import { activeSites } from '../../lib/readiness'
 import { NO_PLANES, TorsoPiece, useCropPlanes, usePiecePlanes } from './TorsoModel'
-import { planeSection, scaleTorsoGeometry, sideSplitY, type Tuple3 } from '../../lib/seams'
+import { fourPieceProfiles, planeSection, profileY, scaleTorsoGeometry, sideSplitY, surfaceSection, type Tuple3 } from '../../lib/seams'
 import { SiteAssembly } from './SiteAssembly'
 import { MoldTray } from './MoldTray'
 import { siteWorldPositions, useEasedPosition, useSitePoses } from './hooks'
@@ -63,7 +63,7 @@ function CameraRig({ scale }: { scale: number }) {
   )
 }
 
-type PieceId = 'lower' | 'upper' | 'upperFront' | 'upperBack'
+type PieceId = 'lower' | 'upper' | 'upperFront' | 'upperBack' | 'lowerFront' | 'lowerBack'
 
 function SeamLine({ points, emphasized }: { points: Tuple3[]; emphasized: boolean }) {
   if (points.length < 2) return null
@@ -123,7 +123,9 @@ function ModelRoot() {
   const sites = activeSites(config)
   const fab = config.fabrication
   const cropped = fab.scope === 'cropped'
-  const three = !cropped && fab.pieces === 3
+  // Three-piece splits the upper torso front/back; four-piece splits the lower torso the same way.
+  const three = !cropped && fab.pieces >= 3
+  const four = !cropped && fab.pieces === 4
   const connectionFocus = stage === 4 && focusPart === 'connection' && iface === 'panel'
   const seamFocus = stage === 4 && focusPart === 'seams'
   const airwayFocus = focusPart === 'airway' && config.airway.enabled && sites.includes('trach')
@@ -133,15 +135,39 @@ function ModelRoot() {
   const upperRef = useEasedPosition<Group>(0, 0, lift)
   const frontRef = useEasedPosition<Group>(0, -spread, lift)
   const backRef = useEasedPosition<Group>(0, spread, lift)
+  const lowerFrontRef = useEasedPosition<Group>(0, four ? -spread : 0, 0)
+  const lowerBackRef = useEasedPosition<Group>(0, four ? spread : 0, 0)
 
   const waistZ = waistSeamZ(config)
   const sideY = useMemo(() => sideSplitY(torso, waistZ, config.seam.sideSplitRatio), [torso, waistZ, config.seam.sideSplitRatio])
   const piecePlanes = usePiecePlanes(waistZ, sideY)
   const waistLine = useMemo(() => (cropped ? [] : planeSection(torso, 2, waistZ)), [torso, waistZ, cropped])
-  const sideLine = useMemo(
-    () => (three ? planeSection(torso, 1, sideY, (p) => p[2] > waistZ) : []),
-    [torso, sideY, waistZ, three],
+  // Four-piece: contour-balanced side seams from the packaging GHX instead of the flat three-piece plane.
+  const trachSurface = poses.trach.surface ?? poses.trach.panelFront
+  const profiles = useMemo(
+    () => (four ? fourPieceProfiles(torso, waistZ, sideY, { y: trachSurface.y, z: trachSurface.z }) : null),
+    [four, torso, waistZ, sideY, trachSurface.y, trachSurface.z],
   )
+  const cuts = useMemo(
+    () =>
+      profiles && {
+        upperFront: { knots: profiles.upper, keep: 'front' as const },
+        upperBack: { knots: profiles.upper, keep: 'back' as const },
+        lowerFront: { knots: profiles.lower, keep: 'front' as const },
+        lowerBack: { knots: profiles.lower, keep: 'back' as const },
+      },
+    [profiles],
+  )
+  const sideLine = useMemo(() => {
+    if (!three) return []
+    if (!profiles) return planeSection(torso, 1, sideY, (p) => p[2] > waistZ)
+    return surfaceSection(torso, (p) => p[1] - profileY(profiles.upper, p[2]), (p) => p[2] > waistZ)
+  }, [torso, sideY, waistZ, three, profiles])
+  const lowerSideLine = useMemo(
+    () => (profiles ? surfaceSection(torso, (p) => p[1] - profileY(profiles.lower, p[2]), (p) => p[2] <= waistZ) : []),
+    [torso, waistZ, profiles],
+  )
+  const sideAt = (z: number) => (profiles ? profileY(z > waistZ ? profiles.upper : profiles.lower, z) : sideY)
   const trachCrop = useCropPlanes(poses.trach.panelFront.x, poses.trach.panelFront.z, poses.trach.panelFront.y, SITES.trach.cropHalf)
   const gtubeCrop = useCropPlanes(poses.gtube.panelFront.x, poses.gtube.panelFront.z, poses.gtube.panelFront.y, SITES.gtube.cropHalf)
 
@@ -190,11 +216,18 @@ function ModelRoot() {
 
   const pieceOf = (id: SiteId): PieceId => {
     const p = poses[id].panelFront
+    if (!cropped && p.z <= waistZ && four) return p.y < sideAt(p.z) ? 'lowerFront' : 'lowerBack'
     if (cropped || p.z <= waistZ) return 'lower'
     if (!three) return 'upper'
-    return p.y < sideY ? 'upperFront' : 'upperBack'
+    return p.y < sideAt(p.z) ? 'upperFront' : 'upperBack'
   }
-  const sitesIn = (piece: PieceId) => sites.filter((id) => pieceOf(id) === piece).map(renderSite)
+  // Explode offset of each piece. Sites stay under one parent and follow their piece's offset, so changing
+  // the piece count moves an insert instead of remounting it (and its HTML labels).
+  const pieceOffset = (piece: PieceId): Tuple3 => {
+    const lower = piece === 'lower' || piece === 'lowerFront' || piece === 'lowerBack'
+    const y = piece === 'upperFront' || (four && piece === 'lowerFront') ? -spread : piece === 'upperBack' || (four && piece === 'lowerBack') ? spread : 0
+    return [0, y, lower ? 0 : lift]
+  }
   // While the airway is in focus, the piece holding the trach site turns semi-transparent.
   const fadedPiece: PieceId | null = airwayFocus ? pieceOf('trach') : null
   const fade = (piece: PieceId) => fadedPiece === piece
@@ -205,7 +238,7 @@ function ModelRoot() {
       <group position={[0, -centerZ * s, 0]} rotation-x={-Math.PI / 2} scale={s}>
         {/* Lower torso (or the cropped test sections) */}
         <group>
-          {layers.torso && !cropped && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.lower} faded={fade('lower')} />}
+          {layers.torso && !cropped && !four && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.lower} faded={fade('lower')} />}
           {layers.torso && cropped && (
             <>
               <TorsoPiece {...torsoCommon} localPlanes={trachCrop} faded={airwayFocus} />
@@ -214,31 +247,56 @@ function ModelRoot() {
             </>
           )}
           {showLines && <SeamLine points={waistLine} emphasized={seamFocus} />}
-          {sitesIn('lower')}
         </group>
+
+        {/* Four-piece: lower front and lower back shells, split along both sides */}
+        {four && (
+          <>
+            <group ref={lowerFrontRef}>
+              {layers.torso && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.lower} sideCut={cuts?.lowerFront} faded={fade('lowerFront')} />}
+              {showLines && <SeamLine points={lowerSideLine} emphasized={seamFocus} />}
+            </group>
+            <group ref={lowerBackRef}>
+              {layers.torso && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.lower} sideCut={cuts?.lowerBack} faded={fade('lowerBack')} />}
+            </group>
+          </>
+        )}
 
         {/* Two-piece: one upper shell */}
         {!cropped && !three && (
           <group ref={upperRef}>
             {layers.torso && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.upper} faded={fade('upper')} />}
-            {sitesIn('upper')}
           </group>
         )}
 
-        {/* Three-piece: upper front and upper back shells, split along both sides */}
+        {/* Three- and four-piece: upper front and upper back shells, split along both sides */}
         {three && (
           <>
             <group ref={frontRef}>
-              {layers.torso && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.upperFront} faded={fade('upperFront')} />}
+              {layers.torso && <TorsoPiece
+                  {...torsoCommon}
+                  localPlanes={cuts ? piecePlanes.upper : piecePlanes.upperFront}
+                  sideCut={cuts?.upperFront}
+                  faded={fade('upperFront')}
+                />}
               {showLines && <SeamLine points={sideLine} emphasized={seamFocus} />}
-              {sitesIn('upperFront')}
             </group>
             <group ref={backRef}>
-              {layers.torso && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.upperBack} />}
-              {sitesIn('upperBack')}
+              {layers.torso && <TorsoPiece
+                  {...torsoCommon}
+                  localPlanes={cuts ? piecePlanes.upper : piecePlanes.upperBack}
+                  sideCut={cuts?.upperBack}
+                  faded={fade('upperBack')}
+                />}
             </group>
           </>
         )}
+
+        {sites.map((id) => (
+          <PieceFollower key={id} offset={pieceOffset(pieceOf(id))}>
+            {renderSite(id)}
+          </PieceFollower>
+        ))}
 
         {fab.includeMolds && layers.molds && (
           <Suspense fallback={null}>
@@ -278,4 +336,10 @@ export function Scene() {
       <ModelRoot />
     </>
   )
+}
+
+/** Eases its children to a piece's explode offset. */
+function PieceFollower({ offset, children }: { offset: Tuple3; children: ReactNode }) {
+  const ref = useEasedPosition<Group>(offset[0], offset[1], offset[2])
+  return <group ref={ref}>{children}</group>
 }

@@ -14,7 +14,7 @@ export function TrainingDiagram({ module, active }: { module: TrainingModule; ac
   )
 }
 
-/** Front (two-piece) or front + side (three-piece) view of the torso seams. */
+/** Front view, plus a side view for three- and four-piece splits, showing the torso seams. */
 export function PiecesDiagram({ pieces, active }: { pieces: TorsoPieces; active: boolean }) {
   const c = active ? '#B31B1B' : '#8A8A8A'
   return (
@@ -22,12 +22,12 @@ export function PiecesDiagram({ pieces, active }: { pieces: TorsoPieces; active:
       {/* front view */}
       <path d="M12 3h8v7c6 1 9 4 10 9l1 29H1l1-29c1-5 4-8 10-9z" {...stroke} />
       <path d="M1.6 30h29" stroke={c} strokeWidth="1.6" />
-      {pieces === 3 && (
+      {pieces >= 3 && (
         <>
-          {/* side view: the upper torso splits front / back */}
+          {/* side view: the upper (and for four-piece, the lower) torso splits front / back */}
           <path d="M44 3h6v7c5 1 8 4 9 9l1 29H38l1-29c1-5 2-8 5-9z" {...stroke} />
           <path d="M38.6 30h21" stroke={c} strokeWidth="1.6" />
-          <path d="M49 6v24" stroke={c} strokeWidth="1.6" />
+          <path d={pieces === 4 ? "M49 6v42" : "M49 6v24"} stroke={c} strokeWidth="1.6" />
         </>
       )}
     </svg>

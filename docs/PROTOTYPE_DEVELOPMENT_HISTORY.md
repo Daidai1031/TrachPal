@@ -331,7 +331,7 @@ Original GHX filenames retain their engineering revision identifiers for traceab
 
 A frontend-only kit configurator (see [web/](../web/)) walks through five stages: Project, Model, Placement, Kit, and Review. It previews the torso, tube sites, and silicone mold reference meshes in 3D. It is a research prototype: the geometry is illustrative, not anatomically accurate, and it does not generate CAD.
 
-![TrachPal kit configurator: Stage 01 Create project](<../assets/customize platform.png>)
+![TrachPal kit configurator: Stage 04 Customize kit, three-piece torso split and seams](<../assets/customize platform.png>)
 
 *Configurator, Stage 01 (Create project): 3D torso preview with trach and G-tube sites.*
 

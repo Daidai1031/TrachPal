@@ -10,8 +10,8 @@ export type ReviewStatus = 'not_reviewed' | 'pending' | 'confirmed_demo'
 export type ConnectionType = 'magnetic_pins' | 'battery_snap' | 'push_snap' | 'slide_lock'
 /** V5: silicone inserts seat directly in torso openings. Removable panels are legacy demo samples. */
 export type InsertInterface = 'direct' | 'panel'
-/** Torso V4 (two-piece) or Torso V4 3Pieces. */
-export type TorsoPieces = 2 | 3
+/** Torso V4 (two-piece), Torso V4 3Pieces, or the Torso V4 4Pieces packaging study. */
+export type TorsoPieces = 2 | 3 | 4
 export type FabMethod = 'fdm' | 'resin'
 export type FabScope = 'full' | 'cropped'
 
@@ -50,7 +50,7 @@ export interface AdvancedSettings {
 export interface SeamSettings {
   /** Waist seam height above the outer G-tube opening upper edge (mm, 10–50). */
   waistOffsetMm: number
-  /** Three-piece only: upper side split plane, as a fraction of upper depth from the front (0.35–0.65). */
+  /** Three- and four-piece: side split plane, as a fraction of upper depth from the front (0.35–0.65). Four-piece also splits the lower torso here. */
   sideSplitRatio: number
 }
 

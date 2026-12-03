@@ -70,11 +70,13 @@ export function getReadiness(c: Configuration, uploadAvailable: boolean) {
   if (c.fabrication.scope === 'full') {
     checks.push({
       id: 'torso-assembly',
-      label: c.fabrication.pieces === 3 ? 'Three-piece fit validated' : 'Two-piece fit validated',
+      label: `${['Two', 'Three', 'Four'][c.fabrication.pieces - 2]}-piece fit validated`,
       detail:
-        c.fabrication.pieces === 3
-          ? 'Geometry checks passed at side ratio 0.50 only. Printing, side-seam fit and repeated disassembly are not yet confirmed.'
-          : 'Runs in Rhino and slices. Physical fit, latch release and fatigue are not yet confirmed.',
+        c.fabrication.pieces === 4
+          ? 'Packaging study only. Junction coupons are still being printed; seam snaps, assembly and the final four-piece interface are not confirmed.'
+          : c.fabrication.pieces === 3
+            ? 'Geometry checks passed at side ratio 0.50 only. Printing, side-seam fit and repeated disassembly are not yet confirmed.'
+            : 'Runs in Rhino and slices. Physical fit, latch release and fatigue are not yet confirmed.',
       state: 'warn',
     })
     const t = c.torso
@@ -131,7 +133,13 @@ export function plannedOutputs(c: Configuration): PlannedOutput[] {
     const waist = waistSeamZ(c) - TORSO_FRAME.bottomZ
     const upperH = r(h - waist)
     const lowerH = r(waist)
-    if (c.fabrication.pieces === 3) {
+    if (c.fabrication.pieces === 4) {
+      const front = c.seam.sideSplitRatio
+      out.push({ file: `${slug}_torso_upper_front.stl`, description: 'FINAL 1 · upper front', kind: 'stl', approxSizeMm: [r(w), r(d * front), upperH] })
+      out.push({ file: `${slug}_torso_upper_back.stl`, description: 'FINAL 2 · upper back', kind: 'stl', approxSizeMm: [r(w), r(d * (1 - front)), upperH] })
+      out.push({ file: `${slug}_torso_lower_front.stl`, description: 'FINAL 3 · lower front', kind: 'stl', approxSizeMm: [r(w), r(d * front), lowerH] })
+      out.push({ file: `${slug}_torso_lower_back.stl`, description: 'FINAL 4 · lower back', kind: 'stl', approxSizeMm: [r(w), r(d * (1 - front)), lowerH] })
+    } else if (c.fabrication.pieces === 3) {
       const front = c.seam.sideSplitRatio
       out.push({ file: `${slug}_torso_upper_front.stl`, description: 'FINAL 1 · upper front shell', kind: 'stl', approxSizeMm: [r(w), r(d * front), upperH] })
       out.push({ file: `${slug}_torso_upper_back.stl`, description: 'FINAL 2 · upper back shell', kind: 'stl', approxSizeMm: [r(w), r(d * (1 - front)), upperH] })

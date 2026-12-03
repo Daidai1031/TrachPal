@@ -33,9 +33,11 @@ export function includedParts(c: Configuration) {
   const panel = c.insertInterface === 'panel'
   const parts = [
     f.scope === 'full'
-      ? f.pieces === 3
-        ? 'Torso: upper front + upper back + lower'
-        : 'Torso: upper + lower'
+      ? f.pieces === 4
+        ? 'Torso: upper front + upper back + lower front + lower back'
+        : f.pieces === 3
+          ? 'Torso: upper front + upper back + lower'
+          : 'Torso: upper + lower'
       : g
         ? 'Cropped test sections (2)'
         : 'Cropped test section',
@@ -102,10 +104,14 @@ export function ConfigurationSummary({ config: c }: { config: Configuration }) {
       <Row label="Torso split" stage={4}>
         {c.fabrication.scope === 'full' ? (
           <>
-            {c.fabrication.pieces === 3 ? 'Three-piece (Torso V4 3Pieces)' : 'Two-piece (Torso V4)'}
+            {c.fabrication.pieces === 4
+              ? 'Four-piece (Torso V4 4Pieces packaging study)'
+              : c.fabrication.pieces === 3
+                ? 'Three-piece (Torso V4 3Pieces)'
+                : 'Two-piece (Torso V4)'}
             <div className="text-muted">
               Waist {c.seam.waistOffsetMm} mm above G-tube opening
-              {c.fabrication.pieces === 3 && ` · side split ${c.seam.sideSplitRatio.toFixed(2)}`}
+              {c.fabrication.pieces >= 3 && ` · side split ${c.seam.sideSplitRatio.toFixed(2)}`}
               {` · guides ${c.advanced.latchGuides ? 'on' : 'off'}`}
             </div>
           </>

@@ -20,7 +20,7 @@ export function buildExport(c: Configuration, uploadAvailable: boolean) {
         approxSizeMm: c.torso.source === 'demo' ? torsoSizeMm(c.torso).map((v) => Math.round(v)) : null,
         anchor: 'bounding-box bottom centre (as Torso V4 stage 1)',
         pieces: c.fabrication.scope === 'full' ? c.fabrication.pieces : null,
-        ghx: c.fabrication.pieces === 3 ? 'grasshopper/TrachPal_Torso_V4_3Pieces.ghx' : 'grasshopper/TrachPal_Torso_V4.ghx',
+        ghx: `grasshopper/${{ 2: 'TrachPal_Torso_V4.ghx', 3: 'TrachPal_Torso_V4_3Pieces.ghx', 4: 'TrachPal_Torso_V4_4Pieces_Packaging.ghx' }[c.fabrication.pieces]}`,
         ghxInputs: {
           'Overall Scale': c.torso.overallScale,
           'Chest Depth Scale': c.torso.chestDepthScale,
@@ -28,6 +28,7 @@ export function buildExport(c: Configuration, uploadAvailable: boolean) {
           'G-tube Opening DIAMETER': c.advanced.gtubeOpeningMm,
           'Seam Offset ABOVE GTUBE TOP': c.seam.waistOffsetMm,
           ...(c.fabrication.pieces === 3 ? { 'Upper SIDE Split Ratio': c.seam.sideSplitRatio } : {}),
+          ...(c.fabrication.pieces === 4 ? { 'Waist SIDE Split Ratio': c.seam.sideSplitRatio } : {}),
           Guides: c.advanced.latchGuides,
         },
         approxWaistSeamZmm: Math.round(waistSeamZ(c) * 10) / 10,
