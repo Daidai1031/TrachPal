@@ -26,6 +26,33 @@ Type `Grasshopper` in the Rhino command line to launch Grasshopper.
 
 Rhino 8, Grasshopper, Bambu Studio, FDM printer, PLA, two-part silicone, mixing cups, stirring sticks, compatible mold release, clamps and PPE. For resin molds, use PreForm and follow the resin manufacturer's instructions.
 
+## Estimated materials and cost per kit
+
+One kit: one torso, one trach insert and one G-tube insert. PLA: $15/kg; silicone: assumed $76/L; clear resin: assumed $100/L.
+
+| Material / part | Quantity | Est. cost (USD) |
+| --- | ---: | ---: |
+| Trach silicone (net) | 2.21–2.55 mL | $0.17–0.19 |
+| G-tube silicone (net) | ~6.9–7.42 mL | $0.52–0.56 |
+| Mixed silicone (+10–15%) | ~10–11.5 mL | $0.76–0.87 |
+| Three-piece torso (PLA) | 482.78 g | $7.24 |
+| Trach mold set (PLA) | 15.28 g | $0.23 |
+| G-tube mold set (PLA) | 27.47 g | $0.41 |
+| Total PLA, new PLA molds | 525.53 g | $7.88 |
+| Resin mold set (alternative) | 76.62 mL | $7.66 |
+
+| Fabrication method | Est. cost per kit (USD) |
+| --- | ---: |
+| PLA torso + new PLA molds + silicone | $8.64–8.76 |
+| PLA torso + new resin molds + silicone | $15.66–15.78 |
+| PLA torso + reused molds + silicone | $8.00–8.12 |
+
+**Material choice:** Consider clear resin molds for repeated casting: smoother, transparent surfaces may help inspection and demolding, increase usable mold cycles and reduce casting failures. These advantages still require repeat-use testing.
+
+Preparation allowance: 12 mL mixed silicone; 550–600 g PLA if printing both PLA molds.
+
+*Planning estimates only. Resin volume is from a historical V4 PreForm plate, not a confirmed V5.3 pair. Silicone assumes a 15 mm tract; 24 Fr is extrapolated. Costs exclude tubes, equipment, labor, electricity and failed prints.*
+
 # Part A — Silicone Inserts and Casting Molds
 
 ## A1. Open the insert definition
@@ -119,6 +146,12 @@ Save the editable .3mf project if needed. Choose Export plate sliced file to sav
 ![Export the sliced mold plate](../assets/guide/export%20the%20plate.png)
 
 ## A7. Silicone casting
+
+Optional resin mold preparation: import the STL files into Formlabs PreForm, orient the parts and generate supports. Keep cavity and mating surfaces clear of support marks where possible.
+
+![Resin mold preparation in PreForm](../assets/v4_resin_software.png)
+
+*Historical V4 resin mold preparation in PreForm.*
 
 1. Prepare the mold. Remove supports and check the mating faces, core and vents. For resin molds, wash and post-cure as directed by the resin manufacturer.
 
