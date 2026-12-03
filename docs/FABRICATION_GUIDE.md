@@ -28,23 +28,22 @@ Rhino 8, Grasshopper, Bambu Studio, FDM printer, PLA, two-part silicone, mixing 
 
 ## Estimated materials and cost per kit
 
-One kit = one three-piece torso + one trach insert + one G-tube insert.
+One kit: one torso, one trach insert and one G-tube insert. PLA: $15/kg; silicone: assumed $76/L.
 
-| Material | Estimated quantity per kit |
-| --- | ---: |
-| Mixed silicone, net | ~9.1–9.97 mL |
-| Mixed silicone, including 10–15% extra | **~10.0–11.5 mL (prepare 12 mL)** |
-| Three-piece torso PLA, highest recorded layout | 482.78 g |
-| Trach V5.3 mold set, example | 15.28 g |
-| G-tube 12 Fr mold set | 27.47 g |
-| Total PLA, example with both new molds | 525.53 g |
-| PLA planning allowance | **550–600 g** |
+| Material / part | Quantity per kit | Est. cost (USD) |
+| --- | ---: | ---: |
+| Trach silicone, net | 2.21–2.55 mL | — |
+| G-tube silicone, net | ~6.9–7.42 mL | — |
+| Mixed silicone + 10–15% extra | ~10–11.5 mL | $0.76–0.87 |
+| Three-piece torso (PLA) | 482.78 g | $7.24 |
+| Trach mold set (PLA) | 15.28 g | $0.23 |
+| G-tube mold set (PLA) | 27.47 g | $0.41 |
+| Total PLA, new molds | 525.53 g | $7.88 |
+| Total, new molds | PLA + silicone | $8.64–8.76 |
+| Total, reusable molds | Torso + silicone | $8.00–8.12 |
+| Recommended budget | 550–600 g PLA; 12 mL silicone | $9–10 |
 
-At the default 15 mm G-tube tract length, the minimum is approximately 9.1 mL net (Trach 6.0 + G-tube 24 Fr), and the maximum is 9.97 mL net (Trach 4.0 + G-tube 12 Fr). The 24 Fr estimate extrapolates recorded geometry volumes; verify in Rhino.
-
-Material-only estimate (USD): assuming PLA $16/kg and mixed silicone $76/L, the example uses about $8.41 PLA + $0.76–$0.87 silicone = $9.17–$9.28. Budget approximately $10–11 per kit; with reusable molds already available, approximately $8.50–$8.60 for torso and silicone alone.
-
-Prices are planning assumptions, not purchase quotes. Excludes tubes, equipment, resin, labor, electricity and failed prints. These are not absolute maxima: larger torso scales, other tract lengths, mold sizes and slicing settings change consumption.
+*Estimates at the recorded torso scale and 15 mm tract length; 24 Fr volume extrapolated. Mold weights are examples, not absolute maxima. Excludes tubes, labor, electricity and failed prints.*
 
 # Part A — Silicone Inserts and Casting Molds
 
