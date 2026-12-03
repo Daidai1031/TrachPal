@@ -127,22 +127,45 @@ After a hands-on trial of the torso, further problems were identified. They are 
 
 1. **Lower the upper/lower split line.** The current split sits too high, so pressing on the torso during practice can push it apart into two halves. The line should move down, to about 2.5 cm above the upper edge of the G-tube opening.
 2. **Add side split lines for packaging.** The kit may ship as a small box that users assemble. Cutting along the sides turns the two-piece torso into four pieces, which is easier to pack and hand out. This will be tested together with an alternative that relies on the lowered split line: the lower part slides directly into the upper torso. Both options will be kept and compared.
-3. **Scale the chest height.** The chest area of the current child model is slightly too tall. It will be scaled down vertically (flattened) to better match a typical child's proportions.
+3. **Adjust chest depth.** The customization direction was clarified on December 3: reduce the front-to-back thickness of the torso, not its vertical height or left-to-right width.
 4. **Simulate the airway.** A transparent tube could connect to the back of the tracheostomy insert to represent the airway, so that a caregiver practising suction can see how deep the catheter should go.
 
-These items began as design intentions from the trial. A standalone lowered-seam definition is now available below; torso scaling and airway integration are separate upstream/future tasks. Four-piece junction coupons have been sent for printing, with assembly results pending. Final proportions, split positions and tube dimensions still require review.
+These items began as design intentions from the trial. Standalone torso customization and lowered-seam definitions are now available below; airway integration remains a future task. Four-piece junction coupons have been sent for printing, with assembly results pending. Final proportions, split positions and tube dimensions still require review.
 
-#### Torso scaling and lowered snap seam — December 3
+#### Parametric torso customization — December 3
+
+A standalone Rhino 8 / Grasshopper definition independently controls overall torso size and anterior–posterior depth before generating openings, wall thickness or assembly seams. The original tracheostomy and G-tube reference points are mapped onto the resized torso using the same geometric transformation.
+
+| Parameter | Preferred default | Effect |
+| --- | --- | --- |
+| Overall Scale | 1.00 | Uniform XYZ scaling |
+| Chest Depth Scale | **0.88** | World Y (front-to-back) depth only; 12% reduction at overall scale 1.00 |
+
+The initial depth factor was 0.78. After visual testing in Rhino, the designer preferred 0.88 for a more natural silhouette. The two screenshots below document an intermediate test at 0.86, not the final default.
+
+<table>
+  <tr>
+    <td align="center"><img src="assets/torso-customization/torso_depth_overlay_086.png" alt="Original and resized torso overlay" width="440"><br><sub>Original vs. scaled torso — 0.86</sub></td>
+    <td align="center"><img src="assets/torso-customization/torso_depth_preview_086.png" alt="Customized torso and mapped reference points" width="440"><br><sub>Customized torso and mapped points — 0.86</sub></td>
+  </tr>
+</table>
+
+- [Standalone Torso Customization GHX](grasshopper/TrachPal_Torso_Customization_V1.ghx)
+- [Customization parameters, visual tests and standalone demo](docs/TORSO_CUSTOMIZATION.md)
+
+The module has been opened and visually tested in Rhino 8. Screenshot uploads are pending. Clinical placement, downstream integration and physical fabrication remain unverified.
+
+#### Lowered snap seam — December 3
 
 The user selected the previously fixed **R2 FIX1 elastic snap interface** for this V5 torso continuation. The new definition keeps its four snap latches and optional four short guides, and regenerates them at a split **25 mm above the upper edge of the G-tube opening**. It still produces two torso halves; the separate four-piece packaging study has not been adopted as the final interface.
 
-**Pipeline order:** torso scaling and trach/G-tube point remapping → final wall/opening generation or verification → lowered-seam definition → Bake/export → slicing. The separate [upstream customization GHX](grasshopper/TrachPal_Torso_Customization_V1.ghx) was committed in the scaling conversation; this commit does not modify or connect it. Its declared outputs are a scaled torso and remapped centre points; the repaired upstream XML was rechecked, while Rhino execution and integration remain pending in the V5 torso record. The seam definition takes the final complete, pre-opened hollow mesh and a G-tube opening upper-edge point in the same coordinates. A scaled raw torso or a remapped centre point alone is not its complete input. Generate the seam after scaling so that the 25 mm offset, latch dimensions and fit clearances remain in final millimetres.
+**Pipeline order:** torso scaling and trach/G-tube point remapping → final wall/opening generation or verification → lowered-seam definition → Bake/export → slicing. The separate [upstream customization GHX](grasshopper/TrachPal_Torso_Customization_V1.ghx) has been opened and visually tested in Rhino 8, with a preferred depth factor of 0.88. It outputs a scaled torso and remapped centre points; integration with the lowered-seam definition remains pending. The seam definition takes the final complete, pre-opened hollow mesh and a G-tube opening upper-edge point in the same coordinates. A scaled raw torso or a remapped centre point alone is not its complete input. Generate the seam after scaling so that the 25 mm offset, latch dimensions and fit clearances remain in final millimetres.
 
 - [Current lowered R2 FIX1 torso GHX](grasshopper/torso-assembly/TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1.ghx)
 - [V5 torso progress and upstream/downstream contract](docs/torso-assembly/V5_TORSO_PROGRESS.md)
 - [Usage and validation notes](docs/torso-assembly/R2_FIX1_WAIST_GTubeTop25_R1.md)
 
-Standalone geometry checks passed on a repository-derived diagnostic model. Rhino host execution, the current actual torso mesh, upstream scaling integration, slicing and physical fit remain unverified. The original R2 FIX1 and historical R6 files are retained.
+Standalone geometry checks passed on a repository-derived diagnostic model. Rhino host execution of the seam definition, the current actual torso mesh in that definition, upstream scaling integration, slicing and physical fit remain unverified. The original R2 FIX1 and historical R6 files are retained.
 
 #### Mold and funnel iterations — December 2
 
@@ -194,6 +217,7 @@ STL does not encode units: **all model dimensions should be checked in millimete
 | [grasshopper/](grasshopper/) | Parametric CAD definitions, including historical experiments and current V5 mold revisions |
 | [models/](models/) | Torso and placement reference geometry |
 | [V5 mold progress](docs/INSERT_AND_FUNNEL_PROGRESS.md) | Product subversions, original CAD filenames and fabrication checks |
+| [Torso customization](docs/TORSO_CUSTOMIZATION.md) | Overall size, chest depth, point remapping and standalone visual test |
 | [Torso assembly](docs/torso-assembly/README.md) | Historical R1–R6 revisions and current V5 lowered R2 FIX1 continuation |
 | [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) | Historical sample and mechanism studies |
 | [GHX organization](docs/TrachPal_GHX_整理说明.md) | Historical Grasshopper component organization |
