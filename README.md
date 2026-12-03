@@ -2,7 +2,6 @@
 
 **Customizable pediatric tracheostomy and feeding-tube caregiver training kit**
 
-Research prototype | Cornell Tech MakerLAB · Weill Cornell Medicine / NewYork-Presbyterian
 
 ## Overview
 
