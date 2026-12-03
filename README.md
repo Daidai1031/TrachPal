@@ -233,6 +233,10 @@ The estimates are from the four user-provided Bambu Studio previews, not measure
   </tr>
 </table>
 
+<p align="center"><img src="models/mold_v5/mold_v5.3_printed.jpg" alt="V5.3 printed mold, funnel and bridge" width="620"></p>
+
+*V5.3 printed parts. Left: disassembled mold halves, bridge-mounted funnel and pin. Centre: assembled in black. Right: the assembly printed in white.*
+
 - [Latest V5.3 mold and pouring assembly GHX](grasshopper/TrachPal_V5_3_External_Collar_1202.ghx)
 - [V5 mold development: CAD aliases, debugging, slicing and validation](docs/INSERT_AND_FUNNEL_PROGRESS.md)
 
