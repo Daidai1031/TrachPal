@@ -120,18 +120,40 @@ Save the editable .3mf project if needed. Choose Export plate sliced file to sav
 
 ## A7. Silicone casting
 
-1. Clean printed parts. Check that the mold faces, core and vents fit correctly.
-2. Apply compatible mold release as needed. Insert the core, align both halves and clamp them together.
-3. Fit the bridge and funnel; keep the vents open. Check for leakage.
-4. Mix silicone following the manufacturer's ratio and working time. Prepare 10–15% extra.
-5. Pour slowly, or use a suitable wide-tip syringe for controlled filling (alternative method, not yet validated). Observe bubbles and fill completeness.
-6. Let the silicone cure as directed. Remove the funnel, open the mold, withdraw the core and inspect the insert.
+1. Prepare the mold. Remove supports and check the mating faces, core and vents. For resin molds, wash and post-cure as directed by the resin manufacturer.
 
-Mixed silicone estimates: Trach 5.0: 2.63–2.75 mL; G-tube 12 Fr: 8.17–8.54 mL (including extra).
+![Resin mold washing](../assets/v4_resin-molds_wash-basket.jpg)
+![UV post-curing](../assets/v4_resin-molds_uv-postcure.jpg)
 
-![Historical casting test with clamps](../assets/v4_resin-mold_cast-test_clamped.jpg)
+*Resin molds: washing and UV post-curing (V4).*
 
-Historical V4 casting photo; the V5.3 mold uses a bridge and collar. See [resin mold notes](RESIN_MOLD_NOTES_EN.md) for post-processing and [mold development](INSERT_AND_FUNNEL_PROGRESS.md) for the current hardware.
+2. Finish the mold surfaces. Sand from coarse to fine grit. For clear resin molds, shellac was tested to improve visibility. Check coating compatibility with silicone before use; keep mating faces flat.
+
+![Sandpaper grades](../assets/v4_resin-post_sandpaper-grit.jpg)
+![Shellac coating](../assets/v4_resin-post_shellac.jpg)
+
+*Sandpaper and shellac used for resin mold finishing.*
+
+![Rough versus finely sanded and coated resin mold](../assets/v4_resin-mold_sanded-vs-polished-halves.jpg)
+![Finished resin mold components](../assets/v4_resin-mold_sanded-parts-set.jpg)
+
+*Rough vs. finished resin surfaces; prepared mold components (V4).*
+
+3. Assemble the mold. Apply compatible mold release as needed. Insert the core, align the halves and clamp them together. Fit the V5.3 bridge and funnel; keep vents open.
+
+4. Mix silicone according to the manufacturer's ratio and working time. Prepare 10–15% extra.
+
+5. Fill slowly through the funnel, or test a suitable wide-tip syringe as an alternative. Watch for leaks, bubbles and incomplete filling.
+
+![Clamped silicone casting test](../assets/v4_resin-mold_cast-test_clamped.jpg)
+
+*Historical V4 casting test with clamps. V5.3 uses a different funnel and bridge.*
+
+6. Cure as directed. Open the mold, remove the core and inspect the silicone insert.
+
+Mixed silicone estimates (including extra): Trach 5.0: 2.63–2.75 mL; G-tube 12 Fr: 8.17–8.54 mL.
+
+See [resin mold notes](RESIN_MOLD_NOTES_EN.md) for post-processing and [mold development](INSERT_AND_FUNNEL_PROGRESS.md) for V5.3 hardware.
 
 # Part B — Customized Three-Piece Torso
 
