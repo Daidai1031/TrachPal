@@ -87,8 +87,17 @@ The versions below describe **physical design iterations**, not software release
 
 **Design consideration:** The torso can be assembled by the fabrication/clinical team; caregivers should not need to assemble the torso themselves. Different split and joining strategies may be needed for different configurations.
 
-![V4: full torso printed in two sections with trach and G-tube panels](<assets/v1_torso(replaceble panel).jpg>)
-*V4: first full-torso print, split into two sections, with a neck (trach) panel and a G-tube panel.*
+<table>
+  <tr>
+    <td align="center" valign="bottom"><img src="assets/v1_torso(replaceble panel).jpg" alt="V4 torso with replaceable panels" width="250"><br><sub>With replaceable panels (trach and G-tube)</sub></td>
+    <td align="center" valign="bottom"><img src="assets/v2_torso(no screw-laydown).jpg" alt="V4 torso without panel or screw" width="250"><br><sub>No panel, no screw</sub></td>
+    <td align="center" valign="bottom"><img src="assets/v3_torso(have screw).jpg" alt="V4 torso without panel, with screw" width="190"><br><sub>No panel, with screw</sub></td>
+  </tr>
+</table>
+
+*V4: first full-torso prints, each split into two sections. Left: neck (trach) and G-tube replaceable panels. Middle and right: no panel, with the silicone insert fitted directly in the opening, assembled without and with a screw.*
+
+**Panel decision:** We first planned to give caregivers a torso without panels, and to give trainers a torso with swappable panels so that sizes could be changed during teaching. In testing, inserting and removing a tube takes enough force to pull the panel out of the torso, which makes it hard to practise the real feel of the procedure. The V4 torsos above were all made in this stage.
 
 ### V5 — Customized full torso and improved silicone casting (current)
 
@@ -98,19 +107,9 @@ Small torso sections and removable panels were used to compare magnetic retentio
 
 [Panel connection experiments and historical CAD](docs/PANEL_CONNECTION_TESTS.md)
 
+**V5 decision:** Because panels are too easily pulled out during tube handling, V5 no longer pursues the removable-panel approach. Panels remain only as small samples for demonstration and configuration selection. The V5 torso has not been fabricated yet; the torso photos above are V4.
+
 ![Panel connection tests: V1 magnetic, V2 snap fit, V3 slide lock|700](assets/diagrams/connection_concepts.svg)
-
-![Torso test 1: two-part torso with replaceable panel](<assets/v1_torso(replaceble panel).jpg>)
-
-*Torso test 1: two-part torso with a replaceable panel.*
-
-![Torso test 2: two-part torso, no panel, no screw](<assets/v2_torso(no screw-laydown).jpg>)
-
-*Torso test 2: two-part torso without a panel (insert fitted directly), assembled without a screw.*
-
-![Torso test 3: two-part torso, no panel, with screw](<assets/v3_torso(have screw).jpg>)
-
-*Torso test 3: two-part torso without a panel (insert fitted directly), assembled with a screw.*
 
 #### Full torso assembly — November 17–18
 
