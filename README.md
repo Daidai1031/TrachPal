@@ -145,8 +145,8 @@ The initial depth factor was 0.78. After visual testing in Rhino, the designer p
 
 <table>
   <tr>
-    <td align="center"><img src="assets/torso-customization/torso_depth_overlay_086.png" alt="Original and resized torso overlay" width="440"><br><sub>Original vs. scaled torso — 0.86</sub></td>
-    <td align="center"><img src="assets/torso-customization/torso_depth_preview_086.png" alt="Customized torso and mapped reference points" width="440"><br><sub>Customized torso and mapped points — 0.86</sub></td>
+    <td align="center"><img src="assets/torso-v4/torso_depth_overlay_086.png" alt="Original and resized torso overlay" width="440"><br><sub>Original vs. scaled torso — 0.86</sub></td>
+    <td align="center"><img src="assets/torso-v4/torso_depth_preview_086.png" alt="Customized torso and mapped reference points" width="440"><br><sub>Customized torso and mapped points — 0.86</sub></td>
   </tr>
 </table>
 

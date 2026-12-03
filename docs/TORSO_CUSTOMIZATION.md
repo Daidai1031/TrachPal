@@ -30,13 +30,13 @@ The original reference points are projected onto the source mesh and transformed
 
 ### Original / customized overlay (0.86)
 
-![Original and scaled torso overlay](../assets/torso-customization/torso_depth_overlay_086.png)
+![Original and scaled torso overlay](../assets/torso-v4/torso_depth_overlay_086.png)
 
 Original Rhino mesh displayed together with the red Grasshopper preview, allowing comparison of the side profile and reference points.
 
 ### Customized torso preview (0.86)
 
-![Scaled torso preview](../assets/torso-customization/torso_depth_preview_086.png)
+![Scaled torso preview](../assets/torso-v4/torso_depth_preview_086.png)
 
 Original mesh hidden to inspect the customized torso and point previews.
 
