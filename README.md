@@ -35,6 +35,9 @@ The versions below describe **physical design iterations**, not software release
 
 **Lesson:** A controlled filling path and stronger, repeatable mold assembly are essential.
 
+![V1: PLA mold halves, a failed cast, and a cleaner insert](assets/v1.jpg)
+*V1: two-part mold (left), a cracked, incompletely filled cast (middle), and a cleaner insert (right).*
+
 ### V2 — Small torso test section + improved pour setup
 
 **Built:** A small cropped torso section containing a single panel, rather than printing the entire torso. A printed funnel was added to improve silicone casting. Hot glue sealed leaking seams, and rubber bands held the mold halves together.
@@ -44,6 +47,9 @@ The versions below describe **physical design iterations**, not software release
 - The design had not yet established a reliable method for swapping inserts of different configurations or sizes.
 
 **Lesson:** The funnel needs a positive attachment mechanism, and the training insert should be replaceable.
+
+![V2: printed funnel, mold halves, and a cast insert on a torso section](assets/v2.jpg)
+*V2: printed funnel, mold halves, and a cast insert on a cropped torso section.*
 
 ### V3 — Modular panels + magnetic attachment
 
@@ -57,6 +63,9 @@ The versions below describe **physical design iterations**, not software release
 - Mold identification became cumbersome; sizes were marked in pencil across many physical parts.
 
 **Lesson:** Retention, positive alignment, mold release, and version identification need to be designed into the system rather than improvised during assembly.
+
+![V3: funnel with collar, mold halves, torso test frame, and cast insert](assets/v3.jpg)
+*V3: funnel, mold halves, torso test frame with magnet holes, and a cast insert on its panel.*
 
 ### V4 — Resin molds, locking funnel, G-tube module, and full torso trial
 
@@ -78,6 +87,9 @@ The versions below describe **physical design iterations**, not software release
 
 **Design consideration:** The torso can be assembled by the fabrication/clinical team; caregivers should not need to assemble the torso themselves. Different split and joining strategies may be needed for different configurations.
 
+![V4: full torso printed in two sections with trach and G-tube panels](<assets/v1_torso(replaceble panel).jpg>)
+*V4: first full-torso print, split into two sections, with a neck (trach) panel and a G-tube panel.*
+
 ### V5 — Customized full torso and improved silicone casting (current)
 
 #### Early V5 — Panel connection studies
@@ -85,6 +97,20 @@ The versions below describe **physical design iterations**, not software release
 Small torso sections and removable panels were used to compare magnetic retention, battery-cover snap fits, and slide locks with magnets. These experiments informed alignment, seating depth and resistance to dislodgement, but are no longer the intended final product architecture.
 
 [Panel connection experiments and historical CAD](docs/PANEL_CONNECTION_TESTS.md)
+
+![Panel connection tests: V1 magnetic, V2 snap fit, V3 slide lock|700](assets/diagrams/connection_concepts.svg)
+
+![Torso test 1: two-part torso with replaceable panel](<assets/v1_torso(replaceble panel).jpg>)
+
+*Torso test 1: two-part torso with a replaceable panel.*
+
+![Torso test 2: two-part torso, no panel, no screw](<assets/v2_torso(no screw-laydown).jpg>)
+
+*Torso test 2: two-part torso without a panel (insert fitted directly), assembled without a screw.*
+
+![Torso test 3: two-part torso, no panel, with screw](<assets/v3_torso(have screw).jpg>)
+
+*Torso test 3: two-part torso without a panel (insert fitted directly), assembled with a screw.*
 
 #### Full torso assembly — November 17–18
 
@@ -108,10 +134,23 @@ The standalone Grasshopper definition isolates silicone insert and mold fabricat
 
 The estimates are from the three user-provided Bambu Studio previews, not measured print results. The association of V5.1 with the intermediate locating-stop/short-leg CAD revisions and V5.2 with the roof-stop revision follows the design sequence; the exact exported STL provenance has not been independently confirmed.
 
+<table>
+  <tr>
+    <td align="center"><img src="assets/v5/v5.0_bambu-slicing.png" alt="V5.0 Bambu Studio slicing preview" width="260"><br><sub>V5.0 — 42m 11s; 15.69 g</sub></td>
+    <td align="center"><img src="assets/v5/v5.1_bambu-slicing.png" alt="V5.1 Bambu Studio slicing preview" width="260"><br><sub>V5.1 — 50m 35s; 15.91 g</sub></td>
+    <td align="center"><img src="assets/v5/v5.2_bambu-slicing.png" alt="V5.2 Bambu Studio slicing preview" width="260"><br><sub>V5.2 — 42m 49s; 15.66 g</sub></td>
+  </tr>
+</table>
+
 - [Latest V5.2 mold and pouring assembly GHX](grasshopper/TrachPal_Insert_Only_Funnel_V3_3_Flat_Print_Faces_1202.ghx)
 - [V5 mold development: CAD aliases, debugging, slicing and validation](docs/INSERT_AND_FUNNEL_PROGRESS.md)
 
 The bridge prototype was physically printed and its lack of longitudinal positioning was reported. The latest designs have slicing-preview evidence, but complete Rhino checks across presets, fit, leakage and repeat-use casting remain to be verified.
+
+## Detailed notes
+
+- Resin mold notes ([English](docs/RESIN_MOLD_NOTES_EN.md) · [中文](docs/RESIN_MOLD_NOTES.md)) — V4 resin printing, post-processing, coating, and casting observations.
+- Panel connection tests ([English](docs/PANEL_CONNECTION_TESTS_EN.md) · [中文](docs/PANEL_CONNECTION_TESTS.md)) — V1 magnetic vs. V2 battery-cover snap vs. V3 slide-lock comparison.
 
 ## Current CAD and fabrication workflow
 
@@ -137,6 +176,14 @@ STL does not encode units: **all model dimensions should be checked in millimete
 | [GHX organization](docs/TrachPal_GHX_整理说明.md) | Historical Grasshopper component organization |
 
 Original GHX filenames retain their engineering revision identifiers for traceability; V5.0–V5.2 are the product-facing mold iteration labels.
+
+## Configurator web prototype
+
+A frontend-only kit configurator (see [web/](web/)) walks through five stages: Project, Model, Placement, Kit, and Review. It previews the torso, tube sites, and silicone mold reference meshes in 3D. It is a research prototype: the geometry is illustrative, not anatomically accurate, and it does not generate CAD.
+
+![TrachPal kit configurator: Stage 01 Create project](<assets/customize platform.png>)
+
+*Configurator, Stage 01 (Create project): 3D torso preview with trach and G-tube sites.*
 
 ## Development priorities
 
