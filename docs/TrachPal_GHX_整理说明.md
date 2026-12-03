@@ -2,7 +2,16 @@
 
 依据：`TrachPal_V1_Magnetic_TestBlocks_FIX7.ghx`（原始文件保留不覆盖）。
 
-## 交付文件
+## 2026-12-02 更新：独立 Insert 与 Funnel V3
+
+本页以下内容为早期完整定义和磁吸 Panel 整理记录，不能作为最新 Insert 打印入口。
+
+- [最新独立 Insert + 外部桥式 Funnel V3](../grasshopper/TrachPal_Insert_Only_Funnel_V3_Bridge_1202.ghx)
+- [Insert / Funnel 版本、参数、报错与打印检查](INSERT_AND_FUNNEL_PROGRESS.md)
+
+独立定义移除磁吸 Panel 的错误依赖，增加 Shiley 6.0 PELF 选项。V2 套筒因排气孔干涉被替代；V3 使用独立外部桥架，Trach 和 G-tube 分别生成适配件。V3 尚未完成 Rhino 运行及实物验证。原文件及历史记录保留。
+
+## 交付文件（历史整理记录）
 
 1. `TrachPal_Organized_FULL_V1_WIP.ghx` — 全部功能版，保留 trach / G-tube 的硅胶插件、模具、漏斗、日期刻字、torso 几何和 V1 模块。删除旧滑轨和已不用的重复 panel 测试链。
 2. `TrachPal_V1_FOCUS_Clean_WIP.ghx` — V1 纯磁吸测试专用版，只包含 4 个 BAKE 输出的实际上游依赖；方便专注排查定位销/限位结构。
