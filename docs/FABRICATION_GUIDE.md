@@ -1,121 +1,216 @@
 # TrachPal — Customization and Fabrication Guide
 
-Rhino 8 + Grasshopper + Bambu Studio | December 2026 | Research prototype
-
-## Before you start: Download the base model
-
-[Download the basic Rhino model (Scale 1.0)](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/models/torso_scale_1.0.3dm)
-
-Open the downloaded .3dm file in Rhino 8 before starting the tutorial. It contains the original torso and two reference points for the tracheostomy and G-tube locations. Keep the original geometry and points unchanged for the Grasshopper inputs. Confirm the model units are millimeters.
+Rhino 8 + Grasshopper + Bambu Studio | December 2026 | Dingran Dai
 
 ## Overview
 
-This guide covers two independent fabrication workflows: silicone inserts and their casting molds (Part A), and the customized three-piece torso (Part B). The silicone inserts sit directly in the torso openings. This is a training-model prototype, not a clinically validated medical device. Confirm tube specifications and placement with clinical collaborators.
+Customize and fabricate two parts of TrachPal:
+- Part A: Silicone inserts and casting molds.
+- Part B: Three-piece torso.
+
+Training prototype only. Confirm tube specifications and placement with clinical collaborators.
+
+## Download the base model
+
+[Download the basic Rhino model (Scale 1.0)](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/models/torso_scale_1.0.3dm)
+
+Open the .3dm file in Rhino 8. It includes the original torso and trach/G-tube center points. Work in millimeters.
+
+![Open the base model in Rhino](../assets/guide/open%20the%20base%20model.png)
+
+Type `Grasshopper` in the Rhino command line to launch Grasshopper.
+
+![Launch Grasshopper](../assets/guide/open%20grasshopper.png)
 
 ## Supplies and software
 
-Rhino 8 with Grasshopper; Bambu Studio; FDM printer and PLA; two-part casting silicone; mixing cups, stirring sticks, suitable mold release, clamps and protective equipment. For optional clear resin molds, use Formlabs PreForm and follow the resin manufacturer's processing instructions.
-
-Repository: https://github.com/Daidai1031/TrachPal
+Rhino 8, Grasshopper, Bambu Studio, FDM printer, PLA, two-part silicone, mixing cups, stirring sticks, compatible mold release, clamps and PPE. For resin molds, use PreForm and follow the resin manufacturer's instructions.
 
 # Part A — Silicone Inserts and Casting Molds
 
 ## A1. Open the insert definition
 
-[Download the Insert & Mold Grasshopper file](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_V5_3_External_Collar_1202.ghx). Open Rhino in millimeters, launch Grasshopper, and open the GHX. Locate the input presets, silicone insert reference geometry, and final mold outputs. Check for errors before baking.
+[Download the Insert & Mold Grasshopper file](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_V5_3_External_Collar_1202.ghx)
 
-[Figure A1 — Full Grasshopper canvas with input and final output groups]
+Open the GHX. The definition generates both the silicone insert (reference) and its casting mold (printable parts).
+
+![Insert and mold definition](../assets/guide/Open%20the%20insert%20definition.png)
 
 ## A2. Select the tube size
 
-Use the tube size dropdown to select a preset. The documented tracheostomy options are 4.0, 4.5, 5.0 and 6.0; the G-tube options are 12, 14, 16, 18 and 20 Fr (14 Fr default). These are CAD presets, not independently validated compatibility specifications. Verify the exact tube model and external dimensions. Demonstrate one trach size (e.g., 5.0) and one G-tube size (e.g., 14 Fr); repeat the same workflow for other sizes.
+**Trach:** Use the Tube Model dropdown: Shiley 4.0 PEF, 4.5 PEF, 5.0 PEF or 6.0 PELF. Select 5.0 for this example.
 
-[Figure A2a — Trach dropdown and regenerated insert]
-[Figure A2b — G-tube dropdown and regenerated insert]
+![Select the trach tube model](../assets/guide/Trach%20dropdown.png)
 
-## A3. Bake insert references and final mold parts
+**G-tube:** Adjust the G Tube Fr integer slider (12–24 Fr). Set it to 12 Fr for this example. Verify the actual tube dimensions before fabrication.
 
-Create separate Rhino layers for each tube type and size, with two sublayers: Insert and Mold. For example:
-- Trach_5.0::Insert and Trach_5.0::Mold
-- GTube_14Fr::Insert and GTube_14Fr::Mold
+![Adjust the G-tube French size slider](../assets/guide/G-tube%20slider.png)
 
-Right-click the silicone insert output and select Bake into the Insert layer. This represents the final cast shape for inspection, not a rigid part to print. Separately bake the final manufacturing outputs into the Mold layer:
+## A3. Bake the trach insert and mold
 
-Trach: Mold A - Final V5.3, Mold B - Final V5.3, Core Pin, TRACH Funnel + Bridge (two separate parts).
-G-tube: G Mold A - Final V5.3, G Mold B - Final V5.3, G Removable Core - Pull from Front, G-TUBE Funnel + Bridge (two separate parts).
+Create a Rhino layer for the selected size, e.g. `trach_5.0`. Hide the original torso and unrelated layers.
 
-Do not bake cutters or intermediate construction geometry for printing. Hide the previous size layers before changing the dropdown; baked objects do not update automatically. Check each result for closed valid geometry, correct dimensions, clear vents and matching labels.
+![Create the trach 5.0 layer](../assets/guide/new%20layer%20for%20trach5.0.png)
 
-[Figure A3a — Insert and mold output groups]
-[Figure A3b — Bake dialog and Rhino layers for one trach and one G-tube]
+Bake the Silicone Insert output for reference if needed. Keep it separate from the printable mold geometry.
 
-## A4. Export individual STL files
+Right-click **Mold A - Final V5.3** → Bake.
 
-In Rhino, hide reference inserts and other layers. Select one final mold component at a time, run ExportSelected, and choose STL. Use binary STL and verify the mesh and millimeter dimensions. Name files by type, size and component, e.g., Trach_5.0_Mold_A.stl. Repeat for both halves, core, funnel and bridge for each selected configuration.
+![Bake Mold A; repeat for Mold B](../assets/guide/bake%20trach%20part%20A%28left%29same%20for%20B.png)
 
-[Figure A4 — Select one component, ExportSelected and STL options]
+In the Attributes dialog, select the corresponding Rhino layer and click OK. Repeat for Mold B.
 
-## A5. Prepare and print in Bambu Studio
+![Select the trach 5.0 layer](../assets/guide/bake%20trach%20part%20a%28left%29%20to%20corresponding%20layer.png)
 
-Import the individual STL files. Select the actual printer, nozzle and material. Orient parts so critical mating faces and cavity surfaces remain clean and vents stay open. Check support placement and bed adhesion. Slice Plate, inspect Preview for gaps, unsupported areas and blocked channels, save the editable 3MF project, and send the sliced job to the printer. Do not assume previous mold settings are validated for V5.3.
+Bake **Core Pin**.
 
-[Figure A5a — Mold parts arranged on the plate]
-[Figure A5b — Slice preview and estimated material/time]
+![Bake the removable trach core](../assets/guide/bake%20trach%20core.png)
 
-## A6. Silicone casting
+Bake **TRACH Funnel + Bridge (2 parts)**. Keep both parts.
 
-Adapted from the existing [resin mold process notes](RESIN_MOLD_NOTES_EN.md) and [V5 mold development](INSERT_AND_FUNNEL_PROGRESS.md). The older photos show V4 hardware; the V5.3 funnel uses an external bridge and collar instead of the earlier twist-lock.
+![Bake the trach funnel and bridge](../assets/guide/bake%20the%20funnel.png)
 
-1. Clean printed parts and remove supports. Check that mating faces are flat, the core seats correctly, and vents are unobstructed. If using resin, wash and cure according to the manufacturer, then progressively sand and coat only as appropriate; test coating and release compatibility with the silicone.
-2. Apply a compatible mold release if required. Install the removable core, align the two mold halves and clamp them together.
-3. Seat the bridge and funnel. Verify that the nozzle aligns with the inlet, vents remain open and the assembly is stable. The collar is not a proven liquid seal.
-4. Measure and mix the two-part silicone according to its manufacturer's ratio, working time and safety instructions. Prepare 10–15% extra mixed volume for the pouring path and container losses.
-5. Pour slowly and observe filling and air release. With clear molds, inspect for trapped bubbles and incomplete fill. Keep the assembly secure; gentle rocking was used in earlier trials, but its repeatability is not established.
-6. Allow the silicone to cure for the manufacturer's specified time. Remove the funnel and bridge, release clamps, separate the mold halves and withdraw the core carefully. Inspect the insert for tears, bubbles, incomplete fill and dimensional fit.
+## A4. Bake the G-tube insert and mold
 
-Example mixed silicone estimates: Trach 5.0: net 2.39 mL, prepare 2.63–2.75 mL; G-tube 14 Fr: net 7.36 mL, prepare 8.10–8.47 mL. These are calculated estimates, not measured consumption. See the repository README for all sizes.
+Hide the trach layer. Create and activate `G_12fr`.
 
-![Historical V4 mold casting test with clamps](../assets/v4_resin-mold_cast-test_clamped.jpg)
+![Switch to the G-tube 12 Fr layer](../assets/guide/finish%20trach%20close%20other%20layers%20and%20open%20g_12fr%20layer.png)
 
-[Figure A6 — Current V5.3 mold assembly, pouring and finished inserts]
+Bake **G Silicone Insert - Button Pocket** for reference if needed. Bake **G Mold A - Final V5.3**, **G Mold B - Final V5.3**, and **G Removable Core - Pull from Front** into the G-tube layer.
+
+![Bake G-tube mold halves and core](../assets/guide/bake%20g%20mold%20simlilar%20to%20trach.png)
+
+Bake **G-TUBE Funnel + Bridge (2 parts)**.
+
+![Bake the G-tube funnel and bridge](../assets/guide/bake%20g%20tube%20funnel.png)
+
+Repeat for other tube sizes using new layers. Baked geometry does not update when inputs change.
+
+## A5. Export individual STL files
+
+Hide Grasshopper previews and unrelated layers. Select one baked mold part at a time and run `ExportSelected`.
+
+![Export each baked part individually](../assets/guide/export%20one%20by%20one.png)
+
+Choose STL and name each file by tube size and part, e.g. G12_left.stl.
+
+![Choose STL for the left mold half](../assets/guide/name%20g12%20left%20and%20output%20format%20stl.png)
+
+Repeat for the right half, core, funnel and bridge. Verify closed geometry and millimeter dimensions. Do not export the silicone reference as a rigid print.
+
+![Name the right mold half](../assets/guide/name%20g12%20right.png)
+
+## A6. Prepare and print the molds
+
+Drag the STL files into Bambu Studio. Select your actual printer, nozzle and filament.
+
+![Import mold STL files](../assets/guide/drag%20stl%20files%20into%20bambustudio.png)
+
+Use Auto Orient and Arrange; check the mating surfaces, vents and bed contact manually.
+
+![Orient and arrange mold components](../assets/guide/auto%20orient%20and%20arrange.png)
+
+Click Slice Plate and inspect Preview. Check support requirements; avoid blocking the vents or marking mating faces.
+
+![Inspect the sliced mold plate](../assets/guide/slice.png)
+
+Save the editable .3mf project if needed. Choose Export plate sliced file to save the printer-specific .gcode.3mf, or send the job directly to the printer.
+
+![Export the sliced mold plate](../assets/guide/export%20the%20plate.png)
+
+## A7. Silicone casting
+
+1. Clean printed parts. Check that the mold faces, core and vents fit correctly.
+2. Apply compatible mold release as needed. Insert the core, align both halves and clamp them together.
+3. Fit the bridge and funnel; keep the vents open. Check for leakage.
+4. Mix silicone following the manufacturer's ratio and working time. Prepare 10–15% extra.
+5. Pour slowly, or use a suitable wide-tip syringe for controlled filling (alternative method, not yet validated). Observe bubbles and fill completeness.
+6. Let the silicone cure as directed. Remove the funnel, open the mold, withdraw the core and inspect the insert.
+
+Mixed silicone estimates: Trach 5.0: 2.63–2.75 mL; G-tube 12 Fr: 8.17–8.54 mL (including extra).
+
+![Historical casting test with clamps](../assets/v4_resin-mold_cast-test_clamped.jpg)
+
+Historical V4 casting photo; the V5.3 mold uses a bridge and collar. See [resin mold notes](RESIN_MOLD_NOTES_EN.md) for post-processing and [mold development](INSERT_AND_FUNNEL_PROGRESS.md) for the current hardware.
 
 # Part B — Customized Three-Piece Torso
 
-## B1. Demonstrate overall scale and chest depth
+## B1. Open the three-piece definition
 
-[Download the Torso Customization Grasshopper file](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_Torso_Customization_V1.ghx). Reference the original torso and the two original trach/G-tube site points. Overall Scale changes all dimensions uniformly; Chest Depth Scale changes front-to-back thickness along World Y, not height or width. At Overall Scale 1.00, a depth factor of 0.88 reduces depth by 12%. The reference points move with the torso. Compare original and customized geometry.
+Return to the original torso layer. Hide the baked insert and mold layers.
 
-[Figure B1a — Original torso and customization inputs]
-[Figure B1b — Overall scale and depth slider comparison]
+![Return to the original torso layer](../assets/guide/back%20to%20torso%20original%20layer.png)
 
-## B2. Generate the three-piece torso
+[Download the Three-Piece Torso Grasshopper file](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_Torso_V4_3Pieces.ghx)
 
-[Download the Three-Piece Torso Grasshopper file](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_Torso_V4_3Pieces.ghx). This definition already includes customization: use the original uncut hollow torso and original site points, not the previously scaled output. With RUN=0, set the mesh and both points, enter the chosen Overall Scale and Chest Depth Scale, and verify opening diameters against the inserts. The default opening diameters are 16.3 and 24.3 mm; these are not nominal tube IDs. The waist seam defaults to 25 mm above the upper edge of the G-tube opening, and Upper SIDE Split Ratio defaults to 0.50. Set MODE=2 and RUN=1. Inspect all three parts and check the openings, walls and seams.
+Open the GHX. It includes scaling, openings and seam generation.
 
-[Figure B2a — Three-piece definition inputs and stages]
-[Figure B2b — Upper front, upper back and lower torso preview]
+![Open the three-piece torso definition](../assets/guide/open%20TrachPal_Torso_V4_3Pieces.png)
 
-## B3. Bake and export the three final pieces
+## B2. Set the original torso and center points
 
-Bake only FINAL 1 UPPER FRONT, FINAL 2 UPPER BACK and FINAL 3 LOWER. Use separate Rhino layers for each part and keep intermediate SCALED, OPENED, FULL and TEST outputs out of production exports. Export each final part separately using ExportSelected to STL, as in A4. Do not resize the final STLs in the slicer; openings and connection dimensions were generated in final millimeters.
+Keep RUN at 0. Right-click **01 ORIGINAL HOLLOW TORSO** → Set one Mesh. Select the original torso in Rhino.
 
-[Figure B3 — Final output components and three baked parts]
+![Reference the original torso mesh](../assets/guide/right%20click%20and%20set%20original%20torso.png)
 
-## B4. Prepare and print the torso
+Right-click **02 ORIGINAL TRACH CENTRE** → Set one Point. Select the trach center in Rhino. Repeat for **03 ORIGINAL GTUBE CENTRE** using the G-tube center.
 
-Import the three STLs into Bambu Studio. The recorded starting profile is Bambu Lab H2S, PLA Basic, 0.4 mm nozzle, 0.20 mm Standard, Tree (auto) supports at 30°, outer brim 8 mm and brim-object gap 0.1 mm. Inspect orientation, first-layer contact and support coverage for each shell; the brim does not replace supports. Slice, inspect and save the 3MF project before printing.
+![Reference both original center points](../assets/guide/set%20trach%20and%20g%20center.png)
 
-The recorded separate-plate estimate is 482.28 g and 16 h 45 min; the two upper shells together plus the lower plate estimate is 482.78 g and 16 h 43 min. These are estimates, not measured print results. See [three-piece slicing notes](TORSO_V4_3PIECES.md).
+Use the supplied points or clinically confirmed locations on the original torso.
 
-[Figure B4a — Three-piece print orientations]
-[Figure B4b — Support and brim settings, sliced preview]
+## B3. Customize size and build seams
 
-## B5. Assemble and inspect
+Adjust **Overall Scale | XYZ** (all dimensions) and **Chest Depth Scale | Y only** (front-to-back thickness). Example: 1.00 overall and 0.88 depth.
 
-Join upper front and back along Y first; then join the assembled upper to the lower torso along Z. Check latch seating, seam gaps, insert fit and retention with training tubes. Do not force a poor fit. Physical durability and clinical suitability require further validation.
+![Adjust overall scale and chest depth](../assets/guide/you%20can%20change%20overall%20and%20chest%20depth%20scale%20here.png)
 
-[Figure B5 — Assembly sequence and completed torso]
+Check the opening diameters against the inserts (defaults: 16.3 mm trach, 24.3 mm G-tube). Set MODE=2 and change RUN from 0 to 1 to generate openings and seams. The default waist offset is 25 mm and upper side split ratio is 0.50.
 
-## References and status
+![Set RUN to 1 to generate openings and seams](../assets/guide/turn%20to%201%20to%20build%20seam.png)
 
-V5.3 fit and casting, all tube presets, and the three-piece torso's physical assembly are not yet fully validated in the repository records. This guide is a draft with screenshot placeholders; update it after demonstration and physical testing. Earlier casting photos are historical, not evidence of V5.3 success.
+Optional: [Download the standalone customization definition](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_Torso_Customization_V1.ghx) to demonstrate scaling alone. Do not feed its scaled output into the three-piece definition.
+
+## B4. Bake the three final pieces
+
+Create a layer for the customized torso, e.g. `torso_0.88`. Bake only the three FINAL outputs.
+
+Right-click **FINAL 1 | UPPER FRONT** → Bake.
+
+![Bake the upper front shell](../assets/guide/bake%20front.png)
+
+Right-click **FINAL 2 | UPPER BACK** → Bake.
+
+![Bake the upper back shell](../assets/guide/bake%20back.png)
+
+Right-click **FINAL 3 | LOWER unchanged** → Bake.
+
+![Bake the lower torso](../assets/guide/back%20lower.png)
+
+Use the same torso layer or separate part sublayers. Exclude SCALED, OPENED, FULL and TEST outputs.
+
+## B5. Export and print
+
+Hide the original torso layer and Grasshopper previews. Select each final piece and export a separate STL. Do not rescale these STLs.
+
+![Export the three torso parts separately](../assets/guide/export%20torso%20pieces%20one%20by%20one.png)
+
+Drag the STLs into Bambu Studio. Orient the pieces and arrange across plates as needed.
+
+![Import the torso STLs](../assets/guide/drag%20stl%20into%20bambu.png)
+
+Suggested starting settings: PLA, 0.4 mm nozzle, 0.20 mm Standard, Tree (auto) supports at 30°, Outer brim 8 mm (gap 0.1 mm). Select the actual printer profile and inspect the first layer and support coverage.
+
+![Slice the torso pieces and inspect supports](../assets/guide/slice%20torso%20pieces.png)
+
+Export each sliced plate as .gcode.3mf, or send it to the printer. Save the editable .3mf project separately if needed.
+
+![Export the sliced torso plate](../assets/guide/export%20plate%20of%20torso%20pieces.png)
+
+See [three-piece slicing notes](TORSO_V4_3PIECES.md) for material and time estimates.
+
+## B6. Assemble and inspect
+
+Join the upper front and back first, then attach the lower torso. Check seams, latch seating and insert fit. Do not force a poor fit.
+
+V5.3 casting and three-piece physical assembly remain under validation.
