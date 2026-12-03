@@ -182,14 +182,23 @@ The three stages are wired and seven parameter combinations passed standalone ge
 
 The designer confirmed that the two-piece V4 runs in Rhino. It is retained unchanged. [**Torso V4 3Pieces**](grasshopper/TrachPal_Torso_V4_3Pieces.ghx) adds an upper-only split along the two body sides: upper front, upper back and the original lower torso. Assemble the upper front/back along Y first, then join the complete upper to lower along Z. Original-style R2 side latches and short guides stay away from the waist junction; the lower mesh and waist connection remain as in V4.
 
-[Three-piece use and validation notes](docs/TORSO_V4_3PIECES.md). Independent geometry checks passed; Rhino host execution of the new three-piece stage, slicing and physical fit remain pending.
+[Three-piece use and validation notes](docs/TORSO_V4_3PIECES.md). Independent geometry checks passed. Three-piece slicing previews are now available; full Rhino host validation and physical fit remain pending.
 
 #### Torso V4 — Bambu Studio slicing note (December 3)
 
 - **Observed:** The two-piece upper STL (`torsov4_2pieces_upper_0.88d.stl`) triggered an unsupported-overhang warning for five regions. The three-piece upper shell was also reviewed for print orientation and its limited bed-contact area.
 - **User-confirmed adjustment:** Add a **brim with an 8 mm width** in Bambu Studio. This helped with the slicing/setup issue reported during the torso print preparation.
 - Recommended starting point for thin, upright torso shells: use an outer brim, 8 mm wide, and inspect the first layer and support coverage in Preview. A brim improves bed adhesion; it does not replace overhang supports.
-- Physical print completion, exact brim type used, and whether every overhang warning was eliminated have not been confirmed.
+- December 3 three-piece slicing previews confirm Outer brim (8 mm), brim-object gap 0.1 mm, Tree (auto) support at 30°, and PLA Basic on a Bambu Lab H2S with a 0.4 mm nozzle and 0.20 mm Standard profile. Physical print completion and elimination of every overhang warning remain unconfirmed.
+
+| Three-piece print plate | Total filament | Support filament | Estimated time |
+| --- | ---: | ---: | --- |
+| Plate 1 — Lower | 107.45 g | 6.32 g | 3h30m |
+| Plate 3 — Upper shell | 157.66 g | 26.86 g | 4h56m |
+| Plate 4 — Upper shell | 217.17 g | 53.55 g | 8h19m |
+| **Total** | **482.28 g** | **86.73 g** | **16h45m** |
+
+[Full slicing parameters, material breakdown and screenshot references](docs/TORSO_V4_3PIECES.md#bambu-studio-切片记录--2026-12-03). Upper front/back plate mapping is not yet confirmed. These figures are slicer estimates, not measured fabrication results.
 
 #### Mold and funnel iterations — December 2
 
