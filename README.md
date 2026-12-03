@@ -261,6 +261,14 @@ The estimates are from the three user-provided Bambu Studio previews, not measur
 
 The bridge prototype was physically printed and its lack of longitudinal positioning was reported. V5.2 was also printed; the user reported that printing tolerances prevented the funnel from fitting over the inner ring. V5.3 reverses the interface to an external collar; fit and casting remain unverified. The latest designs have slicing-preview evidence, but complete Rhino checks across presets, fit, leakage and repeat-use casting remain to be verified.
 
+#### Future casting method — Direct syringe injection (December 3)
+
+- Instructor feedback: use a wide-tip, needleless syringe to inject mixed silicone directly into the mold instead of relying on a funnel.
+- Current status: a suitable syringe is not yet available, so the current fabrication iteration retains the revised funnel. No further funnel redesign is planned for now.
+- [ ] Obtain a wide-tip syringe and check compatibility with the existing fill port.
+- [ ] Test slow injection with the mold halves securely clamped and vents open; evaluate leakage, trapped air, fill completeness and demolding. Do not force injection against resistance.
+- [ ] If successful, simplify or remove the funnel assembly in a future revision and reassess silicone preparation allowance for syringe dead volume.
+
 #### V5.3 — Silicone volume per insert
 
 Prepare **10–15% extra mixed silicone** to allow for pouring channels and material left in the funnel or mixing container.
