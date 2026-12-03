@@ -1,59 +1,59 @@
-# Torso 接缝｜决定与约束
+# Torso Seam | Decisions and Constraints
 
-会话日期：2026-11-17–18，America/New_York。最新讨论产物为 R6。
+Session dates: November 17–18, 2026 (America/New_York). R6 was the latest deliverable discussed during this session.
 
-## 目标与原始问题
+## Objectives and original problems
 
-用户原始实物反馈：
+Original physical feedback from the designer (translated):
 
-> 不装螺丝容易散，拧紧背部螺丝后，模型平躺时，前面会翘起来。
+> Without a screw, the torso comes apart easily. After tightening the rear screw, the front lifts when the model is laid flat.
 
-这次为家属出院后练习用的 torso 方向探索直接安装硅胶 insert，不需要可替换的小 panel。该使用意图是设计需求，不代表已完成临床或家庭使用验证。
+This exploration focused on a torso intended for caregivers to practice with after hospital discharge, using directly seated silicone inserts rather than interchangeable small panels. This intended use is a design requirement, not evidence of clinical or home-use validation.
 
-早期会话检查曾报告旧两半 mesh 闭合、在计算中未检测到重叠；当时尚不能把实物翘起确定归因于 CAD 干涉、翘曲、配合公差或背部单点受力中的某一项。
+Earlier session checks reported closed meshes for both halves and no detected overlap in computation. At that point, the physical lifting problem could not be attributed definitively to CAD interference, warping, fit tolerances or concentrated loading from the single rear screw.
 
-## 已确定事项
+## Confirmed decisions
 
-| 编号 | 决定 | 原因与实现状态 |
+| ID | Decision | Rationale and implementation status |
 | --- | --- | --- |
-| D01 | 本轮不做可替换 panel | 用户只需要 trach/G-tube 孔并直接塞入硅胶 insert；旧 panel 比较是另一个工作流 |
-| D02 | R2 起只处理接缝 | 用户已有开孔版本；GHX 直接 Set one Mesh，不再重复开孔或掏空 |
-| D03 | 不采用长弹性卡扣臂 | 用户明确担心折断；R1/R2 的悬臂卡扣方案已退出当前选择 |
-| D04 | 螺丝只在背部 | 前侧/侧面螺丝影响美观；没有把中途考虑的多处可见螺丝方案作为最终产物 |
-| D05 | 缩小内部机构 | R3 的接收块约 45 mm 宽、滑动量 8 mm，被用户认为太大；R4 起改浅环与小型局部结构 |
-| D06 | 增加前侧定位 | 六个短销：前 3、左右各 1、后 1；销负责定位，不等于轴向锁止 |
-| D07 | 选择 B，A 未作为独立最终 GHX 交付 | 用户先说做 A，随后改为做 B；A 为环＋销＋背部螺丝，B 在此基础上增加前侧刚性止退肩 |
-| D08 | B 用刚性短行程滑入 | R4–R6 默认先向背部错开 1.5 mm、落座、向前滑齐，再锁背部螺丝；不能当柔性 snap 按入 |
-| D09 | 定位孔允许 B 的滑入行程 | B 无法同时采用六个紧配直圆孔；实现为短导向槽，主端座定位、第二点额外横向让位、其余略松 |
-| D10 | 上半身以切面作打印底面 | R5 起内外结构的接触底面共面；内部下半身座面退让 0.20 mm，使壳体接缝承担落座 |
-| D11 | 减少内部悬空平顶 | R5 起销孔和止退槽有斜顶，背部螺丝孔增加尖顶轮廓；仍需切片检查支撑 |
-| D12 | 上半身再加一圈内围边 | R6 从外到内为“上半外圈—下半搭接圈—上半新增内圈”，形成双圈接收槽；新增圈默认厚 1.6 mm |
-| D13 | 新增内圈与打印切面齐平，并让开配合结构 | R6 为销孔、前侧肩及背部座重新开让位，保留短滑入和环顶间隙 |
-| D14 | 默认输出完整两半 | R2 的 MODE=1 曾使用户只看到 TEST；后续默认 MODE=2，FULL 原位、TEST 移到 +X 侧边 |
-| D15 | 采用输入清理与 Manifold3D 运算 | R1 的 Rhino mesh/Brep 回退反复失败并卡顿；R2 起更换运算路径，FIX1 补退化面处理 |
+| D01 | No interchangeable panels in this iteration | The designer requires only trach/G-tube openings with directly seated silicone inserts; historical panel comparisons are a separate workflow. |
+| D02 | Seam-only processing from R2 | An already-opened torso exists. The GHX accepts Set one Mesh without repeating openings or hollowing. |
+| D03 | No long flexible snap arms | The designer explicitly worried about fracture; the R1/R2 cantilever snap approach was excluded from the selection made in this session. |
+| D04 | Rear screw only | Front/side screws compromise appearance. The intermediate multiple-visible-screw concept was not adopted as the final deliverable. |
+| D05 | Reduce internal mechanism size | R3 had an approximately 45 mm wide receiver and 8 mm slide travel, judged too large; R4 introduced shallow rings and smaller local features. |
+| D06 | Improve front alignment | Six short pins: three front, one on each side and one rear. Pins provide alignment, not axial locking. |
+| D07 | Select B; no standalone final A GHX delivered | The designer initially requested A and then switched to B. A comprises ring, pins and rear screw; B adds rigid front retention shoulders. |
+| D08 | B uses rigid short-travel sliding assembly | R4–R6 default to offsetting 1.5 mm toward the back, seating, sliding forward into alignment and tightening the rear screw; this is not a flexible press-fit snap. |
+| D09 | Locating holes accommodate B's slide travel | Six tight circular holes would prevent assembly. Short guide slots use a primary end seat, additional transverse relief at a secondary point and slightly looser remaining slots. |
+| D10 | Print the upper torso with the cut plane as the base | From R5, internal and external base-contact surfaces are coplanar. The lower internal seat is relieved by 0.20 mm so the shell seam determines seating. |
+| D11 | Reduce unsupported internal flat roofs | From R5, pin holes and retention slots use sloped roofs; the rear screw hole has a peaked profile. Slicing checks remain necessary. |
+| D12 | Add an inner perimeter rim to the upper torso | R6 uses an upper outer rim, lower mating rim and additional upper inner rim to form a double-rim receiver; the new rim defaults to 1.6 mm thickness. |
+| D13 | Align the inner rim with the print cut plane and provide mating relief | R6 recuts relief around locating holes, front shoulders and the rear seat while preserving short slide travel and ring-top clearance. |
+| D14 | Output both complete halves by default | R2 MODE=1 previously displayed only TEST. Subsequent versions default to MODE=2, with FULL at its original location and TEST offset along +X. |
+| D15 | Use input cleanup and Manifold3D operations | R1 Rhino mesh/Brep fallback repeatedly failed and stalled; R2 changed the computation path, and FIX1 addressed degenerate faces. |
 
-## A / B 的差别
+## Option A versus B
 
-| 方案 | 结构与装配 | 前侧防抬起 |
+| Option | Structure and assembly | Front lift prevention |
 | --- | --- | --- |
-| A | 浅搭接环＋短定位销＋背部螺丝；主要为上下落座 | 环和销负责承托/对齐，没有独立正向止退；不能保证拉起时不分开 |
-| **B（用户最终选择）** | A 的紧凑布局＋前侧两处小型刚性肩；需要短行程滑入 | 用头部与槽底肩的几何咬合限制竖直抬起，背部螺丝限制反向滑退 |
+| A | Shallow mating ring, short locating pins and rear screw; primarily vertical seating | Ring and pins support and align the parts; without independent positive retention, separation under upward loading cannot be ruled out. |
+| **B (final selection in this session)** | Compact A layout plus two small rigid front shoulders; requires short slide travel | Geometric engagement between the head and slot shoulder restricts vertical lift, and the rear screw restricts reverse sliding. |
 
-讨论 A 时提出过“一圆定位点＋第二个释放方向的孔，其余略松”的定位原则。改选 B 后，具体实现为带行程的短槽；不能继续把当前六个孔描述为六个直圆紧配孔。
+During discussion of A, the proposed locating principle was one circular datum, a second hole relieved in one direction and slightly looser remaining holes. After switching to B, the implementation used short travel slots. The six current holes must not be described as six tight circular locating holes.
 
-## 被否决或仅为中间版本的方向
+## Rejected or intermediate concepts
 
-- **重复开孔/掏空**：R1 为全流程直接孔版本，之后因已有孔的 mesh 与卡顿需求而停用。
-- **四个长弹性卡扣＋四段导向**：用户明确反对易折断结构。
-- **前/侧多点螺丝**：曾作为防翘建议并进行中途构思，用户要求只留背部；未保存为当前 GHX 版本。
-- **R3 大型刚性 T 头/长滑轨**：虽改成刚性且只有背部螺丝，内部体积仍被用户否决。
-- **整圈很紧的压配合**：未作为目标；此前整圈深配合有合拢问题，当前需留间隙并由试片确认。
-- **仅靠多加定位销解决前侧上翘**：未作这种保证；当前 B 的前肩才提供独立止退关系。
+- **Repeated opening generation/hollowing:** R1 used a complete direct-opening workflow; it was discontinued because the designer already had an opened mesh and experienced computation stalls.
+- **Four long flexible snaps plus four guides:** the designer explicitly opposed the potentially fragile structure.
+- **Multiple front/side screws:** considered to prevent lifting, but the designer requested a rear-only screw; not saved as the current GHX.
+- **R3 large rigid T-head/long slide rail:** although rigid and rear-screw-only, its internal volume was rejected.
+- **Tight full-perimeter press fit:** not adopted; previous deep perimeter mating caused closure problems, so clearance and test coupons are required.
+- **Additional pins alone as a cure for front lifting:** no such guarantee was made; B's front shoulders provide independent retention.
 
-## 验证结论的用词
+## Validation terminology
 
-- **用户已报告**：旧 torso 松散/前侧翘起；R1 多轮报错和卡顿；R2 FIX1 阶段 TEST 正常显示且不再报红；后续曾说“现在都不会爆红了”。
-- **会话中独立几何检查**：测试模型上闭合、法线/边拓扑、连接体数量、装配位置及若干装配路径位置的交叠检查。R5/R6 另有底面接触检查。
-- **没有记录**：当前 R6 对用户实际输入 mesh 的 Rhino 完整运行确认、完整实物装配、缝隙测量、受力/疲劳、实际切片免支撑及临床放行。
+- **Designer-reported observations:** the old torso was loose and lifted at the front; R1 repeatedly errored and stalled; R2 FIX1 TEST displayed normally without red components; the designer later reported that components no longer turned red.
+- **Independent geometry checks during the session:** closure, normals/edge topology, connected-component counts, overlap at assembly and several positions along the assembly path. R5/R6 additionally underwent base-contact checks.
+- **Not documented:** complete Rhino execution of R6 on the actual input mesh, physical full assembly, seam-gap measurements, load/fatigue tests, support-free slicing or clinical approval.
 
-源码存在严格限值下的数值碎片清理：只处理极小负体积碎片，不移除正体积实体。详见 [验证说明](PRINT_AND_VALIDATION.md#独立检查及限制)，不能把这一步写成通用自动修补或强度验证。
+The source code includes numerical fragment cleanup under strict limits: only extremely small negative-volume fragments are removed, not positive-volume solids. See [validation notes](PRINT_AND_VALIDATION.md#independent-checks-and-limitations). This must not be described as general automatic repair or strength validation.
