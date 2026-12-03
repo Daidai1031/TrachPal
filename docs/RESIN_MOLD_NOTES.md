@@ -1,132 +1,130 @@
-# 树脂(Resin)模具要点
+# Resin Mold Notes
 
-中文 | [English](RESIN_MOLD_NOTES_EN.md)
+> Scope: Experience using resin 3D printing to make silicone casting molds during TrachPal V4.
+> Status: Process notes for a research prototype, **not a validated standard procedure**. Items marked “to be confirmed” have not been documented and need further testing or comparison with the resin manufacturer's instructions.
 
-> 范围:TrachPal V4 阶段使用树脂 3D 打印制作硅胶浇筑模具的经验记录。
-> 状态:研究原型的过程笔记,**不是**经过验证的标准工艺。标注「待确认」的内容尚无记录,需要补测或对照树脂说明书。
+![Resin mold workflow|700](../assets/diagrams/resin_workflow.svg)
 
-![树脂模具工艺流程|700](../assets/diagrams/resin_workflow.svg)
+## Materials and equipment
 
-## 材料与设备
-
-| 项目   | 内容                          | 备注              |
-| ---- | --------------------------- | --------------- |
-| 打印机  | Formlabs **Form 4**         |                 |
-| 树脂   | Formlabs **Clear Resin V5** |                 |
-| 清洗时间 | **5 分钟**                    | 酒精              |
-| 二次固化 | **5 分钟,不加热**                |                 |
-| 切片软件 | Formlabs PreForm            | 层厚、摆放角度、支撑参数待确认 |
-
-> 清洗和固化时间来自操作者记忆,尚未对照 Formlabs 官方说明书核对。建议核对后删去本提示。
-
-## 1. 为什么改用树脂模具
-
-| 对比点   | V1–V3 PLA(FDM)模具 | V4 树脂模具                  |
-| ----- | ---------------- | ------------------------ |
-| 浇筑可见性 | 不透明,看不到硅胶填充情况    | 透明,可以直接观察填充、气泡、未填满的位置    |
-| 刚性    | 较软,合模需要手压或橡皮筋    | 目标是更高刚性,配合夹具合模(是否足够仍需验证) |
-| 表面    | 层纹明显,容易粘硅胶       | 表面更细,但仍需打磨和涂层            |
-| 后处理   | 少                | 多:清洗、固化、去支撑、打磨、涂层        |
-
-**要点:** 树脂模具解决的是「看得见」和「更硬」,**不等于**浇筑流程成功。脱模、漏液、定位件断裂仍需要逐项测试。
-
-## 2. 工艺流程与要点
-
-### 2.1 建模与打印准备
-
-- 模具在 Rhino + Grasshopper 中生成,包含 A/B 两片腔体、型芯(Core)、定位销/孔、浇筑口、排气孔,以及日期/管型号刻字(见 [Grasshopper 整理说明](TrachPal_GHX_整理说明.md))。
-- 在 Formlabs PreForm 中摆放方向并生成支撑。腔体内表面和合模面是关键面,摆放时尽量避免在这些面上留下支撑痕迹(待确认:当前使用的摆放角度)。
-- STL 不含单位,打印前确认尺寸单位为 **mm**。
-
-![打印平台上的树脂模具](../assets/v4_resin-molds_on-build-platform.jpg)
-*模具倒挂在打印平台上,带有支撑结构。*
-
-### 2.2 清洗与二次固化
-
-- 打印后先清洗,去除表面未固化树脂,再进行 UV 二次固化。树脂模具未清洗干净就固化,会在表面留下发粘或发白的残留。
-- Clear V5:清洗 **5 分钟**;UV 二次固化 **5 分钟,不加热**。
-- 清洗溶剂(待确认)和其他参数应**以 Formlabs 官方说明书为准**。
-
-![清洗篮中的模具](../assets/v4_resin-molds_wash-basket.jpg)
-*清洗篮中的模具和漏斗。可以看到连带的支撑底座和刻字。*
-
-![UV 二次固化](../assets/v4_resin-molds_uv-postcure.jpg)
-*UV 固化舱内的模具和漏斗。*
-
-### 2.3 去支撑与打磨
-
-- 去掉支撑后,按由粗到细的砂纸顺序打磨,重点处理合模面和浇筑口。
-- 合模面要**平**:不平会漏硅胶,过度打磨会改变腔体尺寸和定位配合。
-- 砂纸目数顺序:待确认(照片中为三张不同粗细的砂纸)。
-
-![砂纸](../assets/v4_resin-post_sandpaper-grit.jpg)
-*由粗到细的砂纸。*
-
-### 2.4 涂层(虫胶 Shellac)
-
-- 打磨后涂虫胶,用于让模具表面更光滑、更透明,并改善脱模表面。
-- 注意:涂层会增加厚度,可能影响定位销/孔和合模面的配合,涂后需要重新试装。
-- 虫胶与所用硅胶是否有固化抑制或粘连问题:待确认,建议先做小样测试。
-
-![虫胶](../assets/v4_resin-post_shellac.jpg)
-*虫胶罐和一件待涂的小零件。*
-
-#### 打磨方式对比:粗略打磨 vs. 分目数打磨 + 虫胶
-
-![粗略打磨与分目数打磨+虫胶对比](../assets/v4_resin-mold_sanded-vs-polished-halves.jpg)
-*左:粗略打磨(表面磨砂发白、不透明);右:按目数由粗到细打磨 + 涂虫胶(表面通透,可看清腔体)。*
-
-| | 粗略打磨(左) | 分目数由粗到细打磨 + 虫胶(右) |
+| Item | Details | Notes |
 | --- | --- | --- |
-| 做法 | 去支撑后一次性打磨 | 砂纸目数逐级变细,最后涂虫胶(目数顺序待确认) |
-| 外观 | 磨砂、发白、不透明 | 通透 |
-| 浇筑可见性 | 看不清腔体内的填充情况 | 可直接观察填充、气泡 |
-| 表面 | 留有划痕,硅胶可能咬住表面 | 更光滑,有利于脱模(待浇筑验证) |
-| 代价 | 快 | 工序多、耗时;涂层增加厚度,需复测配合 |
+| Printer | Formlabs **Form 4** | |
+| Resin | Formlabs **Clear Resin V5** | |
+| Washing time | **5 minutes** | Alcohol |
+| Post-curing | **5 minutes, without heating** | |
+| Slicer | Formlabs PreForm | Layer height, orientation, and support settings to be confirmed |
 
-**要点:** 透明树脂模具的优势(看得见填充)只有在逐级打磨并涂层之后才能体现;粗略打磨会把表面磨成不透明。表中"有利于脱模"只是预期,是否真的更容易脱模还没有对比浇筑数据。
+> Washing and curing times are recalled by the operator and have not been checked against Formlabs' official instructions. Remove this note after verification.
 
-![打磨 + 虫胶后的模具各部件](../assets/v4_resin-mold_sanded-parts-set.jpg)
-*打磨 + 涂虫胶之后的模具各部件。*
+## 1. Why switch to resin molds?
 
-### 2.5 合模与浇筑测试
+| Aspect | V1–V3 PLA (FDM) molds | V4 resin molds |
+| --- | --- | --- |
+| Visibility during casting | Opaque; silicone filling cannot be seen | Transparent; filling, bubbles, and unfilled areas can be observed directly |
+| Stiffness | More flexible; held closed by hand or rubber bands | Intended to be stiffer and closed with clamps; adequacy still needs validation |
+| Surface | Visible layer lines; silicone tends to stick | Finer surface, but sanding and coating are still needed |
+| Post-processing | Limited | More steps: washing, curing, support removal, sanding, and coating |
 
-- 浇筑前喷脱模剂。
-- 用夹具代替手压合模,模具对位靠**锥形定位件**(替代 V1–V3 中易断的圆柱连接)。
-- 漏斗通过「插入 + 旋转」的卡口结构固定在模具上。目前卡口上的小特征较脆,可能断裂。
-- 注入硅胶后需要**手动摇晃模具**,有两个目的:
-  1. 让硅胶充分流到腔体各处,避免没填满;
-  2. 把困在腔体里的气泡摇出来。
-- 透明模具可以直接看到摇晃时气泡和填充前沿的移动,用来判断是否已填满、气泡是否排出。
-- 摇晃时模具要保持夹紧,漏斗要保持固定,避免漏液和卡口脱开(待确认:摇晃的幅度、方向和持续时间)。
+**Key point:** Resin molds address visibility and stiffness. They do **not** establish that the casting process works reliably. Demolding, leakage, and broken alignment features still need separate tests.
 
-![组装好的漏斗和模具](../assets/v4_resin-mold_funnel-assembled.jpg.jpg)
-*漏斗装在合好的模具上。*
+## 2. Process and practical notes
 
-![夹紧状态下的浇筑测试](../assets/v4_resin-mold_cast-test_clamped.jpg)
-*夹具 + 橡皮筋合模,蓝色硅胶从漏斗注入。透明模具可以直接看到填充情况。*
+### 2.1 Modeling and print preparation
 
-## 3. 已知问题(截至 V4)
+- Molds are generated in Rhino + Grasshopper and include A/B cavity halves, a core, alignment pins/holes, a pouring inlet, vents, and engraved dates/tube models (see the [Grasshopper organization notes](TrachPal_GHX_整理说明.md)).
+- Set the orientation and generate supports in Formlabs PreForm. Internal cavity surfaces and mold mating faces are critical; avoid support marks on these surfaces where possible. Current orientation angles: to be confirmed.
+- STL files do not encode units. Confirm dimensions in **mm** before printing.
 
-- 两件式躯干正面没有完全闭合(见下图)。
-- 漏斗卡口的小特征容易断。
-- 脱模与脱模剂流程尚未形成稳定、可重复的做法。
-- 涂层对尺寸配合的影响未量化。
+![Resin molds on the build platform](../assets/v4_resin-molds_on-build-platform.jpg)
+*Molds hanging from the build platform with their supports.*
 
-![两件式躯干](../assets/v4_full-torso_two-part-split.jpg)
-*V4 首次整身打印,分为两段,中间有搭接唇边。*
+### 2.2 Washing and post-curing
 
-## 4. 下一步
+- Wash after printing to remove uncured surface resin, then UV post-cure. Curing inadequately washed resin molds can leave sticky or whitish residue on the surface.
+- Recorded Clear V5 settings: **5-minute wash**; **5-minute UV post-cure without heating**.
+- The washing solvent (to be confirmed) and other parameters should follow **Formlabs' official instructions**.
 
-- [ ] 补全 PreForm 参数(层厚、摆放角度、支撑)和清洗溶剂,并对照官方说明书核对 5 分钟清洗 / 5 分钟固化。
-- [ ] 固定摆放方向和支撑策略,避免支撑痕迹落在腔体和合模面上。
-- [ ] 确定砂纸目数顺序和涂层厚度,并复测定位配合。
-- [ ] 做硅胶 + 虫胶 + 脱模剂的小样兼容性测试。
-- [ ] 加强漏斗卡口特征。
-- [ ] 记录有效的摇晃方式(幅度、方向、时间),使手动摇晃可重复。
-- [ ] 每次浇筑记录:漏液、未填满、气泡、脱模难度、模具损坏(放入 `tests/` 日志)。
+![Molds in the wash basket](../assets/v4_resin-molds_wash-basket.jpg)
+*Molds and funnel in the wash basket. Attached support bases and lettering are visible.*
 
-## 5. 安全与合规提示
+![UV post-curing](../assets/v4_resin-molds_uv-postcure.jpg)
+*Molds and funnel in the UV curing chamber.*
 
-- 未固化树脂、清洗溶剂和虫胶溶剂需要戴手套、通风操作,遵守实验室规定。
-- 树脂模具仅用于制作训练模型,**不是**临床设备部件。硅胶成品是否适合接触皮肤、是否有任何临床用途,需要临床合作方和材料说明书确认。
+### 2.3 Support removal and sanding
+
+- Remove supports, then sand from coarse to fine grit, focusing on mating faces and the pouring inlet.
+- Mating faces must be **flat**: uneven faces can leak silicone, while excessive sanding changes cavity dimensions and alignment fits.
+- Sandpaper grit sequence: to be confirmed. The photo shows three different grades.
+
+![Sandpaper](../assets/v4_resin-post_sandpaper-grit.jpg)
+*Sandpaper progressing from coarse to fine.*
+
+### 2.4 Shellac coating
+
+- Apply shellac after sanding to make the surface smoother and clearer and improve the surface for demolding.
+- Coating adds thickness and may affect alignment pin/hole and mating-face fits. Check assembly again after coating.
+- Whether shellac causes cure inhibition or adhesion problems with the silicone used: to be confirmed. Test a small sample first.
+
+![Shellac](../assets/v4_resin-post_shellac.jpg)
+*Shellac container and a small part awaiting coating.*
+
+#### Sanding comparison: rough sanding vs. progressively finer sanding + shellac
+
+![Rough sanding compared with progressively finer sanding and shellac](../assets/v4_resin-mold_sanded-vs-polished-halves.jpg)
+*Left: rough sanding leaves a frosted, whitish, opaque surface. Right: progressively finer sanding plus shellac produces a clear surface through which the cavity is visible.*
+
+| | Rough sanding (left) | Progressively finer sanding + shellac (right) |
+| --- | --- | --- |
+| Method | One sanding pass after support removal | Progressively finer grits, followed by shellac; grit sequence to be confirmed |
+| Appearance | Frosted, whitish, opaque | Clear |
+| Casting visibility | Filling inside the cavity is difficult to see | Filling and bubbles can be observed directly |
+| Surface | Scratches remain; silicone may grip the surface | Smoother; expected to aid demolding, pending casting validation |
+| Tradeoff | Quick | More steps and time; coating adds thickness, requiring fit checks |
+
+**Key point:** The visibility advantage of these clear resin molds emerges after progressive sanding and coating; rough sanding leaves the surface opaque. Easier demolding is an expectation only—no comparative casting data yet confirms it.
+
+![Mold parts after sanding and shellac](../assets/v4_resin-mold_sanded-parts-set.jpg)
+*Mold components after sanding and shellac coating.*
+
+### 2.5 Mold assembly and casting tests
+
+- Spray mold release before casting.
+- Use clamps instead of holding the mold closed by hand. **Tapered alignment features** replace the cylindrical connections that broke easily in V1–V3.
+- The funnel attaches through an “insert and rotate” bayonet fitting. Its small features are currently brittle and may break.
+- After pouring silicone, **manually rock/shake the mold** for two purposes:
+  1. Help silicone flow throughout the cavity and avoid incomplete filling.
+  2. Release air bubbles trapped in the cavity.
+- Through the clear mold, observe bubble movement and the advancing silicone front to assess filling and air release.
+- Keep the mold clamped and the funnel secured while rocking/shaking to prevent leaks or bayonet disengagement. Motion amplitude, direction, and duration: to be confirmed.
+
+![Assembled funnel and mold](../assets/v4_resin-mold_funnel-assembled.jpg.jpg)
+*Funnel mounted on the closed mold.*
+
+![Casting test with the mold clamped](../assets/v4_resin-mold_cast-test_clamped.jpg)
+*Clamps and rubber bands hold the mold closed as blue silicone is poured through the funnel. Filling is visible through the clear mold.*
+
+## 3. Known issues as of V4
+
+- The front of the two-piece torso does not close completely (see below).
+- Small features on the funnel bayonet fitting break easily.
+- Demolding and mold-release application are not yet stable, repeatable processes.
+- The effect of coating thickness on fit has not been quantified.
+
+![Two-piece torso](../assets/v4_full-torso_two-part-split.jpg)
+*First V4 full-torso print, split into two sections with an overlapping lip at the join.*
+
+## 4. Next steps
+
+- [ ] Record PreForm settings (layer height, orientation, supports) and washing solvent; verify the 5-minute wash / 5-minute cure against official instructions.
+- [ ] Standardize orientation and support placement to avoid marks on cavity and mating surfaces.
+- [ ] Specify the sanding grit sequence and coating thickness, then recheck alignment fits.
+- [ ] Run a small silicone + shellac + mold-release compatibility test.
+- [ ] Strengthen the funnel bayonet features.
+- [ ] Record effective rocking/shaking amplitude, direction, and duration so the manual process is repeatable.
+- [ ] For each casting, record leaks, incomplete filling, bubbles, demolding difficulty, and mold damage in a log under `tests/`.
+
+## 5. Safety and compliance notes
+
+- Use gloves and ventilation when handling uncured resin, washing solvent, and shellac solvent; follow laboratory rules.
+- Resin molds are used only to make training models; they are **not clinical device components**. Suitability of the silicone castings for skin contact or any clinical use requires confirmation with clinical collaborators and the material documentation.
