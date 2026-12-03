@@ -6,10 +6,10 @@
 
 本页以下内容为早期完整定义和磁吸 Panel 整理记录，不能作为最新 Insert 打印入口。11/24 Freda Visit 后，小 Panel 仅作为展示、选型样品；正式产品方向为 Silicone Insert 直接安装在定制 Torso 开口内。
 
-- [最新 V5.2 GHX（原工程文件名 V3.3）](../grasshopper/TrachPal_Insert_Only_Funnel_V3_3_Flat_Print_Faces_1202.ghx)
-- [V5.0–V5.2 模具版本、参数、报错及切片记录](INSERT_AND_FUNNEL_PROGRESS.md)
+- [最新 V5.3 GHX（外包式防溢环）](../grasshopper/TrachPal_V5_3_External_Collar_1202.ghx)
+- [V5.0–V5.3 模具版本、参数、报错及切片记录](INSERT_AND_FUNNEL_PROGRESS.md)
 
-保留旧 GHX 文件名以便追溯，产品迭代采用 V5.0–V5.2 编号。最新版本的实际装配、浇筑和重复使用仍待验证。
+保留旧 GHX 文件名以便追溯，产品迭代采用 V5.0–V5.3 编号。最新版本的实际装配、浇筑和重复使用仍待验证。
 
 ## 交付文件（历史整理记录）
 
