@@ -261,6 +261,24 @@ The estimates are from the three user-provided Bambu Studio previews, not measur
 
 The bridge prototype was physically printed and its lack of longitudinal positioning was reported. V5.2 was also printed; the user reported that printing tolerances prevented the funnel from fitting over the inner ring. V5.3 reverses the interface to an external collar; fit and casting remain unverified. The latest designs have slicing-preview evidence, but complete Rhino checks across presets, fit, leakage and repeat-use casting remain to be verified.
 
+#### V5.3 — Silicone volume per insert
+
+Prepare **10–15% extra mixed silicone** to allow for pouring channels and material left in the funnel or mixing container.
+
+| Insert size | Net silicone volume (mL) | Prepare +10% (mL) | Prepare +15% (mL) |
+| --- | ---: | ---: | ---: |
+| Trach 4.0 | 2.55 | 2.81 | 2.94 |
+| Trach 4.5 | 2.47 | 2.72 | 2.84 |
+| Trach 5.0 | 2.39 | 2.63 | 2.75 |
+| Trach 6.0 | 2.21 | 2.43 | 2.54 |
+| G-tube 12 Fr | 7.42 | 8.17 | 8.54 |
+| G-tube 14 Fr (default) | 7.36 | 8.10 | 8.47 |
+| G-tube 16 Fr | 7.29 | 8.02 | 8.39 |
+| G-tube 18 Fr | 7.21 | 7.93 | 8.29 |
+| G-tube 20 Fr | 7.12 | 7.83 | 8.19 |
+
+Volumes are per insert, calculated analytically from V5.3 geometry (including the G-tube button pocket at a fixed 15 mm tract length). The preparation columns are estimates, not measured casting consumption; verify against Rhino Volume and physical casting tests.
+
 ## Detailed notes
 
 - Resin mold notes ([English](docs/RESIN_MOLD_NOTES_EN.md) · [中文](docs/RESIN_MOLD_NOTES.md)) — V4 resin printing, post-processing, coating, and casting observations.
