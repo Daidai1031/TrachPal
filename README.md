@@ -134,6 +134,18 @@ The standalone Grasshopper definition isolates silicone insert and mold fabricat
 
 The estimates are from the three user-provided Bambu Studio previews, not measured print results. The association of V5.1 with the intermediate locating-stop/short-leg CAD revisions and V5.2 with the roof-stop revision follows the design sequence; the exact exported STL provenance has not been independently confirmed.
 
+![V5.0 Bambu Studio slicing preview](assets/v5/v5.0_bambu-slicing.png)
+
+*V5.0 — 42m 11s; 15.69 g.*
+
+![V5.1 Bambu Studio slicing preview](assets/v5/v5.1_bambu-slicing.png)
+
+*V5.1 — 50m 35s; 15.91 g including 0.09 g support.*
+
+![V5.2 Bambu Studio slicing preview](assets/v5/v5.2_bambu-slicing.png)
+
+*V5.2 — 42m 49s; 15.66 g.*
+
 - [Latest V5.2 mold and pouring assembly GHX](grasshopper/TrachPal_Insert_Only_Funnel_V3_3_Flat_Print_Faces_1202.ghx)
 - [V5 mold development: CAD aliases, debugging, slicing and validation](docs/INSERT_AND_FUNNEL_PROGRESS.md)
 
