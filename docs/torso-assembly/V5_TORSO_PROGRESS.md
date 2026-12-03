@@ -7,13 +7,13 @@
 - 用户明确选择已修好的 **R2 FIX1 直接弹性卡入接口** 作为本轮基础，而非 R6 的双圈／背部螺丝方案。
 - 本轮仍为上下两片，只把水平接缝下移到 **G-tube 开口上缘最高点向上 25 mm**。
 - 原 4 个弹性卡扣、4 段可选短导向、默认尺寸和曲面根部采样方法保留；在腰部新截面重新生成，不把旧卡扣整体平移。
-- **torso 缩放先于接缝生成。** 整体缩放、胸部比例调整以及 trach／G-tube 点位重映射在独立的上游 GHX 中处理，之后再接入本定义。
+- **torso 缩放先于接缝生成。** 整体缩放、前胸至后背厚度（Y 轴）调整以及 trach／G-tube 点位重映射在独立的上游 GHX 中处理，之后再接入本定义。
 - 四片邮寄结构继续单独探索。用户已将 R7A 三组十二片交叉接缝小样送去打印；尚无本轮装拆结果，也没有据此选定完整四片 torso 接口。
 
 ## CAD 顺序和接口契约
 
 1. 参考 torso 与原始 trach／G-tube 点位。
-2. **上游缩放阶段**：完成整体尺寸和胸部比例调整，把点位重新映射到调整后的 torso；此阶段不生成接缝。
+2. **上游缩放阶段**：完成整体尺寸和前后厚度调整（默认 0.88），把点位重新映射到调整后的 torso；此阶段不生成接缝。
 3. **壁厚与开孔阶段**：按最终几何生成／核对壁厚和 trach／G-tube 开口。中心点不能代替开口上缘；若上游只输出未开孔 torso，需先完成这一步。
 4. **本接缝阶段**：将最终、完整、已开孔且有壁厚的 hollow torso mesh 输入 `TorsoIn`；将同一最终模型的 G-tube 开口上缘最高点输入 `GTubeUpperEdge`。
 5. 保持 `SeamOffset=25` mm，生成完整 `UpperTorso / LowerTorso`。默认 `Mode=2`；辅助 TEST 输出不与 FULL 混合导出。
@@ -38,7 +38,7 @@
 | 当前 V5 torso 接缝 | [R2 FIX1 Waist +25 mm GHX](../../grasshopper/torso-assembly/TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1.ghx) | 已交付并归档；独立几何检查通过，当前实际 mesh／Rhino 主程序／切片／实物待验证 |
 | 使用与验证细节 | [腰部接缝说明](R2_FIX1_WAIST_GTubeTop25_R1.md) | 保留本轮 MD，含参数、操作和边界 |
 | 审阅源码 | [嵌入 Python](../../grasshopper/torso-assembly/source/TrachPal_Torso_R2_FIX1_Waist_GTubeTop25_R1.py) | 与 GHX 内嵌脚本逐字一致 |
-| 上游缩放与点位映射 | [Customization V1](../../grasshopper/TrachPal_Torso_Customization_V1.ghx) | 另一会话已归档；`d1c592f` 快照 XML 结构复查通过；Rhino 与串联待验证 |
+| 上游缩放与点位映射 | [Customization V1](../../grasshopper/TrachPal_Torso_Customization_V1.ghx) | 已在 Rhino 8 打开并完成独立视觉测试；默认深度 0.88；串联待验证；[详细记录](../TORSO_CUSTOMIZATION.md) |
 | 历史弹性卡扣基础 | [R2 FIX1 原件](../../grasshopper/torso-assembly/archive/TrachPal_Torso_SeamOnly_R2_FIX1.ghx) | 保留原始字节 |
 | 历史螺丝方案 | [R6 双圈版](../../grasshopper/torso-assembly/TrachPal_Torso_OptionB_DoubleRim_FlatBase_R6.ghx) | 保留，供比较，不是本次选定的接口基础 |
 
@@ -48,7 +48,7 @@
 
 ## 上游加载检查记录
 
-本轮读取提交 `3cb0d90d0dcc05e508e4b8d50fbe2dfee374014f` 中的 `grasshopper/TrachPal_Torso_Customization_V1.ghx` 时，独立 XML 解析报 `mismatched tag: line 802, column 2`，文件尾部存在标签不匹配。缩放会话随后更新至提交 `d1c592f795df16cc400705d6df79b1a423d9769a`，本轮重新读取后的 XML 结构检查已通过。本次没有改写该文件。Rhino 加载、实际输出及与本接缝的串联仍需验证；变量名只说明预期连接关系，不代表已取得主程序运行输出。
+本轮读取提交 `3cb0d90d0dcc05e508e4b8d50fbe2dfee374014f` 中的 `grasshopper/TrachPal_Torso_Customization_V1.ghx` 时，独立 XML 解析报 `mismatched tag: line 802, column 2`，文件尾部存在标签不匹配。缩放会话随后更新至提交 `d1c592f795df16cc400705d6df79b1a423d9769a`，本轮重新读取后的 XML 结构检查已通过。本次没有改写该文件。随后用户在 Rhino 8 成功打开并展示缩放模型与映射点预览，比较 0.86 后选择 0.88 作为更自然的默认深度比例（提交 `7ec6df1`）。独立视觉测试已完成；点位临床核对及与接缝的串联仍待验证。详见 [Torso Customization](../TORSO_CUSTOMIZATION.md)。
 
 ## 本轮验证与下一步
 
@@ -57,7 +57,7 @@
 独立检查覆盖：闭合和连通、STL 往返、rhino3dm 转换、组装终点干涉、旧挡肩几何阻挡、切缝区域外表面保留、整体平移一致性，以及设回旧高度时与旧脚本的输出对照。未完成 Rhino 主程序执行、上游缩放 GHX 集成、用户实际 mesh 的本轮生成、切片或实体装拆／疲劳测试。
 
 - [x] 复查缩放会话修复后的上游 GHX XML 结构（`d1c592f`）。
-- [ ] 在 Rhino 中验证 torso 缩放和点位重映射输出。
+- [x] 在 Rhino 中完成 torso 缩放和点位重映射预览的独立视觉测试（优选 0.88）。
 - [ ] 核对最终壁厚、开孔和实际开口上缘；接入本阶段。
 - [ ] 在 Rhino 中确认接缝高于开口上缘 25 mm、完整两半可输出且无红色组件。
 - [ ] 记录完整模型的打印方向、支撑、配合与拆卸结果。
