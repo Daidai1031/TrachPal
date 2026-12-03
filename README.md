@@ -200,6 +200,23 @@ The designer confirmed that the two-piece V4 runs in Rhino. It is retained uncha
 
 [Full slicing parameters, material breakdown and screenshot references](docs/TORSO_V4_3PIECES.md#bambu-studio-切片记录--2026-12-03). Upper front/back plate mapping is not yet confirmed. These figures are slicer estimates, not measured fabrication results.
 
+**Two-piece vs. three-piece slicing comparison (shared lower torso):**
+
+| Metric | Two-piece | Three-piece | Three-piece increase |
+| --- | ---: | ---: | ---: |
+| Model filament | 385.62 g | 395.56 g | 9.94 g |
+| Support filament | 65.01 g | 86.73 g | 21.72 g |
+| Total filament | **450.63 g** | **482.28 g** | **31.65 g (+7.0%)** |
+| Filament length | 148.69 m | 159.13 m | 10.44 m |
+| Estimated print time | **14h42m** | **16h45m** | **2h03m (+13.9%)** |
+| Estimated cost (currency unspecified) | 7.21 | 7.71 | 0.50 (+6.9%) |
+
+Plate 2 (complete upper, two-piece variant): 343.18 g total, including 58.69 g support, 11h12m estimated time. Both totals reuse Plate 1 because the three-piece GHX passes through the original lower torso; identical lower slicing settings are assumed. Most of the additional material is support. Packaging benefits and physical assembly remain to be tested.
+
+![Two-piece upper slicing preview](assets/torso-v4-3pieces/plate2_upper_2pieces.png)
+
+[Two-piece detailed slicing record and comparison](docs/TORSO_V4.md#bambu-studio-两片式切片记录--2026-12-03). Screenshot upload pending.
+
 #### Mold and funnel iterations — December 2
 
 The standalone Grasshopper definition isolates silicone insert and mold fabrication from the historical panel experiments. A fourth tracheostomy tube preset (6.0) was added alongside 4.0, 4.5 and 5.0. The earlier twist-lock funnel was fragile; a raised socket experiment was abandoned after vent interference. The subsequent iterations change both the mold and the pouring assembly, so they are numbered as V5 product subversions rather than separate funnel releases.
