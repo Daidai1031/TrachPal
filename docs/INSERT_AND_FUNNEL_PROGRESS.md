@@ -63,6 +63,10 @@ The bridge rests on outer roof edges, with external legs limiting lateral moveme
 
 Physical feedback: V5.2 was printed, but its inner male ring was too large for the funnel recess after fabrication. The selected V5.3 reverses the fit: a thin external mold collar receives a straight funnel nozzle. The collar is 1.8 mm high, 0.8 mm thick, with radial clearance at least 0.4 mm (diametral at least 0.8 mm). The nozzle wall is at least 0.8 mm; its bottom is chamfered and nominally 0.10 mm above the roof. The script attempts local collar relief at nearby vents and rejects nozzle interference. Four roof stops, flat printing faces and 4 mm bridge legs are retained. This is a design target, not a tested liquid seal. Both mold types have been updated; Rhino execution, slicing and physical fit are pending.
 
+<img src="../models/mold_v5/mold_v5.3_casting.jpg" alt="V5.3 casting preparation materials" width="620">
+
+*V5.3 casting preparation materials.*
+
 ## Final output guide
 
 | Output | Fabricate? |

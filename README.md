@@ -96,9 +96,12 @@ Tools: Rhino 8 + Grasshopper, Bambu Studio (PLA), Formlabs PreForm (resin). Use 
 | V5.2 | Flat outer print faces and improved clamp access |
 | V5.3 | External collar and revised funnel clearance |
 
-<img src="models/mold_v5/mold_v5.3_printed.jpg" alt="V5.3 printed mold and pouring assembly" width="620">
-
-*V5.3 printed components and assembled molds.*
+<table>
+<tr>
+<td width="50%"><img src="models/mold_v5/mold_v5.3_printed.jpg" alt="V5.3 printed mold and pouring assembly"><br><sub>V5.3 printed components and assembled molds</sub></td>
+<td width="50%"><img src="models/mold_v5/mold_v5.3_casting.jpg" alt="V5.3 casting preparation materials"><br><sub>V5.3 casting preparation materials</sub></td>
+</tr>
+</table>
 
 **Next test:** direct silicone injection with a wide-tip needleless syringe. Current workflow retains the funnel until injection is tested.
 
