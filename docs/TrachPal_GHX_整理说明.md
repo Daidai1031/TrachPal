@@ -1,46 +1,46 @@
-# TrachPal Grasshopper 结构整理说明
+# TrachPal Grasshopper Definition Organization Notes
 
-依据：`TrachPal_V1_Magnetic_TestBlocks_FIX7.ghx`（原始文件保留不覆盖）。
+Based on `TrachPal_V1_Magnetic_TestBlocks_FIX7.ghx` (original file retained without overwriting).
 
-## 2026-12-02 更新：V5 独立 Insert 与模具迭代
+## 2026-12-02 update: V5 standalone inserts and mold iterations
 
-本页以下内容为早期完整定义和磁吸 Panel 整理记录，不能作为最新 Insert 打印入口。11/24 Freda Visit 后，小 Panel 仅作为展示、选型样品；正式产品方向为 Silicone Insert 直接安装在定制 Torso 开口内。
+The material below documents the early full definition and magnetic panel organization; it is not the current entry point for insert printing. Following Freda's November 24 visit, small panels are retained only as demonstration and selection samples. The intended product uses silicone inserts seated directly in customized torso openings.
 
-- [最新 V5.3 GHX（外包式防溢环）](../grasshopper/TrachPal_V5_3_External_Collar_1202.ghx)
-- [V5.0–V5.3 模具版本、参数、报错及切片记录](INSERT_AND_FUNNEL_PROGRESS.md)
+- [Latest V5.3 GHX (external anti-spill collar)](../grasshopper/TrachPal_V5_3_External_Collar_1202.ghx)
+- [V5.0–V5.3 mold versions, parameters, errors and slicing records](INSERT_AND_FUNNEL_PROGRESS.md)
 
-保留旧 GHX 文件名以便追溯，产品迭代采用 V5.0–V5.3 编号。最新版本的实际装配、浇筑和重复使用仍待验证。
+Historical GHX filenames are retained for traceability; product iterations use V5.0–V5.3. Actual assembly, casting and repeated use of the latest version remain unverified.
 
-## 交付文件（历史整理记录）
+## Deliverables (historical organization record)
 
-1. `TrachPal_Organized_FULL_V1_WIP.ghx` — 全部功能版，保留 trach / G-tube 的硅胶插件、模具、漏斗、日期刻字、torso 几何和 V1 模块。删除旧滑轨和已不用的重复 panel 测试链。
-2. `TrachPal_V1_FOCUS_Clean_WIP.ghx` — V1 纯磁吸测试专用版，只包含 4 个 BAKE 输出的实际上游依赖；方便专注排查定位销/限位结构。
+1. `TrachPal_Organized_FULL_V1_WIP.ghx` — Full-feature definition retaining trach/G-tube silicone inserts, molds, funnels, date engraving, torso geometry and V1 modules. Removes old slide rails and unused duplicate panel test chains.
+2. `TrachPal_V1_FOCUS_Clean_WIP.ghx` — Dedicated V1 magnetic test definition containing only the upstream dependencies of the four BAKE outputs, for focused debugging of alignment pins and seating features.
 
-## 主要模块
+## Main modules
 
-| 模块 | 作用 | 保留项目 |
+| Module | Purpose | Retained items |
 |---|---|---|
-| 01 TRACH insert | 根据型号与参数生成气切硅胶插件 | Stoma、Flange、Rear Lip、Silicone Insert |
-| 02 TRACH mold | 双片式气切模具 | A/B 腔体、Core、定位销/孔、浇筑口、排气孔 |
-| 03 NECK torso | 从 torso 定义 Neck/Tracheostomy 位置 | Neck point、tangent plane、trach passage/cutter |
-| 04 G-TUBE | G-tube 插件和 torso 开孔 | G tube insert、G torso cutter、G tube silicone insert |
-| 05 TRACH finish | 气切浇筑完成件 | Bayonet funnel、模具刻字、日期/管型号 |
-| 06 G-TUBE mold | G-tube 模具输出 | Button pocket、Mold A/B、可拆 Core |
-| 07 V1 controls | 小块测试的共享参数 | Panel W/H、corner radius、fit clearance、step depth、seat clearance、ledge width |
-| 08 V1 active | Neck/G-tube 两套连接结构 | 纯圆磁铁仓、定位销、限位台阶、trach/G tube 开孔 |
-| 08 BAKE | 当前小尺寸打印候选输出 | Neck frame、Trach panel、G-tube frame、G-tube panel |
-| 09 Full torso | 将来恢复整身打印的入口 | 完整 torso 可选输出，暂时不作当前 Bake |
+| 01 TRACH insert | Generate tracheostomy silicone inserts from tube models and parameters | Stoma, Flange, Rear Lip, Silicone Insert |
+| 02 TRACH mold | Two-part tracheostomy mold | A/B cavities, Core, alignment pins/holes, pouring inlet, vents |
+| 03 NECK torso | Define Neck/Tracheostomy location from torso | Neck point, tangent plane, trach passage/cutter |
+| 04 G-TUBE | G-tube insert and torso opening | G tube insert, G torso cutter, G tube silicone insert |
+| 05 TRACH finish | Finished tracheostomy casting components | Bayonet funnel, mold engraving, date/tube model |
+| 06 G-TUBE mold | G-tube mold outputs | Button pocket, Mold A/B, removable Core |
+| 07 V1 controls | Shared parameters for small test sections | Panel W/H, corner radius, fit clearance, step depth, seat clearance, ledge width |
+| 08 V1 active | Neck/G-tube connection structures | Round magnet pockets, alignment pins, seating ledge, trach/G-tube openings |
+| 08 BAKE | Current small-scale print candidates | Neck frame, Trach panel, G-tube frame, G-tube panel |
+| 09 Full torso | Entry point for future full-torso printing | Optional complete torso output, not currently intended for Bake |
 
-## 明确删除的旧组件
+## Explicitly removed legacy components
 
-- `ARCHIVE V0 | OLD slide-lock meshes | DO NOT BAKE`：未被当前任何组件引用。
-- 旧的手工 stepped-panel / frame + rectangle cutters 的重复测试分支（包括 Front Layer 2mm、Direct Stepped Panel、旧 Test Frame 等），它们的输出也未进入 V1 或模具。
-- 已不再使用的 `Shell Thickness` slider。
-- 清理原本就存在的 5 处无效 Group ID 引用（这是分组元数据，不是连线）。
+- `ARCHIVE V0 | OLD slide-lock meshes | DO NOT BAKE`: not referenced by any current component.
+- Duplicate manual stepped-panel / frame + rectangle cutter test branches (including Front Layer 2mm, Direct Stepped Panel and old Test Frame); their outputs did not feed V1 or the molds.
+- Unused `Shell Thickness` slider.
+- Five pre-existing invalid Group ID references (group metadata, not wires).
 
-共删除 **86** 个旧组件。保留了仍在使用的 V1 参数滑块，即使其旧测试分支已经删除。
+A total of **86** legacy components were removed. V1 parameter sliders still in use were retained even where their old test branches were deleted.
 
-## V1 当前数据流
+## Current V1 data flow
 
 ```text
 Torso source mesh ----+--> Neck / trach cutter  --+
@@ -57,19 +57,19 @@ Module W/H, radius, fit clearance, seat/step depth, ledge width               |
          BAKE 01     BAKE 02      BAKE 03  BAKE 04                              |
 ```
 
-具体 panel 还通过 `V1 NECK / G-TUBE | subtract passage` 节点扣除各自的 trach/G-tube 通道。
+Each panel also has its trach/G-tube passage subtracted through the `V1 NECK / G-TUBE | subtract passage` node.
 
-## 当前尚未解决（不可直接打印）
+## Outstanding issues (not ready to print)
 
-两个 V1 Python 组件仍报告定位销的肩部补片边界过近：
+Both V1 Python components still report insufficient clearance at the alignment-pin shoulder patch boundary:
 
-- 一个局部边界最近距离 **1.181 mm**，定位销半径 **1.250 mm**。
-- 另一个局部边界最近距离 **1.320 mm**，定位销半径 **1.250 mm**；需要留出网格连接余量，不能仅因为大于半径就认定有效。
+- One local boundary is **1.181 mm** away, with a pin radius of **1.250 mm**.
+- Another local boundary is **1.320 mm** away, with a pin radius of **1.250 mm**. Mesh connection clearance is required; exceeding the radius alone does not establish validity.
 
-**本次只整理文件、删除独立旧分支、调整分组与画布，不修改这段几何生成算法**。所以它们仍需单独修复，且尚未在 Rhino 8 中执行网格运算。请勿 Bake/打印红色 V1 组件的输出。
+**This revision only organizes files, removes independent legacy branches and adjusts groups and canvas layout; it does not change the geometry-generation algorithm.** These issues require separate fixes, and mesh operations have not been executed in Rhino 8. Do not Bake/print outputs from red V1 components.
 
-## 打开建议
+## Suggested opening sequence
 
-1. 先打开 **V1 FOCUS**，只看两个 V1 Script 和四个 Bake 节点，理解纯磁吸链路。
-2. 调整完定位销算法、Closed Mesh、panel 平整度之后，再打开 **FULL**，检查与气切/G-tube 插件、模具的兼容性。
-3. 两个文件都保留原始 Rhino/Grasshopper 数据关系；重命名是组织用途，不代表布尔运算已通过。新文件使用独立名称，不会覆盖原 FIX7。
+1. Open **V1 FOCUS** first and inspect the two V1 Scripts and four Bake nodes to understand the magnetic connection chain.
+2. After addressing the pin algorithm, Closed Mesh validity and panel flatness, open **FULL** to check compatibility with trach/G-tube inserts and molds.
+3. Both files preserve the original Rhino/Grasshopper data relationships. Renaming is for organization, not proof of successful Boolean operations. The new filenames are independent and do not overwrite the original FIX7.
