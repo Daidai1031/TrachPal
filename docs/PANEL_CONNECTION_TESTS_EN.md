@@ -1,7 +1,5 @@
 # TrachPal | Panel Connection Tests (V1 / V2 / V3)
 
-[中文版](PANEL_CONNECTION_TESTS.md) | English
-
 > Updated: 2026-11-12  
 > Scope: **Connections between replaceable panels and local torso test frames**, excluding the silicone mold iterations also named V1–V5 elsewhere in the project's history.  
 > Status: All three connection concepts have Grasshopper models, but **physical comparisons under matching conditions are incomplete**. Error-free CAD, closed meshes, successful printing, successful assembly, and reliable use are separate validation stages; none alone establishes completion.
