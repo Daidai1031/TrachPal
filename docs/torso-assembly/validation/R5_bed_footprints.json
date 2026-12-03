@@ -1,0 +1,26 @@
+{
+  "pin_socket_1": {
+    "bed_level_footprint_mm2": 23.611631351293898
+  },
+  "pin_socket_2": {
+    "bed_level_footprint_mm2": 15.419840366445655
+  },
+  "pin_socket_3": {
+    "bed_level_footprint_mm2": 17.332240508927967
+  },
+  "pin_socket_4": {
+    "bed_level_footprint_mm2": 17.189982099883863
+  },
+  "pin_socket_5": {
+    "bed_level_footprint_mm2": 17.189982101224295
+  },
+  "pin_socket_6": {
+    "bed_level_footprint_mm2": 12.144897551611841
+  },
+  "front_shoulder_1": {
+    "bed_level_footprint_mm2": 91.55254729865325
+  },
+  "front_shoulder_2": {
+    "bed_level_footprint_mm2": 91.55254723186079
+  }
+}

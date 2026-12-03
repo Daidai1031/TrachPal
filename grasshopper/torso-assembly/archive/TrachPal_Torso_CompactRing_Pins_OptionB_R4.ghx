@@ -1,0 +1,1769 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Archive name="Root">
+  <items count="1">
+    <item name="ArchiveVersion" type_name="gh_version" type_code="80">
+      <Major>0</Major>
+      <Minor>2</Minor>
+      <Revision>2</Revision>
+    </item>
+  </items>
+  <chunks count="1">
+    <chunk name="Definition">
+      <items count="1">
+        <item name="plugin_version" type_name="gh_version" type_code="80">
+          <Major>1</Major>
+          <Minor>0</Minor>
+          <Revision>7</Revision>
+        </item>
+      </items>
+      <chunks count="5">
+        <chunk name="DocumentHeader">
+          <items count="6">
+            <item name="DocumentID" type_name="gh_guid" type_code="9">00f7590f-fbe4-4fca-9ff2-fa2894c23a83</item>
+            <item name="Preview" type_name="gh_string" type_code="10">Shaded</item>
+            <item name="PreviewFilter" type_name="gh_string" type_code="10">None</item>
+            <item name="PreviewMeshType" type_name="gh_int32" type_code="3">1</item>
+            <item name="PreviewNormal" type_name="gh_drawing_color" type_code="36">
+              <ARGB>100;150;0;0</ARGB>
+            </item>
+            <item name="PreviewSelected" type_name="gh_drawing_color" type_code="36">
+              <ARGB>100;0;150;0</ARGB>
+            </item>
+          </items>
+        </chunk>
+        <chunk name="DefinitionProperties">
+          <items count="4">
+            <item name="Date" type_name="gh_date" type_code="8">639282379584125083</item>
+            <item name="Description" type_name="gh_string" type_code="10">Option B: shallow mating lap rings, six short tapered locator pins, two mini rigid front shoulders and one rear M3 screw/nut. Full body output default. No large slide tracks or elastic arms.</item>
+            <item name="KeepOpen" type_name="gh_bool" type_code="1">false</item>
+            <item name="Name" type_name="gh_string" type_code="10">TrachPal_Torso_CompactRing_Pins_OptionB_R4.ghx</item>
+          </items>
+          <chunks count="3">
+            <chunk name="Revisions">
+              <items count="1">
+                <item name="RevisionCount" type_name="gh_int32" type_code="3">0</item>
+              </items>
+            </chunk>
+            <chunk name="Projection">
+              <items count="2">
+                <item name="Target" type_name="gh_drawing_point" type_code="30">
+                  <X>-2770</X>
+                  <Y>-650</Y>
+                </item>
+                <item name="Zoom" type_name="gh_single" type_code="5">0.35</item>
+              </items>
+            </chunk>
+            <chunk name="Views">
+              <items count="1">
+                <item name="ViewCount" type_name="gh_int32" type_code="3">0</item>
+              </items>
+            </chunk>
+          </chunks>
+        </chunk>
+        <chunk name="RcpLayout">
+          <items count="1">
+            <item name="GroupCount" type_name="gh_int32" type_code="3">0</item>
+          </items>
+        </chunk>
+        <chunk name="GHALibraries">
+          <items count="1">
+            <item name="Count" type_name="gh_int32" type_code="3">1</item>
+          </items>
+          <chunks count="1">
+            <chunk name="Library" index="0">
+              <items count="6">
+                <item name="AssemblyFullName" type_name="gh_string" type_code="10">RhinoCodePluginGH, Version=8.0.23304.9001, Culture=neutral, PublicKeyToken=552281e97c755530</item>
+                <item name="AssemblyVersion" type_name="gh_string" type_code="10">8.0.23304.9001</item>
+                <item name="Author" type_name="gh_string" type_code="10" />
+                <item name="Id" type_name="gh_guid" type_code="9">066d0a87-236f-4eae-a0f4-9e42f5327962</item>
+                <item name="Name" type_name="gh_string" type_code="10">RhinoCodePluginGH</item>
+                <item name="Version" type_name="gh_string" type_code="10" />
+              </items>
+            </chunk>
+          </chunks>
+        </chunk>
+        <chunk name="DefinitionObjects">
+          <items count="1">
+            <item name="ObjectCount" type_name="gh_int32" type_code="3">22</item>
+          </items>
+          <chunks count="22">
+            <chunk name="Object" index="0">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">59e0b89a-e487-49f8-bab8-b5bab16be14c</item>
+                <item name="Name" type_name="gh_string" type_code="10">Panel</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="9">
+                    <item name="Description" type_name="gh_string" type_code="10">A panel for custom notes and text values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">ed60b186-fc86-41b6-aaae-e0eda207a4d4</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Panel</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">START HERE | 只处理接缝</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="ScrollRatio" type_name="gh_double" type_code="6">0</item>
+                    <item name="UserText" type_name="gh_string" type_code="10">TrachPal | R4 OPTION B | COMPACT RINGS + PINS
+浅环搭接 + 6 个短定位销 + 前侧 2 个小型刚性止退肩。
+背部仅 1 处 M3 螺丝 + 螺母，前侧和侧面不打螺丝。
+
+1. RUN = 0，右键 01 PRE-OPENED TORSO → Set one Mesh。
+   选已开好孔、已有壁厚、尚未分成两半的完整 torso。
+2. 单位 mm，站立 +Z，胸前 -Y，背部 +Y。
+3. 默认 MODE = 2；RUN = 1 后，FULL 两半在原位置。
+   真实前侧 TEST 放在 +X 右侧。先打印 TEST 试装。
+4. MODE = 1 只输出 TEST，仍执行整身接口检查。
+   若 FULL 没有输出：RUN = 0 → MODE = 2 → RUN = 1。
+
+本版环高 4.5、边厚 1.8 mm；定位销 Ø4、伸出 3 mm。
+前侧 3 销 + 左右各 1 销 + 后侧 1 销。
+定位孔为适应 B 装配动作的短槽，部分点额外释放公差。
+前侧止退头宽 8 mm；不采用长弹性卡扣或大块滑轨。
+
+装配：上半身先向背部偏移 1.5 mm，垂直落座，
+再向胸前滑动到轮廓对齐，最后拧紧背部螺丝。
+不要直接强压卡入。拆卸时，先卸螺丝、后滑退、再抬起。
+
+背部 M3 螺母预先从内侧放入下半身螺母仓。
+孔径、螺母仓为试装起点，螺丝长度参考 REPORT 并实测。
+
+已有壁厚与开孔保留；原模型保持不动。
+默认需 numpy / manifold3d 3.5.5，Rhino 8 Python 3。
+独立几何检查不能代替 Rhino 运行、实物松紧和强度验证。</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">true</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="5">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>40</X>
+                          <Y>20</Y>
+                          <W>620</W>
+                          <H>530</H>
+                        </item>
+                        <item name="MarginLeft" type_name="gh_int32" type_code="3">0</item>
+                        <item name="MarginRight" type_name="gh_int32" type_code="3">0</item>
+                        <item name="MarginTop" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>350.0</X>
+                          <Y>285.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="PanelProperties">
+                      <items count="7">
+                        <item name="Colour" type_name="gh_drawing_color" type_code="36">
+                          <ARGB>255;255;250;90</ARGB>
+                        </item>
+                        <item name="DrawIndices" type_name="gh_bool" type_code="1">true</item>
+                        <item name="DrawPaths" type_name="gh_bool" type_code="1">true</item>
+                        <item name="Multiline" type_name="gh_bool" type_code="1">false</item>
+                        <item name="SpecialCodes" type_name="gh_bool" type_code="1">false</item>
+                        <item name="Stream" type_name="gh_bool" type_code="1">false</item>
+                        <item name="Wrap" type_name="gh_bool" type_code="1">true</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="1">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">1e936df3-0eea-4246-8549-514cb8862b7a</item>
+                <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Contains a collection of polygon meshes</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">e0a70c6c-a51f-46b5-a897-335e7b8e30e5</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">01 PRE-OPENED TORSO | Set one Mesh</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">true</item>
+                  </items>
+                  <chunks count="1">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>70</X>
+                          <Y>610</Y>
+                          <W>340</W>
+                          <H>30</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>240.0</X>
+                          <Y>625.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="2">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">765949f7-ca39-4596-aa0a-aef5d1c2e9fe</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">RUN | 0 off / 1 generate</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>670</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>680.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">0</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Max" type_name="gh_double" type_code="6">1</item>
+                        <item name="Min" type_name="gh_double" type_code="6">0</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">0</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="3">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">8bc99173-7fae-417f-98a6-9bb542c90ba6</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">MODE | 2 FULL+TEST default / 1 TEST output only</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>710</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>720.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">0</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Max" type_name="gh_double" type_code="6">2</item>
+                        <item name="Min" type_name="gh_double" type_code="6">1</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">2</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="4">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">b13a636a-400e-4908-8f37-b5a4247e7844</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">Split Ratio | seam height</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>750</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>760.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">3</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">0.7</item>
+                        <item name="Min" type_name="gh_double" type_code="6">0.25</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">0.46</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="5">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">a0f3ca62-e822-441b-a0f2-c7793cf1cc74</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">Lap Ring Height mm</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>790</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>800.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">1</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">5</item>
+                        <item name="Min" type_name="gh_double" type_code="6">4</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">4.5</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="6">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">fae1d8ca-ff77-488e-bdaa-1e0945a661c4</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">Lap Ring Wall mm</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>830</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>840.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">2</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">2.2</item>
+                        <item name="Min" type_name="gh_double" type_code="6">1.6</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">1.8</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="7">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">704c5822-d056-4dd0-9b0f-e4c0881980f4</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">Fit Gap mm | PER SIDE</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>870</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>880.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">2</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">0.5</item>
+                        <item name="Min" type_name="gh_double" type_code="6">0.2</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">0.35</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="8">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">59479f18-9f96-4678-820c-f93d343bc1ce</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">Short Pin DIAMETER mm</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>910</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>920.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">2</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">4.5</item>
+                        <item name="Min" type_name="gh_double" type_code="6">3.5</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">4</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="9">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">930af0fd-c97a-4211-b30d-2ecd42197c01</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">Short Pin Height mm</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>950</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>960.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">2</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">3.5</item>
+                        <item name="Min" type_name="gh_double" type_code="6">2.5</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">3</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="10">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">4c9f3eb8-2245-48d2-8e27-57932070aeb8</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">B short slide mm | to front to lock</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>990</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>1000.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">2</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">2</item>
+                        <item name="Min" type_name="gh_double" type_code="6">1.2</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">1.5</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="11">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">7730a1b9-714f-4892-876d-8bf49343d195</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">REAR M3 through-bore mm</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>1030</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>1040.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">2</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">3.8</item>
+                        <item name="Min" type_name="gh_double" type_code="6">3.2</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">3.4</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="12">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">343d29ec-de68-4eb1-950c-5e0155a0ad44</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">REAR nut pocket | across flats mm</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>1070</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>1080.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">2</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">6.2</item>
+                        <item name="Min" type_name="gh_double" type_code="6">5.7</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">5.9</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="13">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">e27152a6-7b69-4de0-8ed7-0b0278418873</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">REAR nut pocket depth mm</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>1110</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>1120.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">2</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">3.2</item>
+                        <item name="Min" type_name="gh_double" type_code="6">2.6</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">2.8</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="14">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
+                <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="7">
+                    <item name="Description" type_name="gh_string" type_code="10">Numeric slider for single values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">584750ac-aae7-46ba-98ab-3d1c3077cb11</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Number Slider</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">Connector rotation | degrees</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>360</X>
+                          <Y>1150</Y>
+                          <W>300</W>
+                          <H>20</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>510.0</X>
+                          <Y>1160.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="Slider">
+                      <items count="7">
+                        <item name="Digits" type_name="gh_int32" type_code="3">1</item>
+                        <item name="GripDisplay" type_name="gh_int32" type_code="3">1</item>
+                        <item name="Interval" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Max" type_name="gh_double" type_code="6">20</item>
+                        <item name="Min" type_name="gh_double" type_code="6">-20</item>
+                        <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Value" type_name="gh_double" type_code="6">0</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="15">
+              <items count="3">
+                <item name="GUID" type_name="gh_guid" type_code="9">c9b2d725-6f87-4b07-af90-bd9aefef68eb</item>
+                <item name="Lib" type_name="gh_guid" type_code="9">066d0a87-236f-4eae-a0f4-9e42f5327962</item>
+                <item name="Name" type_name="gh_string" type_code="10">Script</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="10">
+                    <item name="Description" type_name="gh_string" type_code="10">One pre-opened hollow mesh. Local crop-first TEST mode; native manifold booleans; no faceted Brep retry; cached identical inputs.</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">true</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">811d54e4-886e-45c6-8330-1850d502eab9</item>
+                    <item name="MarshalGuids" type_name="gh_bool" type_code="1">true</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Script</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">R4 | COMPACT B | RINGS + 6 PINS</item>
+                    <item name="Tooltip" type_name="gh_string" type_code="10" />
+                    <item name="UsingLibraryInputParam" type_name="gh_bool" type_code="1">false</item>
+                    <item name="UsingScriptInputParam" type_name="gh_bool" type_code="1">false</item>
+                    <item name="UsingStandardOutputParam" type_name="gh_bool" type_code="1">true</item>
+                  </items>
+                  <chunks count="3">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>800</X>
+                          <Y>610</Y>
+                          <W>280</W>
+                          <H>650</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>940.0</X>
+                          <Y>935.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="ParameterData">
+                      <items count="22">
+                        <item name="InputCount" type_name="gh_int32" type_code="3">14</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="0">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="1">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="2">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="3">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="4">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="5">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="6">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="7">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="8">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="9">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="10">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="11">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="12">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="InputId" type_name="gh_guid" type_code="9" index="13">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="OutputCount" type_name="gh_int32" type_code="3">6</item>
+                        <item name="OutputId" type_name="gh_guid" type_code="9" index="0">3ede854e-c753-40eb-84cb-b48008f14fd4</item>
+                        <item name="OutputId" type_name="gh_guid" type_code="9" index="1">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="OutputId" type_name="gh_guid" type_code="9" index="2">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="OutputId" type_name="gh_guid" type_code="9" index="3">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="OutputId" type_name="gh_guid" type_code="9" index="4">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                        <item name="OutputId" type_name="gh_guid" type_code="9" index="5">08908df5-fa14-4982-9ab2-1aa0927566aa</item>
+                      </items>
+                      <chunks count="20">
+                        <chunk name="InputParam" index="0">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">f93bea4c-b194-4249-a6d9-b05566caa463</item>
+                            <item name="Name" type_name="gh_string" type_code="10">TorsoIn</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">TorsoIn</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">e0a70c6c-a51f-46b5-a897-335e7b8e30e5</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="1">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">dd30e6f5-117e-4c21-9918-0c6c0dfec7f2</item>
+                            <item name="Name" type_name="gh_string" type_code="10">Run</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">Run</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">765949f7-ca39-4596-aa0a-aef5d1c2e9fe</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="2">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">aebfa8c8-671a-4d68-ba40-f087040a37fa</item>
+                            <item name="Name" type_name="gh_string" type_code="10">Mode</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">Mode</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">8bc99173-7fae-417f-98a6-9bb542c90ba6</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="3">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">fb49bd19-d9fc-405c-8370-9a4b46d4ea2b</item>
+                            <item name="Name" type_name="gh_string" type_code="10">SplitRatio</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">SplitRatio</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">b13a636a-400e-4908-8f37-b5a4247e7844</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="4">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">efce7cc7-7e2f-4e47-a83d-d819d933f0c8</item>
+                            <item name="Name" type_name="gh_string" type_code="10">RingHeight</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">RingHeight</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">a0f3ca62-e822-441b-a0f2-c7793cf1cc74</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="5">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">fbd7f053-f4aa-4875-a933-6c0fbd870a92</item>
+                            <item name="Name" type_name="gh_string" type_code="10">RingThickness</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">RingThickness</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">fae1d8ca-ff77-488e-bdaa-1e0945a661c4</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="6">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">32d3aa72-6161-418a-ba26-2effb9397a92</item>
+                            <item name="Name" type_name="gh_string" type_code="10">FitGap</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">FitGap</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">704c5822-d056-4dd0-9b0f-e4c0881980f4</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="7">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">0dfd6930-98a7-4150-8500-47c6c8bdefb8</item>
+                            <item name="Name" type_name="gh_string" type_code="10">PinDiameter</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">PinDiameter</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">59479f18-9f96-4678-820c-f93d343bc1ce</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="8">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">d9345917-a6ec-4dd4-a9bb-4e67a0ef5d7d</item>
+                            <item name="Name" type_name="gh_string" type_code="10">PinHeight</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">PinHeight</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">930af0fd-c97a-4211-b30d-2ecd42197c01</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="9">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">f4fd6e82-8a92-44fb-93e2-0d44f6fd32a9</item>
+                            <item name="Name" type_name="gh_string" type_code="10">SlideTravel</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">SlideTravel</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">4c9f3eb8-2245-48d2-8e27-57932070aeb8</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="10">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">de87aef3-8f27-451f-861d-2d7ca4bb8d94</item>
+                            <item name="Name" type_name="gh_string" type_code="10">ScrewBore</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">ScrewBore</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">7730a1b9-714f-4892-876d-8bf49343d195</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="11">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">db394294-80c1-4086-b5e7-bc4bbdf3e6bf</item>
+                            <item name="Name" type_name="gh_string" type_code="10">NutAcrossFlats</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">NutAcrossFlats</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">343d29ec-de68-4eb1-950c-5e0155a0ad44</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="12">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">c105ea16-5d55-4188-93ff-12fb7b9f385d</item>
+                            <item name="Name" type_name="gh_string" type_code="10">NutDepth</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">NutDepth</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">e27152a6-7b69-4de0-8ed7-0b0278418873</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="InputParam" index="13">
+                          <items count="11">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">true</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">1ff54f11-ca8c-4722-bd11-fdf9fd844c7b</item>
+                            <item name="Name" type_name="gh_string" type_code="10">ConnectorRotation</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">ConnectorRotation</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">true</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                            <item name="Source" type_name="gh_guid" type_code="9" index="0">584750ac-aae7-46ba-98ab-3d1c3077cb11</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9248</X>
+                                  <Y>3334</Y>
+                                  <W>67</W>
+                                  <H>50</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9283</X>
+                                  <Y>3359.1</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="OutputParam" index="0">
+                          <items count="6">
+                            <item name="Description" type_name="gh_string" type_code="10">The execution information, as output and error streams</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">eeef4433-d328-4df0-aa05-850d1da6de25</item>
+                            <item name="Name" type_name="gh_string" type_code="10">out</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">out</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9345</X>
+                                  <Y>3334</Y>
+                                  <W>40</W>
+                                  <H>125</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9365</X>
+                                  <Y>3396.75</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="OutputParam" index="1">
+                          <items count="10">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">false</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">f55a1db5-92e2-42a1-a81e-49cd0e3118f9</item>
+                            <item name="Name" type_name="gh_string" type_code="10">UpperTorso</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">UpperTorso</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9345</X>
+                                  <Y>3459</Y>
+                                  <W>40</W>
+                                  <H>126</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9365</X>
+                                  <Y>3522.25</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="OutputParam" index="2">
+                          <items count="10">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">false</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">7f8fb557-4f42-4f7c-bd68-2205528fe89f</item>
+                            <item name="Name" type_name="gh_string" type_code="10">LowerTorso</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">LowerTorso</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9345</X>
+                                  <Y>3459</Y>
+                                  <W>40</W>
+                                  <H>126</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9365</X>
+                                  <Y>3522.25</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="OutputParam" index="3">
+                          <items count="10">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">false</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">e2d50c4f-aa46-4526-8abe-b89c69c3ea5a</item>
+                            <item name="Name" type_name="gh_string" type_code="10">TestUpper</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">TestUpper</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9345</X>
+                                  <Y>3459</Y>
+                                  <W>40</W>
+                                  <H>126</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9365</X>
+                                  <Y>3522.25</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="OutputParam" index="4">
+                          <items count="10">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">false</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">6d6801d4-2ea2-4832-bcd0-a6226a6a553a</item>
+                            <item name="Name" type_name="gh_string" type_code="10">TestLower</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">TestLower</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9345</X>
+                                  <Y>3459</Y>
+                                  <W>40</W>
+                                  <H>126</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9365</X>
+                                  <Y>3522.25</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                        <chunk name="OutputParam" index="5">
+                          <items count="10">
+                            <item name="AllowTreeAccess" type_name="gh_bool" type_code="1">false</item>
+                            <item name="Description" type_name="gh_string" type_code="10">No conversion</item>
+                            <item name="InstanceGuid" type_name="gh_guid" type_code="9">d857ab8d-f5e6-4025-8dd5-c333ac04b34b</item>
+                            <item name="Name" type_name="gh_string" type_code="10">Report</item>
+                            <item name="NickName" type_name="gh_string" type_code="10">Report</item>
+                            <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                            <item name="ScriptParamAccess" type_name="gh_int32" type_code="3">0</item>
+                            <item name="ShowTypeHints" type_name="gh_bool" type_code="1">true</item>
+                            <item name="TypeHintID" type_name="gh_guid" type_code="9">6a184b65-baa3-42d1-a548-3915b401de53</item>
+                            <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                          </items>
+                          <chunks count="1">
+                            <chunk name="Attributes">
+                              <items count="2">
+                                <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                                  <X>9345</X>
+                                  <Y>3459</Y>
+                                  <W>40</W>
+                                  <H>126</H>
+                                </item>
+                                <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                                  <X>9365</X>
+                                  <Y>3522.25</Y>
+                                </item>
+                              </items>
+                            </chunk>
+                          </chunks>
+                        </chunk>
+                      </chunks>
+                    </chunk>
+                    <chunk name="Script">
+                      <items count="2">
+                        <item name="Text" type_name="gh_string" type_code="10">I3JlcXVpcmVtZW50czogbnVtcHksIG1hbmlmb2xkM2Q9PTMuNS41CgppbXBvcnQgbWF0aAoKIyBHZW9tZXRyeSBpcyByZWdlbmVyYXRlZCBmcm9tIHRoZSBzZWxlY3RlZCB0b3JzbywgbmV2ZXIgbG9hZGVkIGZyb20gYmFrZWQgbWVzaGVzLgojIFVuaXRzOiBtbS4gVXByaWdodCB0b3JzbzogV29ybGQgWi4gU291cmNlIGlzIGEgY2xvc2VkIGhvbGxvdyBzaGVsbCBieSBkZWZhdWx0OwojIFNvdXJjZSBtdXN0IGFscmVhZHkgaGF2ZSBpdHMgZmluYWwgd2FsbCBhbmQgb3BlbmluZ3MuCgpkZWYgdmFkZChhLGIpOiByZXR1cm4gdHVwbGUoYVtpXStiW2ldIGZvciBpIGluIHJhbmdlKDMpKQpkZWYgdm11bChhLHMpOiByZXR1cm4gdHVwbGUoeCpzIGZvciB4IGluIGEpCmRlZiBkb3QoYSxiKTogcmV0dXJuIHN1bShhW2ldKmJbaV0gZm9yIGkgaW4gcmFuZ2UoMykpCmRlZiB1bml0KGEpOgogICAgZD1tYXRoLnNxcnQoZG90KGEsYSkpCiAgICBpZiBkPDFlLTEwOiByYWlzZSBWYWx1ZUVycm9yKCdaZXJvIGxlbmd0aCBkaXJlY3Rpb24uJykKICAgIHJldHVybiB2bXVsKGEsMS4wL2QpCmRlZiBjcm9zcyhhLGIpOiByZXR1cm4gKGFbMV0qYlsyXS1hWzJdKmJbMV0sYVsyXSpiWzBdLWFbMF0qYlsyXSxhWzBdKmJbMV0tYVsxXSpiWzBdKQoKZGVmIHRyaWFuZ3VsYXRlKHBvbHkpOgogICAgYXJlYT1zdW0ocG9seVtpXVswXSpwb2x5WyhpKzEpJWxlbihwb2x5KV1bMV0tcG9seVsoaSsxKSVsZW4ocG9seSldWzBdKnBvbHlbaV1bMV0gZm9yIGkgaW4gcmFuZ2UobGVuKHBvbHkpKSkKICAgIGlkcz1saXN0KHJhbmdlKGxlbihwb2x5KSkpIGlmIGFyZWE+MCBlbHNlIGxpc3QocmV2ZXJzZWQocmFuZ2UobGVuKHBvbHkpKSkpCiAgICBhbnM9W10KICAgIGRlZiB0dXJuKGEsYixjKTogcmV0dXJuIChiWzBdLWFbMF0pKihjWzFdLWFbMV0pLShiWzFdLWFbMV0pKihjWzBdLWFbMF0pCiAgICB3aGlsZSBsZW4oaWRzKT4zOgogICAgICAgIGZvdW5kPUZhbHNlCiAgICAgICAgZm9yIGogaW4gcmFuZ2UobGVuKGlkcykpOgogICAgICAgICAgICBhLGIsYz1pZHNbai0xXSxpZHNbal0saWRzWyhqKzEpJWxlbihpZHMpXQogICAgICAgICAgICBpZiB0dXJuKHBvbHlbYV0scG9seVtiXSxwb2x5W2NdKTw9MWUtOTogY29udGludWUKICAgICAgICAgICAgaWYgYW55KHR1cm4ocG9seVthXSxwb2x5W2JdLHBvbHlba10pPj0tMWUtOSBhbmQgdHVybihwb2x5W2JdLHBvbHlbY10scG9seVtrXSk+PS0xZS05IGFuZCB0dXJuKHBvbHlbY10scG9seVthXSxwb2x5W2tdKT49LTFlLTkgZm9yIGsgaW4gaWRzIGlmIGsgbm90IGluIChhLGIsYykpOiBjb250aW51ZQogICAgICAgICAgICBhbnMuYXBwZW5kKChhLGIsYykpOyBkZWwgaWRzW2pdOyBmb3VuZD1UcnVlOyBicmVhawogICAgICAgIGlmIG5vdCBmb3VuZDogcmFpc2UgVmFsdWVFcnJvcignQ291bGQgbm90IHRyaWFuZ3VsYXRlIGNvbm5lY3RvciBwcm9maWxlLicpCiAgICBhbnMuYXBwZW5kKHR1cGxlKGlkcykpCiAgICByZXR1cm4gYW5zCgpkZWYgcHJpc20oQixzaXRlLHByb2ZpbGUsd2lkdGgpOgogICAgIyBzaXRlPShvcmlnaW4sdGFuZ2VudCxpbndhcmQpOyBwcm9maWxlIHVzZXMgaW53YXJkIGRpc3RhbmNlIGFuZCBaLgogICAgb3JpZ2luLHRhbixpbnNpZGU9c2l0ZQogICAgZGVmIHAodSx2LHopOiByZXR1cm4gdmFkZChvcmlnaW4sdmFkZCh2bXVsKHRhbix1KSx2YWRkKHZtdWwoaW5zaWRlLHYpLCgwLDAseikpKSkKICAgIHZlcnRzPVtwKHUsdix6KSBmb3IgdSBpbiAoLXdpZHRoLzIuMCx3aWR0aC8yLjApIGZvciB2LHogaW4gcHJvZmlsZV0KICAgIG49bGVuKHByb2ZpbGUpOyBmYWNlcz1bXQogICAgZm9yIGEsYixjIGluIHRyaWFuZ3VsYXRlKHByb2ZpbGUpOiBmYWNlcy5leHRlbmQoWyhhLGMsYiksKGErbixiK24sYytuKV0pCiAgICAjIExvY2FsICh1LHYseikgYmFzaXMgaXMgcmlnaHQtaGFuZGVkOiB0YW5nZW50IGNyb3NzIGlud2FyZCA9ICtaLgogICAgYXJlYT1zdW0ocHJvZmlsZVtpXVswXSpwcm9maWxlWyhpKzEpJW5dWzFdLXByb2ZpbGVbKGkrMSklbl1bMF0qcHJvZmlsZVtpXVsxXSBmb3IgaSBpbiByYW5nZShuKSkKICAgIGZvciBpIGluIHJhbmdlKG4pOgogICAgICAgIGo9KGkrMSklbgogICAgICAgIGZmPVsoaSxqLGorbiksKGksaituLGkrbildCiAgICAgICAgZmFjZXMuZXh0ZW5kKGZmIGlmIGFyZWE+MCBlbHNlIFt0dXBsZShyZXZlcnNlZChmKSkgZm9yIGYgaW4gZmZdKQogICAgcmV0dXJuIEIubWVzaCh2ZXJ0cyxmYWNlcykKCmRlZiByZWN0KEIsc2l0ZSx3aWR0aCx2MCx2MSx6MCx6MSk6CiAgICByZXR1cm4gcHJpc20oQixzaXRlLFsodjAsejApLCh2MSx6MCksKHYxLHoxKSwodjAsejEpXSx3aWR0aCkKCmRlZiBpbm5lcl92KEIscHJvYmUsc2l0ZSx1LHosaXNfc2hlbGwpOgogICAgb3JpZ2luLHRhbixpbnM9c2l0ZQogICAgYz12YWRkKG9yaWdpbix2YWRkKHZtdWwodGFuLHUpLCgwLDAseikpKQogICAgYT12YWRkKGMsdm11bChpbnMsLTMwKSk7Yj12YWRkKGMsdm11bChpbnMsNDApKTtoaD1CLmhpdHMocHJvYmUsYSxiKQogICAgZXhwZWN0ZWQ9MiBpZiBpc19zaGVsbCBlbHNlIDEKICAgIGlmIGxlbihoaCkhPWV4cGVjdGVkOiByYWlzZSBWYWx1ZUVycm9yKCdDb25uZWN0b3Igc2FtcGxpbmcgZm91bmQgJWQgY3Jvc3NpbmdzOyBleHBlY3RlZCAlZC4gTW92ZSBTcGxpdCBSYXRpbyBvciBjaGVjayBJbnB1dCBJcyBIb2xsb3cuJyUobGVuKGhoKSxleHBlY3RlZCkpCiAgICBpZiBpc19zaGVsbDoKICAgICAgICB0aGlja25lc3M9YWJzKGRvdCh2YWRkKGhoWzFdLHZtdWwoaGhbMF0sLTEpKSxpbnMpKQogICAgICAgIGlmIHRoaWNrbmVzczwyLjg6cmFpc2UgVmFsdWVFcnJvcignRXhpc3Rpbmcgc2hlbGwgaXMgdGhpbm5lciB0aGFuIDIuOCBtbSBhdCBhIGNvbm5lY3Rvci4nKQogICAgcmV0dXJuIGRvdCh2YWRkKGhoWy0xXSx2bXVsKG9yaWdpbiwtMSkpLGlucykKCmRlZiBicmlkZ2UoQixwcm9iZSxzaXRlLHdpZHRoLHowLHoxLHZlbmQsaXNfc2hlbGwsd2FsbCk6CiAgICAjIFJvb3QgZm9sbG93cyB0aGUgYWN0dWFsIGN1cnZlZCBpbm5lciB3YWxsLCBvdmVybGFwcGluZyBpdCBieSAxLjMgbW0uCiAgICAjIERvIG5vdCBpbnRlcnNlY3QgYSBjb25uZWN0b3Igd2l0aCBhIGhvbGxvdyBzaGVsbDogdGhhdCB3b3VsZCBkZWxldGUgaXRzIGJyaWRnZS4KICAgIG51PW1heCg0LGludChtYXRoLmNlaWwod2lkdGgvMS44KSkpO256PW1heCgyLGludChtYXRoLmNlaWwoKHoxLXowKS8xLjgpKSkKICAgIG9yaWdpbix0YW4saW5zPXNpdGU7dmVydHM9W10KICAgIGZvciBzaWRlIGluICgwLDEpOgogICAgICAgIGZvciBqIGluIHJhbmdlKG56KzEpOgogICAgICAgICAgICB6PXowKyh6MS16MCkqai9uegogICAgICAgICAgICBmb3IgaSBpbiByYW5nZShudSsxKToKICAgICAgICAgICAgICAgIHU9LXdpZHRoLzIrd2lkdGgqaS9udQogICAgICAgICAgICAgICAgdj1pbm5lcl92KEIscHJvYmUsc2l0ZSx1LHosaXNfc2hlbGwpLW1pbigxLjMsd2FsbCouMzUpIGlmIHNpZGU9PTAgZWxzZSB2ZW5kCiAgICAgICAgICAgICAgICB2ZXJ0cy5hcHBlbmQodmFkZChvcmlnaW4sdmFkZCh2bXVsKHRhbix1KSx2YWRkKHZtdWwoaW5zLHYpLCgwLDAseikpKSkpCiAgICBzaXplPShudSsxKSoobnorMSk7ZmFjZXM9W10KICAgIGZvciBqIGluIHJhbmdlKG56KToKICAgICAgICBmb3IgaSBpbiByYW5nZShudSk6CiAgICAgICAgICAgIGE9aioobnUrMSkraTtiPWErMTtjPWIrbnUrMTtkPWErbnUrMQogICAgICAgICAgICBmYWNlcy5leHRlbmQoWyhhLGIsYyksKGEsYyxkKSwoYStzaXplLGMrc2l6ZSxiK3NpemUpLChhK3NpemUsZCtzaXplLGMrc2l6ZSldKQogICAgcmluZz1saXN0KHJhbmdlKG51KzEpKStbaioobnUrMSkrbnUgZm9yIGogaW4gcmFuZ2UoMSxueisxKV0rW256KihudSsxKStpIGZvciBpIGluIHJhbmdlKG51LTEsLTEsLTEpXStbaioobnUrMSkgZm9yIGogaW4gcmFuZ2UobnotMSwwLC0xKV0KICAgIGZvciBpLGEgaW4gZW51bWVyYXRlKHJpbmcpOgogICAgICAgIGI9cmluZ1soaSsxKSVsZW4ocmluZyldO2ZhY2VzLmV4dGVuZChbKGEsYStzaXplLGIrc2l6ZSksKGEsYitzaXplLGIpXSkKICAgIHJldHVybiBCLm1lc2godmVydHMsZmFjZXMpCgpkZWYgbWFrZV9zaXRlKEIsaW5uZXIsYm91bmRzLHosYW5nbGUsd2lkdGgsbG93LGhpZ2gsd2FsbCxpc19zaGVsbCk6CiAgICBjZW50ZXI9KChib3VuZHNbMF1bMF0rYm91bmRzWzFdWzBdKS8yLjAsKGJvdW5kc1swXVsxXStib3VuZHNbMV1bMV0pLzIuMCx6KQogICAgcj0obWF0aC5jb3MoYW5nbGUpLG1hdGguc2luKGFuZ2xlKSwwKTt0YW49KC1yWzFdLHJbMF0sMCk7aW5zPXZtdWwociwtMSkKICAgIGhpdHM9Qi5oaXRzKGlubmVyLGNlbnRlcix2YWRkKGNlbnRlcix2bXVsKHIsNTAwKSkpCiAgICBpZiBsZW4oaGl0cykhPSgyIGlmIGlzX3NoZWxsIGVsc2UgMSk6IHJhaXNlIFZhbHVlRXJyb3IoJ1NwbGl0IHNlY3Rpb24gaXMgbm90IGEgc2ltcGxlIHRvcnNvIGNyb3NzLXNlY3Rpb24uIE1vdmUgU3BsaXQgUmF0aW8gYXdheSBmcm9tIGFybXMsIGJhc2Ugb3IgbmVjazsgY2hlY2sgSW5wdXQgSXMgSG9sbG93LicpCiAgICBvcmlnaW49aGl0c1swXTtzaXRlPShvcmlnaW4sdGFuLGlucyk7c2FtcGxlcz1bXQogICAgZm9yIGR6IGluIChsb3csKGxvdytoaWdoKS8yLjAsMCxoaWdoKToKICAgICAgICBmb3IgdSBpbiAoLXdpZHRoLzIuMCwwLHdpZHRoLzIuMCk6CiAgICAgICAgICAgIHNhbXBsZXMuYXBwZW5kKGlubmVyX3YoQixpbm5lcixzaXRlLHUsZHosaXNfc2hlbGwpKQogICAgbG8saGk9bWluKHNhbXBsZXMpLG1heChzYW1wbGVzKQogICAgaWYgaGktbG8+MjU6IHJhaXNlIFZhbHVlRXJyb3IoJ1dhbGwgdGFwZXIgaXMgdG9vIHN0ZWVwIGZvciB0aGlzIGludGVyZmFjZS4gTW92ZSBTcGxpdCBSYXRpby4nKQogICAgcmV0dXJuIHNpdGUsbG8saGkKCmRlZiByb290ZWRfcHJpc20oQixwcm9iZSxzaXRlLHByb2ZpbGUsd2lkdGgsaXNfc2hlbGwsd2FsbCk6CiAgICAjIE9uZSBjb250aW51b3VzIGJvdW5kYXJ5IGZvciB0aGUgd2FsbCByb290IEFORCB0aGUgcHJvamVjdGluZyBhcm0uCiAgICAjIE5vbmUgbWFya3MgdGhlIGN1cnZlZCB3YWxsIGF0dGFjaG1lbnQuIE5vIGxvY2FsIEJvb2xlYW4gdW5pb24gaXMgdXNlZC4KICAgIG9yaWdpbix0YW4saW5zPXNpdGU7bnU9bWF4KDYsaW50KG1hdGguY2VpbCh3aWR0aC8xLjIpKSk7bj1sZW4ocHJvZmlsZSkKICAgIHJpbmdzPVtdO3ZlcnRzPVtdCiAgICBmb3IgaiBpbiByYW5nZShudSsxKToKICAgICAgICB1PS13aWR0aC8yLjArd2lkdGgqai9udTthY3R1YWw9W10KICAgICAgICBmb3Igdix6IGluIHByb2ZpbGU6CiAgICAgICAgICAgIGlmIHYgaXMgTm9uZTp2PWlubmVyX3YoQixwcm9iZSxzaXRlLHUseixpc19zaGVsbCktbWluKDEuMyx3YWxsKi4zNSkKICAgICAgICAgICAgYWN0dWFsLmFwcGVuZCgodix6KSk7dmVydHMuYXBwZW5kKHZhZGQob3JpZ2luLHZhZGQodm11bCh0YW4sdSksdmFkZCh2bXVsKGlucyx2KSwoMCwwLHopKSkpKQogICAgICAgIHJpbmdzLmFwcGVuZChhY3R1YWwpCiAgICBmYWNlcz1bXQogICAgZm9yIGEsYixjIGluIHRyaWFuZ3VsYXRlKHJpbmdzWzBdKTpmYWNlcy5hcHBlbmQoKGEsYyxiKSkKICAgIG9mZnNldD1udSpuCiAgICBmb3IgYSxiLGMgaW4gdHJpYW5ndWxhdGUocmluZ3NbLTFdKTpmYWNlcy5hcHBlbmQoKG9mZnNldCthLG9mZnNldCtiLG9mZnNldCtjKSkKICAgIGZvciBqIGluIHJhbmdlKG51KToKICAgICAgICBmb3IgaSBpbiByYW5nZShuKToKICAgICAgICAgICAgaz0oaSsxKSVuO2E9aipuK2k7Yj1qKm4raztjPShqKzEpKm4raztkPShqKzEpKm4raQogICAgICAgICAgICBmYWNlcy5leHRlbmQoWyhhLGIsYyksKGEsYyxkKV0pCiAgICBtPUIubWVzaCh2ZXJ0cyxmYWNlcyk7Qi5jaGVjayhtLCdpbnRlZ3JhdGVkIGN1cnZlZC13YWxsIHJvb3QnKQogICAgcmV0dXJuIG0KCgppbXBvcnQgbnVtcHkgYXMgbnAKaW1wb3J0IG1hbmlmb2xkM2QgYXMgbWQKaW1wb3J0IHRpbWUKCmNsYXNzIFNlYW1CYWNrZW5kOgogICAgIiIiQWxsIGNvbnN0cnVjdGlvbiBhbmQgdmFsaWRhdGlvbiB1c2UgdGhlIHNhbWUgYmFja2VuZCBpbiB0ZXN0cyBhbmQgUmhpbm8uIiIiCiAgICBkZWYgX19pbml0X18oc2VsZiwgYnVkZ2V0PTQ1KToKICAgICAgICBzZWxmLnN0YXJ0ZWQ9dGltZS5tb25vdG9uaWMoKQogICAgICAgIHNlbGYuYnVkZ2V0PWJ1ZGdldAogICAgICAgIHNlbGYuaW5wdXRfY2xlYW51cF9ub3RlPSdJbnB1dCBjbGVhbnVwOiBub3QgcnVuLicKICAgICAgICBzZWxmLm51bWVyaWNfZnJhZ21lbnRzPTAKICAgIGRlZiBjaGVja3BvaW50KHNlbGYpOgogICAgICAgICMgQ2hlY2tlZCBCRVRXRUVOIG5hdGl2ZSBvcGVyYXRpb25zOyBjYW5ub3QgaW50ZXJydXB0IG9uZSBuYXRpdmUgY2FsbC4KICAgICAgICBpZiB0aW1lLm1vbm90b25pYygpLXNlbGYuc3RhcnRlZD5zZWxmLmJ1ZGdldDoKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignVGltZSBidWRnZXQgZXhjZWVkZWQgYmV0d2VlbiBvcGVyYXRpb25zLiBVc2UgTU9ERSAxIG9yIGEgbGlnaHRlciBpbnB1dCBtZXNoLicpCiAgICBkZWYgbWVzaChzZWxmLHZlcnRzLGZhY2VzKToKICAgICAgICBzZWxmLmNoZWNrcG9pbnQoKQogICAgICAgIHY9bnAuYXNhcnJheSh2ZXJ0cyxkdHlwZT1ucC5mbG9hdDY0KQogICAgICAgIGY9bnAuYXNhcnJheShmYWNlcyxkdHlwZT1ucC51aW50NjQpCiAgICAgICAgdm9sdW1lPW5wLmVpbnN1bSgnaWosaWotPmknLHZbZls6LDBdXSxucC5jcm9zcyh2W2ZbOiwxXV0sdltmWzosMl1dKSkuc3VtKCkvNi4wCiAgICAgICAgaWYgdm9sdW1lPDA6Zj1mWzosOjotMV0uY29weSgpCiAgICAgICAgbT1tZC5NYW5pZm9sZChtZC5NZXNoNjQobnAuYXNjb250aWd1b3VzYXJyYXkodiksbnAuYXNjb250aWd1b3VzYXJyYXkoZikpKQogICAgICAgIHNlbGYuY2hlY2sobSwnY29uc3RydWN0ZWQgbWVzaCcpCiAgICAgICAgcmV0dXJuIG0KICAgIGRlZiBpbnB1dChzZWxmLHZlcnRzLGZhY2VzKToKICAgICAgICB2PW5wLmFzYXJyYXkodmVydHMsZHR5cGU9bnAuZmxvYXQ2NCk7Zj1ucC5hc2FycmF5KGZhY2VzLGR0eXBlPW5wLmludDY0KQogICAgICAgIGlmIHYubmRpbSE9MiBvciB2LnNoYXBlWzFdIT0zIG9yIGYubmRpbSE9MiBvciBmLnNoYXBlWzFdIT0zIG9yIG5vdCBsZW4oZik6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ0lucHV0IG11c3QgY29udGFpbiB2ZXJ0aWNlcyBhbmQgdHJpYW5ndWxhciBmYWNlcy4nKQogICAgICAgIGlmIG5vdCBucC5hbGwobnAuaXNmaW5pdGUodikpIG9yIGYubWluKCk8MCBvciBmLm1heCgpPj1sZW4odik6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ0lucHV0IGNvbnRhaW5zIGludmFsaWQgY29vcmRpbmF0ZXMgb3IgdmVydGV4IGluZGljZXMuJykKICAgICAgICBpZiBsZW4oZik+MjUwMDAwOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCdJbnB1dCBleGNlZWRzIDI1MCwwMDAgdHJpYW5nbGVzLiBSZWR1Y2UgYSBDT1BZIGluIFJoaW5vIGZpcnN0OyB0aGUgc2NyaXB0IHdpbGwgbm90IHNpbXBsaWZ5IHlvdXIgb3BlbmluZ3MuJykKICAgICAgICBkZWYgY2xlYW4oa2V5cyxkcm9wX2NvbGxpbmVhcj1GYWxzZSk6CiAgICAgICAgICAgICMgS2VlcCBPUklHSU5BTCByZXByZXNlbnRhdGl2ZSBjb29yZGluYXRlcy4gSW4gcGFydGljdWxhciwgZG8gbm90CiAgICAgICAgICAgICMgcm91bmQgdGhlIHdob2xlIHRvcnNvIG9yIGNvbGxhcHNlIHJlYWwgc3ViLW1pY3JvbiBmZWF0dXJlcyBmaXJzdC4KICAgICAgICAgICAgXyxmaXJzdCxyZXZlcnNlPW5wLnVuaXF1ZShrZXlzLGF4aXM9MCxyZXR1cm5faW5kZXg9VHJ1ZSxyZXR1cm5faW52ZXJzZT1UcnVlKQogICAgICAgICAgICB2dj12W2ZpcnN0XTtmZj1yZXZlcnNlW2ZdCiAgICAgICAgICAgIGNvbGxhcHNlZD0oZmZbOiwwXT09ZmZbOiwxXSl8KGZmWzosMV09PWZmWzosMl0pfChmZls6LDJdPT1mZls6LDBdKQogICAgICAgICAgICBuYz1pbnQoY29sbGFwc2VkLnN1bSgpKTtmZj1mZlt+Y29sbGFwc2VkXQogICAgICAgICAgICBuej0wCiAgICAgICAgICAgIGlmIGRyb3BfY29sbGluZWFyIGFuZCBsZW4oZmYpOgogICAgICAgICAgICAgICAgYT12dltmZls6LDFdXS12dltmZls6LDBdXTtiPXZ2W2ZmWzosMl1dLXZ2W2ZmWzosMF1dCiAgICAgICAgICAgICAgICB6ZXJvPW5wLmFsbChucC5jcm9zcyhhLGIpPT0wLixheGlzPTEpCiAgICAgICAgICAgICAgICBuej1pbnQoemVyby5zdW0oKSk7ZmY9ZmZbfnplcm9dCiAgICAgICAgICAgIGlmIG5vdCBsZW4oZmYpOnJhaXNlIFZhbHVlRXJyb3IoJ05vIG5vbmRlZ2VuZXJhdGUgZmFjZXMgcmVtYWluIGFmdGVyIGlucHV0IGNsZWFudXAuJykKICAgICAgICAgICAgIyBEZWR1cGxpY2F0ZSBPTkxZIGN5Y2xpYyByb3RhdGlvbnMgd2l0aCB0aGUgU0FNRSBvcmllbnRhdGlvbi4KICAgICAgICAgICAgIyBPcHBvc2l0ZSBjb2luY2lkZW50IGZhY2VzIGFyZSBsZWZ0IGZvciB0b3BvbG9neSB2YWxpZGF0aW9uLgogICAgICAgICAgICBrPW5wLmFyZ21pbihmZixheGlzPTEpCiAgICAgICAgICAgIGNhbm9uaWNhbD1ucC50YWtlX2Fsb25nX2F4aXMoZmYsKGtbOixOb25lXStucC5hcmFuZ2UoMykpJTMsYXhpcz0xKQogICAgICAgICAgICBfLGtlZXA9bnAudW5pcXVlKGNhbm9uaWNhbCxheGlzPTAscmV0dXJuX2luZGV4PVRydWUpCiAgICAgICAgICAgIG5kPWxlbihmZiktbGVuKGtlZXApO2ZmPWZmW25wLnNvcnQoa2VlcCldCiAgICAgICAgICAgIHJldHVybiB2dixmZixuYyxueixuZAogICAgICAgIGZhaWx1cmVzPVtdCiAgICAgICAgIyBQcmVmZXIgZXhhY3Qgd2VsZGluZzogYSByZWFsIHRpbnkgdHJpYW5nbGUgcmVtYWlucyBpbnRhY3QuIEEgYm91bmRlZAogICAgICAgICMgMWUtNiBtbSB3ZWxkIGlzIGF0dGVtcHRlZCBvbmx5IGlmIGV4YWN0IGR1cGxpY2F0ZSBjbGVhbnVwIGlzIGludmFsaWQuCiAgICAgICAgZm9yIGxhYmVsLGtleXMgaW4gWygnZXhhY3QnLHYpLCgnYm91bmRlZCB3ZWxkJyxucC5yb3VuZCh2LDYpKV06CiAgICAgICAgICAgIGlmIGxhYmVsIT0nZXhhY3QnOgogICAgICAgICAgICAgICAgXyxmaXJzdCxyZXZlcnNlPW5wLnVuaXF1ZShrZXlzLGF4aXM9MCxyZXR1cm5faW5kZXg9VHJ1ZSxyZXR1cm5faW52ZXJzZT1UcnVlKQogICAgICAgICAgICAgICAgZGlzcGxhY2VtZW50PW5wLmxpbmFsZy5ub3JtKHYtdltmaXJzdF1bcmV2ZXJzZV0sYXhpcz0xKS5tYXgoKQogICAgICAgICAgICAgICAgaWYgZGlzcGxhY2VtZW50PjAuMDAwMDAxOmNvbnRpbnVlCiAgICAgICAgICAgIGVsc2U6ZGlzcGxhY2VtZW50PTAuCiAgICAgICAgICAgIGZvciBkcm9wX2NvbGxpbmVhciBpbiAoRmFsc2UsVHJ1ZSk6CiAgICAgICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICAgICAgdnYsZmYsbmMsbnosbmQ9Y2xlYW4oa2V5cyxkcm9wX2NvbGxpbmVhcikKICAgICAgICAgICAgICAgICAgICBtPXNlbGYubWVzaCh2dixmZikKICAgICAgICAgICAgICAgICAgICAjIE5ldmVyIGZpbGwgbmFrZWQgZWRnZXMsIHJlbW92ZSBjb21wb25lbnRzIG9yIHJlbGVhc2UgYW4KICAgICAgICAgICAgICAgICAgICAjIGludmFsaWQgY2xlYW51cCBqdXN0IHRvIGdldCBwYXN0IHRoZSBvcmlnaW5hbCBlcnJvci4KICAgICAgICAgICAgICAgICAgICBzZWxmLmNoZWNrKG0sJ2NsZWFuZWQgaW5wdXQgdG9yc28nLGNvbm5lY3RlZD1UcnVlKQogICAgICAgICAgICAgICAgICAgIHNlbGYuaW5wdXRfY2xlYW51cF9ub3RlPSgKICAgICAgICAgICAgICAgICAgICAgICAgJ0lucHV0IGNsZWFudXA6ICVzOyByZW1vdmVkICVkIGNvbGxhcHNlZCwgJWQgY29sbGluZWFyLCAlZCBkdXBsaWNhdGUgZmFjZShzKS4gJwogICAgICAgICAgICAgICAgICAgICAgICAnTWF4aW11bSB3ZWxkIGRpc3BsYWNlbWVudCAlLjlmIG1tLiBDbG9zZWQgY29ubmVjdGVkIHNoZWxsIHZlcmlmaWVkOyBubyBob2xlcyBjYXBwZWQuJwogICAgICAgICAgICAgICAgICAgICklKGxhYmVsLG5jLG56LG5kLGRpc3BsYWNlbWVudCkKICAgICAgICAgICAgICAgICAgICByZXR1cm4gbQogICAgICAgICAgICAgICAgZXhjZXB0IFZhbHVlRXJyb3IgYXMgZToKICAgICAgICAgICAgICAgICAgICBmYWlsdXJlcy5hcHBlbmQobGFiZWwrJzogJytzdHIoZSkpCiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignSW5wdXQgY2xlYW51cCBjb3VsZCBub3QgcHJvZHVjZSBvbmUgY2xvc2VkIG1hbmlmb2xkIHNoZWxsLiAnCiAgICAgICAgICAgICAgICAgICAgICAgICAnTm8gaG9sZSBmaWxsaW5nIHBlcmZvcm1lZC4gRXhwb3J0IHRoZSBzZWxlY3RlZCB0b3JzbyBtZXNoIGFzIFNUTCBmb3IgZGlhZ25vc2lzLiAnCiAgICAgICAgICAgICAgICAgICAgICAgICArZmFpbHVyZXNbLTFdKQogICAgZGVmIGNoZWNrKHNlbGYsbSxsYWJlbCxjb25uZWN0ZWQ9RmFsc2UpOgogICAgICAgIHNlbGYuY2hlY2twb2ludCgpCiAgICAgICAgaWYgbS5zdGF0dXMoKSE9bWQuRXJyb3IuTm9FcnJvciBvciBtLmlzX2VtcHR5KCkgb3IgbS52b2x1bWUoKTw9MDoKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcihsYWJlbCsnIGludmFsaWQvZW1wdHk6ICcrc3RyKG0uc3RhdHVzKCkpKQogICAgICAgIGlmIGNvbm5lY3RlZCBhbmQgbGVuKG0uZGVjb21wb3NlKCkpIT0xOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKGxhYmVsKycgY29udGFpbnMgZGlzY29ubmVjdGVkIGJvZGllczsgbW92ZSB0aGUgc2VhbS9jb25uZWN0b3IgYW5nbGUgb3IgY2hlY2sgdGhlIHNvdXJjZS4nKQogICAgZGVmIGJvdW5kcyhzZWxmLG0pOgogICAgICAgIGI9bS5ib3VuZGluZ19ib3goKTtyZXR1cm4gKGJbOjNdLGJbMzpdKQogICAgZGVmIHZvbHVtZShzZWxmLG0pOnJldHVybiBtLnZvbHVtZSgpCiAgICBkZWYgaGl0cyhzZWxmLG0sYSxiKToKICAgICAgICBzZWxmLmNoZWNrcG9pbnQoKTtvdXQ9W10KICAgICAgICBmb3IgaCBpbiBtLnJheV9jYXN0KGEsYik6CiAgICAgICAgICAgIHA9dHVwbGUoaC5wb3NpdGlvbikKICAgICAgICAgICAgaWYgbm90IG91dCBvciBtYXRoLnNxcnQoc3VtKChwW2ldLW91dFstMV1baV0pKioyIGZvciBpIGluIHJhbmdlKDMpKSk+MWUtNTpvdXQuYXBwZW5kKHApCiAgICAgICAgcmV0dXJuIG91dAogICAgZGVmIGJveChzZWxmLGEsYik6CiAgICAgICAgcmV0dXJuIG1kLk1hbmlmb2xkLmN1YmUodHVwbGUoYltpXS1hW2ldIGZvciBpIGluIHJhbmdlKDMpKSkudHJhbnNsYXRlKGEpCiAgICBkZWYgdW5pb24oc2VsZixtcyxsYWJlbCk6CiAgICAgICAgcmVzdWx0PW1zWzBdCiAgICAgICAgZm9yIGksbSBpbiBlbnVtZXJhdGUobXNbMTpdLDEpOgogICAgICAgICAgICBzZWxmLmNoZWNrcG9pbnQoKTtvbGQ9cmVzdWx0LnZvbHVtZSgpO2FkZGVkPW0udm9sdW1lKCkKICAgICAgICAgICAgcmVzdWx0PXNlbGYuY2xlYW5fYm9vbGVhbihyZXN1bHQrbSxsYWJlbCkKICAgICAgICAgICAgc2VsZi5jaGVjayhyZXN1bHQsbGFiZWwrJyAlZCclaSxjb25uZWN0ZWQ9VHJ1ZSkKICAgICAgICAgICAgbmV3PXJlc3VsdC52b2x1bWUoKQogICAgICAgICAgICBpZiBub3Qgb2xkKy4wMDE8bmV3PG9sZCthZGRlZC0uMDAxOgogICAgICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcihsYWJlbCsnICVkIG11c3Qgb3ZlcmxhcCBpdHMgd2FsbCByb290IGFuZCBhZGQgbWF0ZXJpYWwuJyVpKQogICAgICAgIHJldHVybiByZXN1bHQKICAgIGRlZiBkaWZmZXJlbmNlKHNlbGYsYSxiLGxhYmVsKToKICAgICAgICByPXNlbGYuY2xlYW5fYm9vbGVhbihhLWIsbGFiZWwpO3NlbGYuY2hlY2socixsYWJlbCxjb25uZWN0ZWQ9VHJ1ZSk7cmV0dXJuIHIKICAgIGRlZiBpbnRlcnNlY3Qoc2VsZixhLGIsbGFiZWwpOgogICAgICAgIHI9c2VsZi5jbGVhbl9ib29sZWFuKGFeYixsYWJlbCk7c2VsZi5jaGVjayhyLGxhYmVsLGNvbm5lY3RlZD1UcnVlKTtyZXR1cm4gcgogICAgZGVmIGNsZWFuX2Jvb2xlYW4oc2VsZixtLGxhYmVsKToKICAgICAgICAjIEN1cnZlZCB3YWxsIC8gcGxhbmFyIHJpbmcgaW50ZXJzZWN0aW9ucyBjYW4gcHJvZHVjZSBhbiBpc29sYXRlZAogICAgICAgICMgbWljcm9zY29waWMgSU5WRVJURUQgZnJhZ21lbnQuIE5ldmVyIGRyb3AgYW55IHBvc2l0aXZlLXZvbHVtZSBib2R5LgogICAgICAgICMgUmVtb3ZlIG9ubHkgbmVnYXRpdmUtdm9sdW1lIG51bWVyaWNhbCBmcmFnbWVudHMgYm91bmRlZCBpbiBCT1RIIHZvbHVtZQogICAgICAgICMgKDwwLjAwMDEgbW0zKSBhbmQgZXh0ZW50ICg8MC4yIG1tKSwgdGhlbiByZXZhbGlkYXRlIHRoZSByZXRhaW5lZCBzb2xpZC4KICAgICAgICBpZiBtLnN0YXR1cygpIT1tZC5FcnJvci5Ob0Vycm9yOnJldHVybiBtCiAgICAgICAgcGllY2VzPW0uZGVjb21wb3NlKCkKICAgICAgICBpZiBsZW4ocGllY2VzKTwyOnJldHVybiBtCiAgICAgICAga2VlcD1bXTtyZW1vdmVkPTAKICAgICAgICBmb3IgcGllY2UgaW4gcGllY2VzOgogICAgICAgICAgICB2b2x1bWU9cGllY2Uudm9sdW1lKCk7Ym91bmRzPXBpZWNlLmJvdW5kaW5nX2JveCgpCiAgICAgICAgICAgIGV4dGVudD1tYXgoYm91bmRzW2krM10tYm91bmRzW2ldIGZvciBpIGluIHJhbmdlKDMpKQogICAgICAgICAgICBpZiAtMC4wMDAxPHZvbHVtZTw9MCBhbmQgZXh0ZW50PC4yOnJlbW92ZWQrPTEKICAgICAgICAgICAgZWxzZTprZWVwLmFwcGVuZChwaWVjZSkKICAgICAgICBpZiByZW1vdmVkIGFuZCBsZW4oa2VlcCk9PTE6CiAgICAgICAgICAgIHNlbGYubnVtZXJpY19mcmFnbWVudHMrPXJlbW92ZWQKICAgICAgICAgICAgcmVzdWx0PWtlZXBbMF0uYXNfb3JpZ2luYWwoKQogICAgICAgICAgICBpZiByZXN1bHQuc3RhdHVzKCkhPW1kLkVycm9yLk5vRXJyb3I6cmFpc2UgVmFsdWVFcnJvcihsYWJlbCsnIGZhaWxlZCBudW1lcmljYWwgZnJhZ21lbnQgY2xlYW51cC4nKQogICAgICAgICAgICByZXR1cm4gcmVzdWx0CiAgICAgICAgcmV0dXJuIG0KICAgIGRlZiBvdmVybGFwKHNlbGYsYSxiKToKICAgICAgICBzZWxmLmNoZWNrcG9pbnQoKTtyPWFeYgogICAgICAgIGlmIHIuc3RhdHVzKCkhPW1kLkVycm9yLk5vRXJyb3I6cmFpc2UgVmFsdWVFcnJvcignQXNzZW1ibHkgaW50ZXJmZXJlbmNlIGNoZWNrIGZhaWxlZC4nKQogICAgICAgIHZvbHVtZT1yLnZvbHVtZSgpCiAgICAgICAgaWYgdm9sdW1lPC0uMDAwMDAxOnJhaXNlIFZhbHVlRXJyb3IoJ0ludGVyZmVyZW5jZSBjaGVjayByZXR1cm5lZCBhbiBpbmNvbnNpc3RlbnQgbmVnYXRpdmUgdm9sdW1lOyBvdXRwdXRzIGJsb2NrZWQuJykKICAgICAgICByZXR1cm4gbWF4KDAuMCx2b2x1bWUpCgoKZGVmIHJhZGlhbF90b29sKEIsc2l0ZSxyYWRpdXMsdjAsdjEseixzaWRlcz02NCxoZXhfYWY9Tm9uZSk6CiAgICBvcmlnaW4sdGFuLGlucz1zaXRlCiAgICAjIExvY2FsIGV4dHJ1c2lvbiBheGlzIGlzIGlud2FyZC4gSGV4IGZsYXRzIGFyZSBtZWFzdXJlZCBpbiB0YW5nZW50L1ogcGxhbmUuCiAgICBzaWRlcz02IGlmIGhleF9hZiBpcyBub3QgTm9uZSBlbHNlIHNpZGVzCiAgICByYWRpdXM9aGV4X2FmL21hdGguc3FydCgzKSBpZiBoZXhfYWYgaXMgbm90IE5vbmUgZWxzZSByYWRpdXMKICAgIHZlcnRzPVtdCiAgICBmb3IgdiBpbiAodjAsdjEpOgogICAgICAgIGZvciBqIGluIHJhbmdlKHNpZGVzKToKICAgICAgICAgICAgYT0yKm1hdGgucGkqai9zaWRlcwogICAgICAgICAgICB2ZXJ0cy5hcHBlbmQodmFkZChvcmlnaW4sdmFkZCh2bXVsKGlucyx2KSx2YWRkKHZtdWwodGFuLHJhZGl1cyptYXRoLmNvcyhhKSksKDAsMCx6K3JhZGl1cyptYXRoLnNpbihhKSkpKSkpCiAgICBmYWNlcz1bXQogICAgZm9yIGogaW4gcmFuZ2Uoc2lkZXMpOgogICAgICAgIGs9KGorMSklc2lkZXM7ZmFjZXMuZXh0ZW5kKFsoaixrLGsrc2lkZXMpLChqLGsrc2lkZXMsaitzaWRlcyldKQogICAgZm9yIGogaW4gcmFuZ2UoMSxzaWRlcy0xKTpmYWNlcy5leHRlbmQoWygwLGorMSxqKSwoc2lkZXMsc2lkZXMraixzaWRlcytqKzEpXSkKICAgIHJldHVybiBCLm1lc2godmVydHMsZmFjZXMpCgpkZWYgc3dlcHRfc2xvdChCLHNpdGUsd2lkdGgsdjAsdjEsejAsejEsc2xpZGUpOgogICAgIyBDb252ZXggWFkgc3dlZXAgb2YgYSByZWN0YW5nbGUgYWxvbmcgZ2xvYmFsIC1ZLiBOb3QgYSBzdGVwcGVkIHVuaW9uLgogICAgbyx0YW4saW5zPXNpdGUKICAgIHBvaW50cz1bXQogICAgZm9yIGR5IGluICgwLC1zbGlkZSk6CiAgICAgICAgZm9yIHUgaW4gKC13aWR0aC8yLHdpZHRoLzIpOgogICAgICAgICAgICBmb3IgdiBpbiAodjAsdjEpOgogICAgICAgICAgICAgICAgcD12YWRkKG8sdmFkZCh2bXVsKHRhbix1KSx2bXVsKGlucyx2KSkpCiAgICAgICAgICAgICAgICBwb2ludHMuYXBwZW5kKChwWzBdLHBbMV0rZHkpKQogICAgcG9pbnRzPXNvcnRlZChzZXQocG9pbnRzKSkKICAgIGRlZiB0dXJuKGEsYixjKTpyZXR1cm4gKGJbMF0tYVswXSkqKGNbMV0tYVsxXSktKGJbMV0tYVsxXSkqKGNbMF0tYVswXSkKICAgIGxvdz1bXTtoaWdoPVtdCiAgICBmb3IgcCBpbiBwb2ludHM6CiAgICAgICAgd2hpbGUgbGVuKGxvdyk+MSBhbmQgdHVybihsb3dbLTJdLGxvd1stMV0scCk8PTA6bG93LnBvcCgpCiAgICAgICAgbG93LmFwcGVuZChwKQogICAgZm9yIHAgaW4gcmV2ZXJzZWQocG9pbnRzKToKICAgICAgICB3aGlsZSBsZW4oaGlnaCk+MSBhbmQgdHVybihoaWdoWy0yXSxoaWdoWy0xXSxwKTw9MDpoaWdoLnBvcCgpCiAgICAgICAgaGlnaC5hcHBlbmQocCkKICAgIGh1bGw9bG93WzotMV0raGlnaFs6LTFdO249bGVuKGh1bGwpCiAgICB2ZXJ0cz1bKHgseSxvWzJdK3opIGZvciB6IGluICh6MCx6MSkgZm9yIHgseSBpbiBodWxsXQogICAgZmFjZXM9W10KICAgIGZvciBpIGluIHJhbmdlKDEsbi0xKTpmYWNlcy5leHRlbmQoWygwLGkrMSxpKSwobixuK2ksbitpKzEpXSkKICAgIGZvciBpIGluIHJhbmdlKG4pOgogICAgICAgIGo9KGkrMSklbjtmYWNlcy5leHRlbmQoWyhpLGosaituKSwoaSxqK24saStuKV0pCiAgICByZXR1cm4gQi5tZXNoKHZlcnRzLGZhY2VzKQoKZGVmIHNlY3Rpb25fbG9vcHMoc2hlbGwseik6CiAgICBwb2x5Z29ucz1zaGVsbC5zbGljZSh6KS50b19wb2x5Z29ucygpCiAgICBpZiBsZW4ocG9seWdvbnMpIT0yOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ1NlYW0gYmFuZCBtdXN0IGhhdmUgb25lIG91dGVyIGNvbnRvdXIgYW5kIG9uZSBjYXZpdHkuIE1vdmUgc2VhbSBhd2F5IGZyb20gb3BlbmluZ3MvYXJtcy4nKQogICAgYXJlYXM9W2FicyhucC5zdW0ocFs6LDBdKm5wLnJvbGwocFs6LDFdLC0xKS1ucC5yb2xsKHBbOiwwXSwtMSkqcFs6LDFdKSkgZm9yIHAgaW4gcG9seWdvbnNdCiAgICBvdXRlcj1wb2x5Z29uc1tpbnQobnAuYXJnbWF4KGFyZWFzKSldO2lubmVyPXBvbHlnb25zW2ludChucC5hcmdtaW4oYXJlYXMpKV0KICAgIHJldHVybiBtZC5Dcm9zc1NlY3Rpb24oW291dGVyXSxtZC5GaWxsUnVsZS5FdmVuT2RkKSxtZC5Dcm9zc1NlY3Rpb24oW2lubmVyXSxtZC5GaWxsUnVsZS5FdmVuT2RkKQoKZGVmIHN3ZWVwX2NzKHNlY3Rpb24sdHJhdmVsKToKICAgICMgRXhhY3QgcG9seWdvbiBzd2VlcCBieSBhIHNob3J0IFhZIHNlZ21lbnQsIGluY2x1ZGluZyBub25jb252ZXggY29udG91cnMuCiAgICBpdGVtcz1bc2VjdGlvbixzZWN0aW9uLnRyYW5zbGF0ZSgoMCwtdHJhdmVsKSldCiAgICBmb3IgcG9seSBpbiBzZWN0aW9uLnRvX3BvbHlnb25zKCk6CiAgICAgICAgZm9yIGksYSBpbiBlbnVtZXJhdGUocG9seSk6CiAgICAgICAgICAgIGI9cG9seVsoaSsxKSVsZW4ocG9seSldCiAgICAgICAgICAgIGlmIGFicyhiWzBdLWFbMF0pPDFlLTEyOmNvbnRpbnVlCiAgICAgICAgICAgIHE9bnAuYXJyYXkoW2EsYixiKygwLC10cmF2ZWwpLGErKDAsLXRyYXZlbCldKQogICAgICAgICAgICBpdGVtcy5hcHBlbmQobWQuQ3Jvc3NTZWN0aW9uKFtxXSxtZC5GaWxsUnVsZS5FdmVuT2RkKSkKICAgIHJldHVybiBtZC5Dcm9zc1NlY3Rpb24uYmF0Y2hfYm9vbGVhbihpdGVtcyxtZC5PcFR5cGUuQWRkKQoKZGVmIHNoYWxsb3dfcmluZ3MoQixzaGVsbCx6LFApOgogICAgaD1QWydyaW5nX2gnXTtnYXA9UFsnZ2FwJ107dGhpY2s9UFsncmluZ190J10KICAgIHNsaWNlcz1bc2VjdGlvbl9sb29wcyhzaGVsbCx6K2R6KSBmb3IgZHogaW4gKC0zLC0xLDAsMSwyLDMsaCxoKy44KV0KICAgIGNhdml0eT1zbGljZXNbMF1bMV07Y2F2aXR5X3VuaW9uPWNhdml0eTtvdXRlcl9saW1pdD1zbGljZXNbMF1bMF0KICAgIGZvciBvdXRzaWRlLGluc2lkZSBpbiBzbGljZXNbMTpdOgogICAgICAgIGNhdml0eT1jYXZpdHleaW5zaWRlO2Nhdml0eV91bmlvbj1jYXZpdHlfdW5pb24raW5zaWRlO291dGVyX2xpbWl0PW91dGVyX2xpbWl0Xm91dHNpZGUKICAgIGNvbGxhcl9vdXQ9Y2F2aXR5Lm9mZnNldCgtZ2FwLGNpcmN1bGFyX3NlZ21lbnRzPTMyKQogICAgY29sbGFyX2luPWNvbGxhcl9vdXQub2Zmc2V0KC10aGljayxjaXJjdWxhcl9zZWdtZW50cz0zMikKICAgIHJpbmdfY3M9Y29sbGFyX291dC1jb2xsYXJfaW4KICAgIGlmIHJpbmdfY3MuaXNfZW1wdHkoKTpyYWlzZSBWYWx1ZUVycm9yKCdSaW5nIG9mZnNldCBmYWlsZWQ7IHRyeSBhbm90aGVyIHNlYW0gaGVpZ2h0LicpCiAgICAjIFJvb3Qgb3ZlcmxhcHMgb25seSB0aGUgaW5uZXIgcGFydCBvZiB0aGUgb3JpZ2luYWwgc2hlbGw7IHNvdXJjZSBvdXRlciBza2luCiAgICAjIGlzIG5ldmVyIGdsb2JhbGx5IG9mZnNldC4gTGltaXQgaXRzIGZvb3RwcmludCB0byB0aGUgc2FtcGxlZCBvdXRlciBlbnZlbG9wZS4KICAgIHJvb3RfY3M9KChjYXZpdHlfdW5pb24ub2Zmc2V0KDEuMSxjaXJjdWxhcl9zZWdtZW50cz0zMileb3V0ZXJfbGltaXQpLWNvbGxhcl9pbikKICAgIHJvb3Q9cm9vdF9jcy5leHRydWRlKDMuKS50cmFuc2xhdGUoKDAsMCx6LTMuKSkKICAgICMgQSBtb2Rlc3QgaW53YXJkIHRhcGVyIGdpdmVzIGEgbGVhZC1pbiwgd2l0aG91dCBhIGxvbmcgZmxleGlibGUgY29sbGFyLgogICAgYm91bmRzPUIuYm91bmRzKHNoZWxsKTtjeD0oYm91bmRzWzBdWzBdK2JvdW5kc1sxXVswXSkvMjtjeT0oYm91bmRzWzBdWzFdK2JvdW5kc1sxXVsxXSkvMgogICAgcmFkaXVzPW1heChib3VuZHNbMV1bMF0tYm91bmRzWzBdWzBdLGJvdW5kc1sxXVsxXS1ib3VuZHNbMF1bMV0pLzIKICAgIHRhcGVyPW1heCguOTg1LDEuLS4zNS9yYWRpdXMpCiAgICByaW5nPXJpbmdfY3MudHJhbnNsYXRlKCgtY3gsLWN5KSkuZXh0cnVkZShoKy4zNSxzY2FsZV90b3A9KHRhcGVyLHRhcGVyKSkudHJhbnNsYXRlKChjeCxjeSx6LS4zNSkpCiAgICBtYWxlPUIudW5pb24oW3Jvb3QscmluZ10sJ3NoYWxsb3cgY29udGludW91cyBpbm5lciBsYXAgcmluZycpCiAgICAjIENvbXBsZW1lbnRhcnkgcmVjZWl2aW5nIHJpbSBmb2xsb3dzIHRoZSBzYW1lIHJpbmcsIHdpdGggc2hvcnQtdHJhdmVsCiAgICAjIGNsZWFyYW5jZS4gSXRzIG91dGVyIG91dGxpbmUgaXMgYm91bmRlZCBieSB0aGUgb3JpZ2luYWwgdG9yc28gZW52ZWxvcGUuCiAgICBjbGVhcmFuY2U9c3dlZXBfY3MoY29sbGFyX291dC5vZmZzZXQoZ2FwLGNpcmN1bGFyX3NlZ21lbnRzPTMyKSxQWyd0cmF2ZWwnXSkKICAgIHJlY2VpdmVyX2NzPShjYXZpdHlfdW5pb24ub2Zmc2V0KDEuMSxjaXJjdWxhcl9zZWdtZW50cz0zMileb3V0ZXJfbGltaXQpLWNsZWFyYW5jZQogICAgcmVjZWl2ZXI9cmVjZWl2ZXJfY3MuZXh0cnVkZShoKy44KS50cmFuc2xhdGUoKDAsMCx6KSkKICAgIGNvbGxhcl9iYW5kPWNvbGxhcl9vdXQub2Zmc2V0KGdhcCxjaXJjdWxhcl9zZWdtZW50cz0zMiktY29sbGFyX2luLm9mZnNldCgtZ2FwLGNpcmN1bGFyX3NlZ21lbnRzPTMyKQogICAgdG9vbD1zd2VlcF9jcyhjb2xsYXJfYmFuZCxQWyd0cmF2ZWwnXSkuZXh0cnVkZShoKy41KS50cmFuc2xhdGUoKDAsMCx6LS4wMDEpKQogICAgcmV0dXJuIG1hbGUscmVjZWl2ZXIsdG9vbAoKZGVmIHpfcGluKEIsc2l0ZSx2Y2VudGVyLGRpYW1ldGVyLHowLHoxLHRvcF9kaWFtZXRlcj1Ob25lKToKICAgIG8sdGFuLGlucz1zaXRlCiAgICBwPXZhZGQobyx2bXVsKGlucyx2Y2VudGVyKSkKICAgIG9iaj1tZC5NYW5pZm9sZC5jeWxpbmRlcih6MS16MCxkaWFtZXRlci8yLiwoZGlhbWV0ZXIgaWYgdG9wX2RpYW1ldGVyIGlzIE5vbmUgZWxzZSB0b3BfZGlhbWV0ZXIpLzIuLDY0KQogICAgcmV0dXJuIG9iai50cmFuc2xhdGUoKHBbMF0scFsxXSxwWzJdK3owKSkKCmRlZiBsb2NhdGluZ19zdGF0aW9uKEIsc2hlbGwsc2l0ZSxsbyxoaSxQLGluZGV4KToKICAgIGNlbnRlcj1oaSs0LjA7d2lkdGg9Ny40O2VuZD1jZW50ZXIrMy41CiAgICBiYXNlPWJyaWRnZShCLHNoZWxsLHNpdGUsd2lkdGgsLTMuLDAuLGVuZCxUcnVlLDQuKQogICAgIyBQaW4gcm9vdCBzaXRzIHdpdGhpbiB0aGUgbW91bnRpbmcgcGFkLiBWaXNpYmxlIHBpbiBpcyBvbmx5IDMgbW0gaGlnaC4KICAgIHNoYW5rPXpfcGluKEIsc2l0ZSxjZW50ZXIsUFsncGluX2QnXSwtLjMsMi4pCiAgICB0aXA9el9waW4oQixzaXRlLGNlbnRlcixQWydwaW5fZCddLDEuOCxQWydwaW5faCddLFBbJ3Bpbl9kJ10tLjgpCiAgICBtYWxlPUIudW5pb24oW2Jhc2Usc2hhbmssdGlwXSwnc2hvcnQgbG9jYXRpbmcgcGluICVkJyVpbmRleCkKICAgIGZlbWFsZT1icmlkZ2UoQixzaGVsbCxzaXRlLHdpZHRoLC4xNSxQWydyaW5nX2gnXSsyLjUsZW5kLFRydWUsNC4pCiAgICAjIEFsbCBob2xlcyBuZWVkIGEgc21hbGwgdHJhdmVsIGFsbG93YW5jZSBmb3IgQidzIHJpZ2lkIGZyb250IHNob3VsZGVycy4KICAgICMgVGhlIGZpcnN0IGVuZCBzZWF0IGlzIHRoZSBwcmltYXJ5IGRhdHVtOyB0aGUgc2Vjb25kIGhhcyBleHRyYSB0cmFuc3ZlcnNlCiAgICAjIHJlbGllZi4gUmVtYWluaW5nIHBpbnMgYXJlIGRlbGliZXJhdGVseSBsb29zZXIgZ3VpZGVzLgogICAgcmFkaWFsPVBbJ3Bpbl9kJ10vMisoLjIwIGlmIGluZGV4IGluICgwLDEpIGVsc2UgLjM1KQogICAgbyx0YW4saW5zPXNpdGU7cD12YWRkKG8sdm11bChpbnMsY2VudGVyKSkKICAgIGNzPW1kLkNyb3NzU2VjdGlvbi5jaXJjbGUocmFkaWFsLDY0KS50cmFuc2xhdGUoKHBbMF0scFsxXSkpCiAgICBpZiBpbmRleD09MToKICAgICAgICBjcz1jcytjcy50cmFuc2xhdGUoKHRhblswXSouNDUsdGFuWzFdKi40NSkpK2NzLnRyYW5zbGF0ZSgoLXRhblswXSouNDUsLXRhblsxXSouNDUpKQogICAgc2xvdD1zd2VlcF9jcyhjcyxQWyd0cmF2ZWwnXSkuZXh0cnVkZShQWydwaW5faCddKy43KS50cmFuc2xhdGUoKDAsMCxvWzJdLS4xKSkKICAgIGZlbWFsZT1CLmRpZmZlcmVuY2UoZmVtYWxlLHNsb3QsJ3Nob3J0IHBpbiBndWlkZSBzbG90ICVkJyVpbmRleCkKICAgIHJldHVybiBtYWxlLGZlbWFsZQoKZGVmIG1pbmlfZnJvbnRfc3RvcChCLHNoZWxsLHNpdGUsbG8saGksUCk6CiAgICBnPVBbJ2dhcCddO3RyYXZlbD1QWyd0cmF2ZWwnXTthPWhpKzIuNTt0PTMuNTt3PTUuNQogICAgc3RlbV9wcm9maWxlPVsoTm9uZSwtMyksKGErdCwtMyksKGErdCwzLjcpLChhLDMuNyksCiAgICAgICAgICAgICAgICAgIChhLC0uNiksKE5vbmUsLS42KSwoTm9uZSwtMS41KSwoTm9uZSwtMi4zKV0KICAgIHN0ZW09cm9vdGVkX3ByaXNtKEIsc2hlbGwsc2l0ZSxzdGVtX3Byb2ZpbGUsdyxUcnVlLDQuKQogICAgaGVhZD1yZWN0KEIsc2l0ZSw4LixhLS44LGErdCsuOCwyLiw0LjUpCiAgICBtYWxlPUIudW5pb24oW3N0ZW0saGVhZF0sJ21pbmkgcmlnaWQgZnJvbnQgc2hvdWxkZXInKQogICAgd2lkdGg9OCsyKnRyYXZlbCs0O2VuZD1hK3QrdHJhdmVsKzMKICAgIGJsb2NrPWJyaWRnZShCLHNoZWxsLHNpdGUsd2lkdGgsLjE1LFBbJ3JpbmdfaCddKzIuNSxlbmQsVHJ1ZSw0LikKICAgIHRocm9hdD1zd2VwdF9zbG90KEIsc2l0ZSx3KzIqZyxhLWcsYSt0K2csLS40LDIuK2csdHJhdmVsKQogICAgaGVhZF9ydW49c3dlcHRfc2xvdChCLHNpdGUsOCsyKmcsYS0uOC1nLGErdCsuOCtnLDIuLWcsNC41K2csdHJhdmVsKQogICAgZW50cnk9cmVjdChCLHNpdGUsOCsyKmcsYS0uOC1nLGErdCsuOCtnLC0uNCw0LjUrZykudHJhbnNsYXRlKCgwLC10cmF2ZWwsMCkpCiAgICBmZW1hbGU9Qi5kaWZmZXJlbmNlKGJsb2NrLHRocm9hdCwnbWluaSBzaG91bGRlciB0aHJvYXQnKQogICAgZmVtYWxlPUIuZGlmZmVyZW5jZShmZW1hbGUsaGVhZF9ydW4sJ21pbmkgc2hvdWxkZXIgaGVhZCBwYXRoJykKICAgIGZlbWFsZT1CLmRpZmZlcmVuY2UoZmVtYWxlLGVudHJ5LCdtaW5pIHNob3VsZGVyIGVudHJ5JykKICAgIHJldHVybiBtYWxlLGZlbWFsZSxkaWN0KHNpdGU9c2l0ZSx3aWR0aD13aWR0aCxlbmQ9ZW5kLGxvPWxvKQoKZGVmIGNvbXBhY3RfcmVhcihCLHNoZWxsLHNpdGUsbG8saGksUCk6CiAgICBhPWhpKzEuMDt0PTYuMDt3PTExLjtoPTcuO2c9UFsnZ2FwJ107ZW5kPWErdCtQWyd0cmF2ZWwnXSsyLgogICAgcHJvZmlsZT1bKE5vbmUsLTQuKSwoYSt0LC00LiksKGErdCxoLS43KSwoYSt0LS43LGgpLChhKy43LGgpLAogICAgICAgICAgICAgKGEsaC0uNyksKGEsLTEuKSwoTm9uZSwtMS4pLChOb25lLC0yLiksKE5vbmUsLTMuKV0KICAgIG1hbGU9cm9vdGVkX3ByaXNtKEIsc2hlbGwsc2l0ZSxwcm9maWxlLHcsVHJ1ZSw0LikKICAgIGJsb2NrPWJyaWRnZShCLHNoZWxsLHNpdGUsdysyKihnKzEuNyksLjE1LGgrMS4sZW5kLFRydWUsNC4pCiAgICBzb2NrZXQ9c3dlcHRfc2xvdChCLHNpdGUsdysyKmcsYS1nLGErdCtnLC0uNCxoKy41LFBbJ3RyYXZlbCddKQogICAgZmVtYWxlPUIuZGlmZmVyZW5jZShibG9jayxzb2NrZXQsJ2NvbXBhY3QgcmVhciBzb2NrZXQnKQogICAgemM9My41CiAgICBib3JlPXJhZGlhbF90b29sKEIsc2l0ZSxQWydib3JlJ10vMixsby0yNSxlbmQrMix6YykKICAgIG51dF9zdGFydD1hK3QtUFsnbnV0X2RlcHRoJ10KICAgIG51dD1yYWRpYWxfdG9vbChCLHNpdGUsMCxudXRfc3RhcnQsYSt0KzEsemMsaGV4X2FmPVBbJ251dF9hZiddKQogICAgbWFsZT1CLmRpZmZlcmVuY2UobWFsZSxib3JlLCdyZWFyIHNjcmV3IHRocm91Z2ggYm9yZScpCiAgICBtYWxlPUIuZGlmZmVyZW5jZShtYWxlLG51dCwncmVhciBoZXggbnV0IHBvY2tldCcpCiAgICBmZW1hbGU9Qi5kaWZmZXJlbmNlKGZlbWFsZSxib3JlLCdyZWFyIHJlY2VpdmluZyBzY3JldyBib3JlJykKICAgIG8sdGFuLGlucz1zaXRlO2M9dmFkZChvLCgwLDAsemMpKQogICAgaGl0cz1CLmhpdHMoc2hlbGwsdmFkZChjLHZtdWwoaW5zLC0zMCkpLHZhZGQoYyx2bXVsKGlucyw0MCkpKQogICAgaWYgbGVuKGhpdHMpIT0yOnJhaXNlIFZhbHVlRXJyb3IoJ1JlYXIgc2NyZXcgY3Jvc3NlcyBhbiBvcGVuaW5nOyBtb3ZlIHNlYW0gaGVpZ2h0LicpCiAgICBvdXRzaWRlPWRvdCh2YWRkKGhpdHNbMF0sdm11bChvLC0xKSksaW5zKQogICAgaGVhZD1yYWRpYWxfdG9vbChCLHNpdGUsMy40LG91dHNpZGUtMixvdXRzaWRlKy44LHpjKQogICAgbWluaW11bT1udXRfc3RhcnQrMi40LW91dHNpZGUtLjgKICAgIGxlbmd0aD1uZXh0KChuIGZvciBuIGluICg4LDEwLDEyLDE0LDE2LDE4LDIwLDI1LDMwKSBpZiBuPj1taW5pbXVtKzEpLE5vbmUpCiAgICBpZiBsZW5ndGggaXMgTm9uZTpyYWlzZSBWYWx1ZUVycm9yKCdSZWFyIGJvc3MgbGllcyB0b28gZmFyIGZyb20gc2tpbjsgbW92ZSBzZWFtIGhlaWdodC4nKQogICAgcmV0dXJuIG1hbGUsZmVtYWxlLGRpY3QoYm9yZT1ib3JlLGhlYWQ9aGVhZCxsZW5ndGg9bGVuZ3RoKQoKZGVmIGJ1aWxkX2NvbXBhY3RfYihCLHNoZWxsLFAsbW9kZSk6CiAgICBib3VuZHM9Qi5ib3VuZHMoc2hlbGwpO2hlaWdodD1ib3VuZHNbMV1bMl0tYm91bmRzWzBdWzJdCiAgICBpZiBub3QgMTAwPD1oZWlnaHQ8PTcwMDpyYWlzZSBWYWx1ZUVycm9yKCdVcHJpZ2h0IFdvcmxkICtaIHRvcnNvIHJlcXVpcmVkLCBoZWlnaHQgMTAwLTcwMCBtbS4gRnJvbnQgLVksIGJhY2sgK1kuJykKICAgIGlmIG5vdCAuMjU8PVBbJ3JhdGlvJ108PS43MCBvciBub3QgLjI8PVBbJ2dhcCddPD0uNTpyYWlzZSBWYWx1ZUVycm9yKCdTZWFtIHJhdGlvIDAuMjUtMC43MCwgcGVyLXNpZGUgZ2FwIDAuMjAtMC41MCBtbS4nKQogICAgaWYgbm90IDEuMjw9UFsndHJhdmVsJ108PTI6cmFpc2UgVmFsdWVFcnJvcignQiBhc3NlbWJseSB0cmF2ZWwgbXVzdCBiZSAxLjItMi4wIG1tLicpCiAgICBpZiBub3QgNDw9UFsncmluZ19oJ108PTUgb3Igbm90IDEuNjw9UFsncmluZ190J108PTIuMjpyYWlzZSBWYWx1ZUVycm9yKCdSaW5nIGhlaWdodCA0LTUgbW07IHRoaWNrbmVzcyAxLjYtMi4yIG1tLicpCiAgICB6PWJvdW5kc1swXVsyXStoZWlnaHQqUFsncmF0aW8nXTtsb3dlcl9yaW5nLHVwcGVyX3JpbmcscmluZ19jbGVhcmFuY2U9c2hhbGxvd19yaW5ncyhCLHNoZWxsLHosUCkKICAgIHVwcGVyLGxvd2VyPXNoZWxsLnNwbGl0X2J5X3BsYW5lKCgwLDAsMSkseikKICAgIGxvd2VyPUIudW5pb24oW2xvd2VyLGxvd2VyX3JpbmddLCdsb3dlciBpbm5lciByaW5nJykKICAgIHVwcGVyPUIudW5pb24oW3VwcGVyLHVwcGVyX3JpbmddLCd1cHBlciByZWNlaXZpbmcgcmluZycpCiAgICB1cHBlcj1CLmRpZmZlcmVuY2UodXBwZXIscmluZ19jbGVhcmFuY2UsJ3Jpbmcgc2hvcnQtdHJhdmVsIGNsZWFyYW5jZScpCiAgICAjIEZyb250IDMsIHNpZGUgMiwgYmFjayAxIChvZmZzZXQgZnJvbSByZWFyIHNjcmV3KS4KICAgIGZvciBpbmRleCxkZWcgaW4gZW51bWVyYXRlKCgyNzAsMjI1LDMxNSwwLDE4MCwxMTApKToKICAgICAgICBzaXRlLGxvLGhpPW1ha2Vfc2l0ZShCLHNoZWxsLGJvdW5kcyx6LG1hdGgucmFkaWFucyhkZWcrUFsnYW5nbGUnXSksOCwtMyw1LDQsVHJ1ZSkKICAgICAgICBtYWxlLGZlbWFsZT1sb2NhdGluZ19zdGF0aW9uKEIsc2hlbGwsc2l0ZSxsbyxoaSxQLGluZGV4KQogICAgICAgIGxvd2VyPUIudW5pb24oW2xvd2VyLG1hbGVdLCdsb3dlciBsb2NhdGluZyBwaW4gJWQnJWluZGV4KQogICAgICAgIHVwcGVyPUIudW5pb24oW3VwcGVyLGZlbWFsZV0sJ3VwcGVyIHBpbiByZWNlaXZpbmcgcGFkICVkJyVpbmRleCkKICAgIGZyb250PVtdCiAgICBmb3IgZGVnIGluICgyNDUsMjk1KToKICAgICAgICBzaXRlLGxvLGhpPW1ha2Vfc2l0ZShCLHNoZWxsLGJvdW5kcyx6LG1hdGgucmFkaWFucyhkZWcrUFsnYW5nbGUnXSksMTUsLTMsNS41LDQsVHJ1ZSkKICAgICAgICBtYWxlLGZlbWFsZSxkPW1pbmlfZnJvbnRfc3RvcChCLHNoZWxsLHNpdGUsbG8saGksUCkKICAgICAgICBsb3dlcj1CLnVuaW9uKFtsb3dlcixtYWxlXSwnc21hbGwgZnJvbnQgc2hvdWxkZXInKQogICAgICAgIHVwcGVyPUIudW5pb24oW3VwcGVyLGZlbWFsZV0sJ3NtYWxsIGZyb250IHJlY2VpdmluZyBzaG91bGRlcicpCiAgICAgICAgZnJvbnQuYXBwZW5kKGQpCiAgICBzaXRlLGxvLGhpPW1ha2Vfc2l0ZShCLHNoZWxsLGJvdW5kcyx6LG1hdGgucmFkaWFucyg5MCtQWydhbmdsZSddKSwxNSwtNCw4LDQsVHJ1ZSkKICAgIG1hbGUsZmVtYWxlLHJlYXI9Y29tcGFjdF9yZWFyKEIsc2hlbGwsc2l0ZSxsbyxoaSxQKQogICAgbG93ZXI9Qi51bmlvbihbbG93ZXIsbWFsZV0sJ2xvd2VyIGNvbXBhY3QgcmVhciBzY3JldyBib3NzJykKICAgIHVwcGVyPUIudW5pb24oW3VwcGVyLGZlbWFsZV0sJ3VwcGVyIGNvbXBhY3QgcmVhciBib3NzJykKICAgIHVwcGVyPUIuZGlmZmVyZW5jZSh1cHBlcixyZWFyWydib3JlJ10sJ3JlYXItb25seSBib2R5IHNjcmV3IGJvcmUnKQogICAgdXBwZXI9Qi5kaWZmZXJlbmNlKHVwcGVyLHJlYXJbJ2hlYWQnXSwncmVhci1vbmx5IGhlYWQgc2VhdCcpCiAgICAjIFRoZSBjb2xsYXIgcGFzc2VzIGJlbG93IHRoZSBzbWFsbCBzb2NrZXQgcm9vZnMuIFJlLWNsZWFyIGl0cyBzd2VwdCBiYW5kCiAgICAjIGFmdGVyIGFkZGluZyB0aG9zZSByb29mcywgc28gdGhlaXIgd2FsbCByb290cyBjYW5ub3QgYmxvY2sgdGhlIGNvbGxhci4KICAgIHVwcGVyPUIuZGlmZmVyZW5jZSh1cHBlcixyaW5nX2NsZWFyYW5jZSwnY29udGludW91cyByaW5nIHBhdGggYmVsb3cgc29ja2V0IHJvb2ZzJykKICAgIEIuY2hlY2sodXBwZXIsJ0ZJTkFMIFVQUEVSJyxUcnVlKTtCLmNoZWNrKGxvd2VyLCdGSU5BTCBMT1dFUicsVHJ1ZSkKICAgIG92ZXJsYXA9Qi5vdmVybGFwKHVwcGVyLGxvd2VyKQogICAgaWYgb3ZlcmxhcD4uMDE6cmFpc2UgVmFsdWVFcnJvcignRmluYWwgaGFsdmVzIG92ZXJsYXAgJS41ZiBtbTMuIE5vIG91dHB1dHMgcmVsZWFzZWQuJyVvdmVybGFwKQogICAgIyBDaGVjayBhIGdyaWQgb2YgYWN0dWFsIHJpZ2lkIGluc2VydGlvbi9zbGlkZSBwb3NpdGlvbnMuCiAgICBmb3IgbGlmdCBpbiAoOC4sNS4sMy4sMS4sMC4pOgogICAgICAgIGFtb3VudD1CLm92ZXJsYXAodXBwZXIudHJhbnNsYXRlKCgwLFBbJ3RyYXZlbCddLGxpZnQpKSxsb3dlcikKICAgICAgICBpZiBhbW91bnQ+LjAxOnJhaXNlIFZhbHVlRXJyb3IoJ0IgbG93ZXJpbmcgcGF0aCBpbnRlcmZlcmVuY2UgJS40ZiBtbTMgYXQgbGlmdCAlLjFmIG1tLiclKGFtb3VudCxsaWZ0KSkKICAgIGZvciBkeSBpbiBucC5saW5zcGFjZSgwLFBbJ3RyYXZlbCddLDkpOgogICAgICAgIGFtb3VudD1CLm92ZXJsYXAodXBwZXIudHJhbnNsYXRlKCgwLGZsb2F0KGR5KSwwKSksbG93ZXIpCiAgICAgICAgaWYgYW1vdW50Pi4wMTpyYWlzZSBWYWx1ZUVycm9yKCdCIHNob3J0LXNsaWRlIGludGVyZmVyZW5jZSAlLjRmIG1tMyBhdCBvZmZzZXQgJS4yZiBtbS4nJShhbW91bnQsZHkpKQogICAgcmV0ZW50aW9uPUIub3ZlcmxhcCh1cHBlci50cmFuc2xhdGUoKDAsMCwuOCkpLGxvd2VyKQogICAgaWYgcmV0ZW50aW9uPC4wNTpyYWlzZSBWYWx1ZUVycm9yKCdTbWFsbCBmcm9udCBzaG91bGRlcnMgZGlkIG5vdCByZXRhaW4gdGhlIHVwcGVyIGhhbGYgaW4gdGhlIGxpZnQgY2hlY2suJykKICAgICMgQSByZWFsIGZyb250IHNlY3Rpb24gaW5jbHVkZXMgYm90aCBhIGxvY2F0aW5nIHBpbiBhbmQgdGhlIGFkamFjZW50IHNob3VsZGVyLgogICAgZD1mcm9udFswXQogICAgY3JvcD1yZWN0KEIsZFsnc2l0ZSddLDM0LGRbJ2xvJ10tOSxkWydlbmQnXSs0LC04LDExKQogICAgdHU9Qi5pbnRlcnNlY3QodXBwZXIsY3JvcCwnRlJPTlQgVEVTVCBVUFBFUicpO3RsPUIuaW50ZXJzZWN0KGxvd2VyLGNyb3AsJ0ZST05UIFRFU1QgTE9XRVInKQogICAgc2hpZnQ9Ym91bmRzWzFdWzBdLWJvdW5kc1swXVswXSs2NQogICAgdHU9dHUudHJhbnNsYXRlKChzaGlmdCwwLDApKTt0bD10bC50cmFuc2xhdGUoKHNoaWZ0LDAsMCkpCiAgICBhZGRlZD11cHBlci52b2x1bWUoKStsb3dlci52b2x1bWUoKS1zaGVsbC52b2x1bWUoKQogICAgcmVwb3J0PSgnUEFTUyB8IFI0IE9QVElPTiBCIHwgQ09NUEFDVCBSSU5HUyArIDYgUElOUyArIDIgU01BTEwgUklHSUQgU0hPVUxERVJTXG4nCiAgICAgICAgICAgICclc1xuJwogICAgICAgICAgICAnU3BsaXQgWiAlLjNmLiBSaW5nIGhlaWdodCAlLjFmIG1tLCB3YWxsICUuMWYgbW0sIGZpdCBnYXAgJS4yZiBtbSBwZXIgc2lkZS5cbicKICAgICAgICAgICAgJzYgc2hvcnQgdGFwZXJlZCBwaW5zOiAzIGZyb250LCAyIHNpZGVzLCAxIGJhY2suIERpYW1ldGVyICUuMWYsIGhlaWdodCAlLjFmIG1tLlxuJwogICAgICAgICAgICAnUGluIGhvbGVzIGluY2x1ZGUgc2hvcnQgQi10cmF2ZWwgc2xvdHM7IGZpcnN0IGVuZCBzZWF0IGxvY2F0ZXMsIHNlY29uZGFyeSBpcyByZWxpZXZlZCwgb3RoZXJzIGxvb3Nlci5cbicKICAgICAgICAgICAgJzIgaW50ZXJuYWwgZnJvbnQgaGVhZHMgb25seSA4IG1tIHdpZGU7IG5vIGVsYXN0aWMgYXJtcyBvciBsYXJnZSA4IG1tIHNsaWRlIHRyYWNrcy5cbicKICAgICAgICAgICAgJ0FTU0VNQkxZOiB1cHBlciBvZmZzZXQgK1kgJS4xZiBtbSwgbG93ZXIgdmVydGljYWxseSwgc2xpZGUgLVkgdG8gYWxpZ25lZCwgdGlnaHRlbiBSRUFSIE0zIHNjcmV3LlxuJwogICAgICAgICAgICAnT05MWSBPTkUgUkVBUiBzY3JldyArIGhleCBudXQuIEJvcmUgJS4yZjsgbnV0IHBvY2tldCAlLjJmIEFGIHggJS4yZiBtbS4gU2NyZXcgbGVuZ3RoIHRyaWFsICVkIG1tLlxuJwogICAgICAgICAgICAnRmluYWwgb3ZlcmxhcCAlLjZmIG1tMzsgZnJvbnQgY2FwdHVyZSBhdCAwLjggbW0gbGlmdCAlLjNmIG1tMy5cbicKICAgICAgICAgICAgJ0FkZGVkIG1hdGVyaWFsICUuMWYgbW0zLiBURVNUIGZyb250IHBhaXIgbW92ZWQgJS4xZiBtbSB0byArWC5cbicKICAgICAgICAgICAgJ051bWVyaWNhbCBpbnZlcnRlZCBzbGl2ZXJzIHJlbW92ZWQ6ICVkIChzdHJpY3QgbWljcm9zY29waWMgbGltaXRzOyBwb3NpdGl2ZSBib2RpZXMgcmV0YWluZWQpLlxuJwogICAgICAgICAgICAnQ2hlY2tlZCBzYW1wbGVkIGxvd2VyaW5nL3NsaWRpbmcgcG9zaXRpb25zLCBub3QgY29udGludW91cyBjb2xsaXNpb24gb3IgcGh5c2ljYWwgZml0LlxuJwogICAgICAgICAgICAnUmhpbm8gZXhlY3V0aW9uLCBwcmludCBmaXQsIHN0cmVuZ3RoIGFuZCBkdXJhYmlsaXR5IHJlbWFpbiB1bnZhbGlkYXRlZC5cbiVzJyklKAogICAgICAgICAgICAgICAgJ01PREUgMjogRlVMTCBVUFBFUiAvIExPV0VSICsgVEVTVCByZWFkeS4nIGlmIG1vZGU9PTIgZWxzZSAnTU9ERSAxOiBURVNUIG91dHB1dHMgb25seTsgTU9ERSAyIGVuYWJsZXMgRlVMTCBvdXRwdXRzLicsCiAgICAgICAgICAgICAgICB6LFBbJ3JpbmdfaCddLFBbJ3JpbmdfdCddLFBbJ2dhcCddLFBbJ3Bpbl9kJ10sUFsncGluX2gnXSxQWyd0cmF2ZWwnXSxQWydib3JlJ10sUFsnbnV0X2FmJ10sUFsnbnV0X2RlcHRoJ10scmVhclsnbGVuZ3RoJ10sb3ZlcmxhcCxyZXRlbnRpb24sYWRkZWQsc2hpZnQsQi5udW1lcmljX2ZyYWdtZW50cyxCLmlucHV0X2NsZWFudXBfbm90ZSkKICAgIHJldHVybiAoTm9uZSxOb25lLHR1LHRsLHJlcG9ydCkgaWYgbW9kZT09MSBlbHNlICh1cHBlcixsb3dlcix0dSx0bCxyZXBvcnQpCgoKaW1wb3J0IFJoaW5vCmltcG9ydCBSaGluby5HZW9tZXRyeSBhcyByZwppbXBvcnQgcmhpbm9zY3JpcHRzeW50YXggYXMgcnMKaW1wb3J0IHNjcmlwdGNvbnRleHQgYXMgc2MKaW1wb3J0IGhhc2hsaWIKaW1wb3J0IGpzb24KCmRlZiBzZWxlY3RlZF9tZXNoX2FycmF5cyh2YWx1ZSk6CiAgICB2YWx1ZT1nZXRhdHRyKHZhbHVlLCdWYWx1ZScsdmFsdWUpCiAgICBtPXZhbHVlIGlmIGlzaW5zdGFuY2UodmFsdWUscmcuTWVzaCkgZWxzZSBycy5jb2VyY2VtZXNoKHZhbHVlKQogICAgaWYgbSBpcyBOb25lOnJhaXNlIFZhbHVlRXJyb3IoJ1JpZ2h0LWNsaWNrIDAxIFBSRS1PUEVORUQgVE9SU08gPiBTZXQgb25lIE1lc2guIFNlbGVjdCB0aGUgY29tcGxldGUgdW5zcGxpdCBob2xsb3cgdG9yc28uJykKICAgIGlmIG0uRmFjZXMuQ291bnQ+MjUwMDAwOnJhaXNlIFZhbHVlRXJyb3IoJ0lucHV0IGV4Y2VlZHMgMjUwLDAwMCBmYWNlcy4gUmVkdWNlIGEgQ09QWSBiZWZvcmUgdXNpbmcgdGhpcyBkZWZpbml0aW9uLicpCiAgICAjIFJlYWQgdGhlIFJoaW5vIHJlZmVyZW5jZSBvbmx5LiBObyBzb3VyY2UgbWVzaCB0cmFuc2Zvcm1hdGlvbnMgb3IgZWRpdHMuCiAgICB2ZXJ0cz1ucC5hc2FycmF5KFsoZmxvYXQocC5YKSxmbG9hdChwLlkpLGZsb2F0KHAuWikpIGZvciBwIGluIG0uVmVydGljZXNdLGR0eXBlPW5wLmZsb2F0NjQpCiAgICBmYWNlcz1bXQogICAgZm9yIGYgaW4gbS5GYWNlczoKICAgICAgICBmYWNlcy5hcHBlbmQoKGYuQSxmLkIsZi5DKSkKICAgICAgICBpZiBmLklzUXVhZDpmYWNlcy5hcHBlbmQoKGYuQSxmLkMsZi5EKSkKICAgIHJldHVybiB2ZXJ0cyxucC5hc2FycmF5KGZhY2VzLGR0eXBlPW5wLnVpbnQ2NCkKCmRlZiByaGlub19vdXRwdXQob2JqLGxhYmVsKToKICAgIGlmIG9iaiBpcyBOb25lOnJldHVybiBOb25lCiAgICBtZXNoPW9iai50b19tZXNoNjQoKTt2PW5wLmFzYXJyYXkobWVzaC52ZXJ0X3Byb3BlcnRpZXMpWzosOjNdO2Y9bnAuYXNhcnJheShtZXNoLnRyaV92ZXJ0cykKICAgIG09cmcuTWVzaCgpCiAgICBtLlZlcnRpY2VzLlVzZURvdWJsZVByZWNpc2lvblZlcnRpY2VzPVRydWUKICAgIGZvciBwIGluIHY6bS5WZXJ0aWNlcy5BZGQocmcuUG9pbnQzZChmbG9hdChwWzBdKSxmbG9hdChwWzFdKSxmbG9hdChwWzJdKSkpCiAgICBmb3IgdHJpIGluIGY6bS5GYWNlcy5BZGRGYWNlKGludCh0cmlbMF0pLGludCh0cmlbMV0pLGludCh0cmlbMl0pKQogICAgbS5Ob3JtYWxzLkNvbXB1dGVOb3JtYWxzKCk7bS5Db21wYWN0KCkKICAgIGlmIG5vdCBtLklzVmFsaWQgb3Igbm90IG0uSXNDbG9zZWQgb3Igbm90IG0uSXNPcmllbnRlZDoKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKGxhYmVsKycgZGlkIG5vdCBzdXJ2aXZlIFJoaW5vIG1lc2ggY29udmVyc2lvbjsgb3V0cHV0IGJsb2NrZWQuJykKICAgIHJldHVybiBtCgpVcHBlclRvcnNvPUxvd2VyVG9yc289VGVzdFVwcGVyPVRlc3RMb3dlcj1Ob25lClJlcG9ydD0nUjQgT1BUSU9OIEIgfCBTZXQgb25lIGNvbXBsZXRlIHByZS1vcGVuZWQgdG9yc28uIFJVTj0wLCBNT0RFPTIgZGVmYXVsdDogRlVMTCBib2R5ICsgVEVTVC4nCnRyeToKICAgIGRlZiBudW0odixkZWZhdWx0KTpyZXR1cm4gZGVmYXVsdCBpZiB2IGlzIE5vbmUgZWxzZSBmbG9hdCh2KQogICAgaWYgaW50KG51bShSdW4sMCkpPT0xOgogICAgICAgIGRvYz1SaGluby5SaGlub0RvYy5BY3RpdmVEb2MKICAgICAgICBpZiBkb2MgaXMgbm90IE5vbmUgYW5kIGRvYy5Nb2RlbFVuaXRTeXN0ZW0hPVJoaW5vLlVuaXRTeXN0ZW0uTWlsbGltZXRlcnM6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoJ1JoaW5vIG1vZGVsIHVuaXRzIG11c3QgYmUgbWlsbGltZXRyZXMuJykKICAgICAgICBtb2RlPWludChudW0oTW9kZSwyKSkKICAgICAgICBpZiBtb2RlIG5vdCBpbiAoMSwyKTpyYWlzZSBWYWx1ZUVycm9yKCdNT0RFIG11c3QgYmUgMSAobG9jYWwgdGVzdCkgb3IgMiAoZnVsbCB0b3JzbykuJykKICAgICAgICBQPWRpY3QocmF0aW89bnVtKFNwbGl0UmF0aW8sLjQ2KSxnYXA9bnVtKEZpdEdhcCwuMzUpLHRyYXZlbD1udW0oU2xpZGVUcmF2ZWwsMS41KSwKICAgICAgICAgICAgICAgcmluZ19oPW51bShSaW5nSGVpZ2h0LDQuNSkscmluZ190PW51bShSaW5nVGhpY2tuZXNzLDEuOCksCiAgICAgICAgICAgICAgIHBpbl9kPW51bShQaW5EaWFtZXRlciw0LikscGluX2g9bnVtKFBpbkhlaWdodCwzLiksCiAgICAgICAgICAgICAgIGJvcmU9bnVtKFNjcmV3Qm9yZSwzLjQpLG51dF9hZj1udW0oTnV0QWNyb3NzRmxhdHMsNS45KSwKICAgICAgICAgICAgICAgbnV0X2RlcHRoPW51bShOdXREZXB0aCwyLjgpLGFuZ2xlPW51bShDb25uZWN0b3JSb3RhdGlvbiwwKSkKICAgICAgICB2ZXJ0cyxmYWNlcz1zZWxlY3RlZF9tZXNoX2FycmF5cyhUb3Jzb0luKQogICAgICAgIHNpZ25hdHVyZT1oYXNobGliLnNoYTI1Nih2ZXJ0cy50b2J5dGVzKCkrZmFjZXMudG9ieXRlcygpK2pzb24uZHVtcHMoW21vZGUsUF0sc29ydF9rZXlzPVRydWUpLmVuY29kZSgpKS5oZXhkaWdlc3QoKQogICAgICAgIGNhY2hlX2tleT0nVHJhY2hQYWxfUjRfQ29tcGFjdF9CXycrc3RyKGdoZW52LkNvbXBvbmVudC5JbnN0YW5jZUd1aWQpCiAgICAgICAgY2FjaGVkPXNjLnN0aWNreS5nZXQoY2FjaGVfa2V5KQogICAgICAgIGlmIGNhY2hlZCBpcyBub3QgTm9uZSBhbmQgY2FjaGVkWzBdPT1zaWduYXR1cmU6CiAgICAgICAgICAgIFVwcGVyVG9yc28sTG93ZXJUb3JzbyxUZXN0VXBwZXIsVGVzdExvd2VyLFJlcG9ydD1jYWNoZWRbMV0KICAgICAgICAgICAgUmVwb3J0Kz0nXG5DYWNoZWQgdW5jaGFuZ2VkIHJlc3VsdDsgZ2VvbWV0cnkgd2FzIG5vdCByZWJ1aWx0LicKICAgICAgICBlbHNlOgogICAgICAgICAgICBCPVNlYW1CYWNrZW5kKDQ1KQogICAgICAgICAgICBzaGVsbD1CLmlucHV0KHZlcnRzLGZhY2VzKQogICAgICAgICAgICB1LGwsdHUsdGwscmVwb3J0PWJ1aWxkX2NvbXBhY3RfYihCLHNoZWxsLFAsbW9kZSkKICAgICAgICAgICAgcmVzdWx0PShyaGlub19vdXRwdXQodSwnVVBQRVInKSxyaGlub19vdXRwdXQobCwnTE9XRVInKSwKICAgICAgICAgICAgICAgICAgICByaGlub19vdXRwdXQodHUsJ1RFU1QgVVBQRVInKSxyaGlub19vdXRwdXQodGwsJ1RFU1QgTE9XRVInKSxyZXBvcnQpCiAgICAgICAgICAgIHNjLnN0aWNreVtjYWNoZV9rZXldPShzaWduYXR1cmUscmVzdWx0KQogICAgICAgICAgICBVcHBlclRvcnNvLExvd2VyVG9yc28sVGVzdFVwcGVyLFRlc3RMb3dlcixSZXBvcnQ9cmVzdWx0CiAgICAgICAgcHJpbnQoUmVwb3J0KQpleGNlcHQgRXhjZXB0aW9uIGFzIGVycm9yOgogICAgVXBwZXJUb3Jzbz1Mb3dlclRvcnNvPVRlc3RVcHBlcj1UZXN0TG93ZXI9Tm9uZQogICAgUmVwb3J0PSdTVE9QIC0gJyt0eXBlKGVycm9yKS5fX25hbWVfXysnOiAnK3N0cihlcnJvcikKICAgIHByaW50KFJlcG9ydCkKICAgIGltcG9ydCBHcmFzc2hvcHBlciBhcyBnaAogICAgZ2hlbnYuQ29tcG9uZW50LkFkZFJ1bnRpbWVNZXNzYWdlKGdoLktlcm5lbC5HSF9SdW50aW1lTWVzc2FnZUxldmVsLkVycm9yLFJlcG9ydCkK</item>
+                        <item name="Title" type_name="gh_string" type_code="10">TrachPal R4 | Option B Compact Rings + Pins</item>
+                      </items>
+                      <chunks count="1">
+                        <chunk name="LanguageSpec">
+                          <items count="2">
+                            <item name="Taxon" type_name="gh_string" type_code="10">*.*.python</item>
+                            <item name="Version" type_name="gh_string" type_code="10">3.-1</item>
+                          </items>
+                        </chunk>
+                      </chunks>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="16">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">1e936df3-0eea-4246-8549-514cb8862b7a</item>
+                <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="8">
+                    <item name="Description" type_name="gh_string" type_code="10">Contains a collection of polygon meshes</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">50060337-4721-4743-aef1-7d857d7e016f</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">TEST UPPER | shifted to right</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                    <item name="Source" type_name="gh_guid" type_code="9" index="0">e2d50c4f-aa46-4526-8abe-b89c69c3ea5a</item>
+                  </items>
+                  <chunks count="1">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>1140</X>
+                          <Y>640</Y>
+                          <W>330</W>
+                          <H>28</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>1305.0</X>
+                          <Y>654.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="17">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">1e936df3-0eea-4246-8549-514cb8862b7a</item>
+                <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="8">
+                    <item name="Description" type_name="gh_string" type_code="10">Contains a collection of polygon meshes</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">042f9576-5827-45ab-958a-c81afc43849c</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">TEST LOWER | shifted to right</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                    <item name="Source" type_name="gh_guid" type_code="9" index="0">6d6801d4-2ea2-4832-bcd0-a6226a6a553a</item>
+                  </items>
+                  <chunks count="1">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>1140</X>
+                          <Y>705</Y>
+                          <W>330</W>
+                          <H>28</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>1305.0</X>
+                          <Y>719.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="18">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">1e936df3-0eea-4246-8549-514cb8862b7a</item>
+                <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="8">
+                    <item name="Description" type_name="gh_string" type_code="10">Contains a collection of polygon meshes</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">0b4e20f7-cb5b-4f2c-8571-9286615c41bb</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">FULL UPPER | MODE 2 (default)</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                    <item name="Source" type_name="gh_guid" type_code="9" index="0">f55a1db5-92e2-42a1-a81e-49cd0e3118f9</item>
+                  </items>
+                  <chunks count="1">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>1140</X>
+                          <Y>770</Y>
+                          <W>330</W>
+                          <H>28</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>1305.0</X>
+                          <Y>784.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="19">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">1e936df3-0eea-4246-8549-514cb8862b7a</item>
+                <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="8">
+                    <item name="Description" type_name="gh_string" type_code="10">Contains a collection of polygon meshes</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">a737d8ec-b78b-43d7-8ef1-42416eb64dee</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Mesh</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">FULL LOWER | MODE 2 (default)</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">false</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                    <item name="Source" type_name="gh_guid" type_code="9" index="0">7f8fb557-4f42-4f7c-bd68-2205528fe89f</item>
+                  </items>
+                  <chunks count="1">
+                    <chunk name="Attributes">
+                      <items count="2">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>1140</X>
+                          <Y>835</Y>
+                          <W>330</W>
+                          <H>28</H>
+                        </item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>1305.0</X>
+                          <Y>849.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="20">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">59e0b89a-e487-49f8-bab8-b5bab16be14c</item>
+                <item name="Name" type_name="gh_string" type_code="10">Panel</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="10">
+                    <item name="Description" type_name="gh_string" type_code="10">A panel for custom notes and text values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">9d58f983-4b70-4cb4-bcaa-34299f1d9a4d</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Panel</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">REPORT | 先读这里</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="ScrollRatio" type_name="gh_double" type_code="6">0</item>
+                    <item name="UserText" type_name="gh_string" type_code="10" />
+                    <item name="Hidden" type_name="gh_bool" type_code="1">true</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">1</item>
+                    <item name="Source" type_name="gh_guid" type_code="9" index="0">d857ab8d-f5e6-4025-8dd5-c333ac04b34b</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="5">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>1130</X>
+                          <Y>940</Y>
+                          <W>670</W>
+                          <H>300</H>
+                        </item>
+                        <item name="MarginLeft" type_name="gh_int32" type_code="3">0</item>
+                        <item name="MarginRight" type_name="gh_int32" type_code="3">0</item>
+                        <item name="MarginTop" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>1465.0</X>
+                          <Y>1090.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="PanelProperties">
+                      <items count="7">
+                        <item name="Colour" type_name="gh_drawing_color" type_code="36">
+                          <ARGB>255;255;250;90</ARGB>
+                        </item>
+                        <item name="DrawIndices" type_name="gh_bool" type_code="1">true</item>
+                        <item name="DrawPaths" type_name="gh_bool" type_code="1">true</item>
+                        <item name="Multiline" type_name="gh_bool" type_code="1">false</item>
+                        <item name="SpecialCodes" type_name="gh_bool" type_code="1">false</item>
+                        <item name="Stream" type_name="gh_bool" type_code="1">false</item>
+                        <item name="Wrap" type_name="gh_bool" type_code="1">true</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+            <chunk name="Object" index="21">
+              <items count="2">
+                <item name="GUID" type_name="gh_guid" type_code="9">59e0b89a-e487-49f8-bab8-b5bab16be14c</item>
+                <item name="Name" type_name="gh_string" type_code="10">Panel</item>
+              </items>
+              <chunks count="1">
+                <chunk name="Container">
+                  <items count="9">
+                    <item name="Description" type_name="gh_string" type_code="10">A panel for custom notes and text values</item>
+                    <item name="InstanceGuid" type_name="gh_guid" type_code="9">fa8281b4-53c5-4ba9-88ea-f00bddf364ef</item>
+                    <item name="Name" type_name="gh_string" type_code="10">Panel</item>
+                    <item name="NickName" type_name="gh_string" type_code="10">FIT &amp; ASSEMBLY | 使用</item>
+                    <item name="Optional" type_name="gh_bool" type_code="1">false</item>
+                    <item name="ScrollRatio" type_name="gh_double" type_code="6">0</item>
+                    <item name="UserText" type_name="gh_string" type_code="10">本版 B 装配要点
+前侧两个小止退肩承担防抬起，背部螺丝锁住滑退方向。
+定位销负责对齐，不能代替前侧机械止退。
+环形搭接边与壳体接缝承托；定位销和槽底留有余量。
+
+动作：向后偏移 1.5 mm → 垂直落座 → 向前滑入 → 锁背部。
+定位孔因此设计为短导向槽，不是六个紧配直圆孔。
+主定位槽在终点落座，第二点释放横向，其他点略松。
+
+FULL 输出在原坐标。TEST 同步向右移动，保持上下配对。
+只 Bake FULL UPPER / LOWER 打印整身，不要混入 TEST。
+隐藏 Rhino 原始 torso，可更清楚地看接缝与接口。
+MODE = 1 故意只输出 TEST；完整输出请保持 MODE = 2。
+调参数前先 RUN = 0，完成后 RUN = 1。
+
+先用相同材料与方向打印 TEST，确认能滑入、滑退。
+完整装配仍需核对后侧螺母仓及其他定位点。
+几何运算检查闭合、连接性与选定装配位置的实体干涉。
+45 秒预算只在运算之间检查，不能中断单次底层调用。
+
+R4 为结构原型；尚未验证 Rhino 内运行、实物强度和耐久。</item>
+                    <item name="Hidden" type_name="gh_bool" type_code="1">true</item>
+                    <item name="SourceCount" type_name="gh_int32" type_code="3">0</item>
+                  </items>
+                  <chunks count="2">
+                    <chunk name="Attributes">
+                      <items count="5">
+                        <item name="Bounds" type_name="gh_drawing_rectanglef" type_code="35">
+                          <X>40</X>
+                          <Y>1290</Y>
+                          <W>760</W>
+                          <H>450</H>
+                        </item>
+                        <item name="MarginLeft" type_name="gh_int32" type_code="3">0</item>
+                        <item name="MarginRight" type_name="gh_int32" type_code="3">0</item>
+                        <item name="MarginTop" type_name="gh_int32" type_code="3">0</item>
+                        <item name="Pivot" type_name="gh_drawing_pointf" type_code="31">
+                          <X>420.0</X>
+                          <Y>1515.0</Y>
+                        </item>
+                      </items>
+                    </chunk>
+                    <chunk name="PanelProperties">
+                      <items count="7">
+                        <item name="Colour" type_name="gh_drawing_color" type_code="36">
+                          <ARGB>255;255;250;90</ARGB>
+                        </item>
+                        <item name="DrawIndices" type_name="gh_bool" type_code="1">true</item>
+                        <item name="DrawPaths" type_name="gh_bool" type_code="1">true</item>
+                        <item name="Multiline" type_name="gh_bool" type_code="1">false</item>
+                        <item name="SpecialCodes" type_name="gh_bool" type_code="1">false</item>
+                        <item name="Stream" type_name="gh_bool" type_code="1">false</item>
+                        <item name="Wrap" type_name="gh_bool" type_code="1">true</item>
+                      </items>
+                    </chunk>
+                  </chunks>
+                </chunk>
+              </chunks>
+            </chunk>
+          </chunks>
+        </chunk>
+      </chunks>
+    </chunk>
+  </chunks>
+</Archive>

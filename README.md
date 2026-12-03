@@ -1,21 +1,22 @@
 # TrachPal
 
-**A modular, parametric pediatric tracheostomy and feeding-tube caregiver training kit**
+**A customizable, parametric pediatric tracheostomy and feeding-tube caregiver training kit**  
+*Prototype development · Digital fabrication · Work in progress*
 
 ## Overview
 
 TrachPal explores how low-cost, reproducible physical models can help caregivers practice pediatric tracheostomy care. The project builds on earlier work with the Cornell Tech MakerLAB and clinicians at Weill Cornell Medicine / NewYork-Presbyterian. The intended experience combines an introduction from clinical staff with opportunities for repeated practice at the bedside and, eventually, at home after discharge.
 
-The current prototype combines a 3D-printed torso or small torso test section with removable panels and cast-silicone inserts. We use **Rhino + Grasshopper** to develop adjustable geometry, and **FDM and resin 3D printing** to prototype parts and silicone molds.
+The current product direction combines a customized 3D-printed torso with cast-silicone inserts seated directly in its openings. Small removable-panel prototypes are retained as demonstration and selection samples, rather than the intended final product. We use **Rhino + Grasshopper** to develop adjustable geometry, and **FDM and resin 3D printing** to prototype parts and silicone molds.
 
 **This repository documents design experiments and fabrication files. TrachPal is a research prototype, not a clinically validated medical device or a substitute for professional training.** Clinical collaborators must review anatomical locations, tube compatibility, training tasks, and any proposed caregiver-facing use.
 
 ## Design goals
 
 - **Repeatable practice:** provide a tactile training surface that supports repeated tube-handling exercises.
-- **Modularity:** replace tracheostomy and, where appropriate, gastrostomy (G-tube) training modules without reprinting an entire torso.
+- **Customization:** select the appropriate tracheostomy and/or gastrostomy (G-tube) configuration and fabricate a matching torso and silicone inserts.
 - **Reliable fabrication:** reduce silicone leaks, incomplete fills, broken mold connectors, and difficult demolding.
-- **Robust assembly:** secure panels against movement during insertion and removal of practice tubing, while keeping the panel flush with the torso.
+- **Robust assembly:** retain silicone inserts directly in the torso openings and provide a stable, compact torso assembly.
 - **Traceability:** engrave relevant dimensions and fabrication dates on molds/models and track digital changes in GitHub.
 - **Parametric customization:** eventually generate supported configurations from clinically confirmed locations, device specifications, and fabrication parameters.
 
@@ -89,19 +90,13 @@ The versions below describe **physical design iterations**, not software release
 ![V4: full torso printed in two sections with trach and G-tube panels](<assets/v1_torso(replaceble panel).jpg>)
 *V4: first full-torso print, split into two sections, with a neck (trach) panel and a G-tube panel.*
 
-### V5 — Connection-method comparison + GitHub workflow (current)
+### V5 — Customized full torso and improved silicone casting (current)
 
-**Current focus:** Use the successful *small torso section + panel* test scale to compare three panel connections before reprinting a complete torso. V1–V3 below are the names of the **connection test variants** (matching the CAD files), not the physical prototype generations above.
+#### Early V5 — Panel connection studies
 
-| Test | Connection concept | Main evaluation questions |
-| --- | --- | --- |
-| **V1 — Magnetic + alignment pins** | Four magnet pockets, two locating pins, seating ledge (a variant stacks more magnets on the torso side) | Does the panel stay flush and resist tube insertion/removal? Early test: magnet pull was too weak. |
-| **V2 — Battery-cover snap fit** | Two fixed hooks on one side and a flexible release arm on the other (straight cantilever and inverted-U clip variants) | Can it be assembled and released reliably without broken clips? |
-| **V3 — Slide lock + magnets** | Four mushroom-head pins on the panel enter keyhole slots in the torso, then slide 2.4 mm to lock; magnets assist | Does it lock firmly, release by sliding back, and avoid visible gaps or thin-wall failures? |
+Small torso sections and removable panels were used to compare magnetic retention, battery-cover snap fits, and slide locks with magnets. These experiments informed alignment, seating depth and resistance to dislodgement, but are no longer the intended final product architecture.
 
-**Shared requirements:** The panel perimeter and torso opening must match; the panel must not sink or leave a pronounced upper gap; alignment and depth stops must be independent of the retaining mechanism.
-
-**Design question — who needs to remove the panel?** Clinicians/trainers may swap panels often and need a quick, repeatable release. Caregivers usually do not swap and benefit more from a stable, hard-to-dislodge fit. These may end up as two configurations rather than one mechanism (see [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md), section 1.1). This is a hypothesis to confirm with clinical collaborators.
+[Panel connection experiments and historical CAD](docs/PANEL_CONNECTION_TESTS.md)
 
 ![Panel connection tests: V1 magnetic, V2 snap fit, V3 slide lock|700](assets/diagrams/connection_concepts.svg)
 
@@ -117,18 +112,43 @@ The versions below describe **physical design iterations**, not software release
 
 *V3 (slide lock): torso test section with screw.*
 
-**Known modeling blockers:** The V3 keyhole-slot cuts have repeatedly produced non-manifold mesh errors, and the V3 frame (48 × 48) does not yet match the V1-reinforced/V2 frame (48 × 78). The earlier V1 locating-pin patch error (`patch boundary too close to the feature`) should be re-checked in Rhino against the latest definition. No test part is **print-ready** until closed meshes, alignment, assembly clearance, and flush seating are verified in Rhino.
+#### Full torso assembly — November 17–18
+
+The full torso prototype uses an already-opened hollow torso, compact mating rings, six locating pins, rigid front stops and one rear screw/nut. The R6 revision includes coplanar upper-half print footprints and a second inner receiving rim.
+
+[Full torso assembly: latest CAD, decisions and validation](docs/torso-assembly/README.md)
+
+#### Product direction — November 24, Freda's Visit
+
+Following [Freda's visit on November 24](https://drive.google.com/drive/folders/1ALIB0cXzcmaz_qWTBq2KKIiyFqhWOT_Y), the team decided not to develop small removable panels as the final product. Small samples remain useful for demonstrating options and helping prospective users or purchasers choose configurations. The intended final kit uses silicone inserts fitted directly into the corresponding openings of the customized torso, without an intermediate removable panel.
+
+#### Mold and funnel iterations — December 2
+
+The standalone Grasshopper definition isolates silicone insert and mold fabrication from the historical panel experiments. A fourth tracheostomy tube preset (6.0) was added alongside 4.0, 4.5 and 5.0. The earlier twist-lock funnel was fragile; a raised socket experiment was abandoned after vent interference. The subsequent iterations change both the mold and the pouring assembly, so they are numbered as V5 product subversions rather than separate funnel releases.
+
+| Product version | Main changes | Bambu Studio estimate |
+| --- | --- | --- |
+| **V5.0** | External removable bridge replaces fragile twist-lock; separate funnel, core and two mold halves. | 42m 11s; 15.69 g |
+| **V5.1** | Add bridge locating stops and a shallow anti-spill ring with matching funnel recess; shorten bridge legs and stops to accommodate external clamps. | 50m 35s; 15.91 g including 0.09 g support |
+| **V5.2** | Move four locating stops to the mold roof, keeping outer print faces flush; retain short bridge legs, anti-spill interface and clamp access. | 42m 49s; 15.66 g |
+
+The estimates are from the three user-provided Bambu Studio previews, not measured print results. The association of V5.1 with the intermediate locating-stop/short-leg CAD revisions and V5.2 with the roof-stop revision follows the design sequence; the exact exported STL provenance has not been independently confirmed.
+
+- [Latest V5.2 mold and pouring assembly GHX](grasshopper/TrachPal_Insert_Only_Funnel_V3_3_Flat_Print_Faces_1202.ghx)
+- [V5 mold development: CAD aliases, debugging, slicing and validation](docs/INSERT_AND_FUNNEL_PROGRESS.md)
+
+The bridge prototype was physically printed and its lack of longitudinal positioning was reported. The latest designs have slicing-preview evidence, but complete Rhino checks across presets, fit, leakage and repeat-use casting remain to be verified.
 
 ## Detailed notes
 
 - Resin mold notes ([English](docs/RESIN_MOLD_NOTES_EN.md) · [中文](docs/RESIN_MOLD_NOTES.md)) — V4 resin printing, post-processing, coating, and casting observations.
-- Panel connection tests ([English](docs/PANEL_CONNECTION_TESTS_EN.md) · [中文](docs/PANEL_CONNECTION_TESTS.md)) — V1 magnetic vs. V2 battery-cover snap vs. V3 slide-lock comparison plan.
+- Panel connection tests ([English](docs/PANEL_CONNECTION_TESTS_EN.md) · [中文](docs/PANEL_CONNECTION_TESTS.md)) — V1 magnetic vs. V2 battery-cover snap vs. V3 slide-lock comparison.
 
 ## Current CAD and fabrication workflow
 
 1. Start with an appropriate torso reference and define the tracheostomy and/or G-tube training regions.
-2. Generate a cropped test section or full torso, panel openings, matching panels, and insert/mold geometry in **Rhino + Grasshopper**.
-3. Add the selected connection mechanism, mold alignment, pouring features, and engraved fabrication identifiers.
+2. Generate the customized full torso with direct insert openings and matching insert/mold geometry in **Rhino + Grasshopper**; use cropped samples only for demonstration or testing.
+3. Add torso assembly features, mold alignment, bridge-supported pouring hardware, and engraved fabrication identifiers.
 4. Check dimensional fit, minimum wall thickness, mesh closure, part interference, and print orientation.
 5. Export STL files and prepare them in **Bambu Studio** (FDM) or **Formlabs PreForm** (resin), as appropriate.
 6. Print, post-process, cast silicone with a suitable release process, then document assembly and repeat-use testing.
@@ -138,27 +158,16 @@ STL does not encode units: **all model dimensions should be checked in millimete
 
 ## Repository contents
 
-Initial files being organized for version control:
+| Resource | Purpose |
+| --- | --- |
+| [grasshopper/](grasshopper/) | Parametric CAD definitions, including historical experiments and current V5 mold revisions |
+| [models/](models/) | Torso and placement reference geometry |
+| [V5 mold progress](docs/INSERT_AND_FUNNEL_PROGRESS.md) | Product subversions, original CAD filenames and fabrication checks |
+| [Torso assembly](docs/torso-assembly/README.md) | R1–R6 engineering revisions and assembly records |
+| [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) | Historical sample and mechanism studies |
+| [GHX organization](docs/TrachPal_GHX_整理说明.md) | Historical Grasshopper component organization |
 
-```text
-TrachPal/
-├── README.md
-├── grasshopper/
-│   ├── TrachPal_Full.ghx
-│   └── TrachPal_V1_Magnetic.ghx
-├── models/
-│   ├── torso_basic.stl
-│   ├── trach_center.3dm
-│   └── gtube_center.3dm
-├── docs/
-│   ├── TrachPal_GHX_整理说明.md
-│   ├── TrachPal_CLEANUP_AUDIT.json
-│   ├── DEBUG_LOG.md                 # planned
-│   └── CHANGELOG.md                 # planned
-└── tests/                            # planned: print/fit logs
-```
-
-The tree describes the **intended layout**; some files may still be in the repository root until reorganized. The `TrachPal_Full.ghx` definition retains more of the torso, mold, and insert workflow; the `TrachPal_V1_Magnetic.ghx` definition isolates the V1 magnetic-panel test. Both are works in progress. `.ghx` is Grasshopper's XML format and is convenient for reviewing code and component changes; `.gh` is its binary alternative.
+Original GHX filenames retain their engineering revision identifiers for traceability; V5.0–V5.2 are the product-facing mold iteration labels.
 
 ## Configurator web prototype
 
@@ -170,15 +179,14 @@ A frontend-only kit configurator (see [web/](web/)) walks through five stages: P
 
 ## Development priorities
 
-- [ ] Resolve the V3 keyhole-slot mesh errors and re-check the V1 locating-pin patch in Rhino.
-- [ ] Verify a closed, printable torso test section and matching flush panel, with no vertical sinking.
-- [ ] Print and evaluate the V1 magnetic, V2 snap-fit, and V3 slide-lock variants under the same test conditions.
-- [ ] Measure assembly force, resistance to dislodging, repeated-use wear, visible gaps, and part failures.
-- [ ] Strengthen the funnel twist-lock and confirm that it can stay attached during silicone pouring.
-- [ ] Improve resin mold demolding and document a repeatable release/coating/clamping process.
-- [ ] Revisit the full-torso split and joining mechanism after the panel connection is selected.
-- [ ] Define a consistent system for engraved part dates, dimensions, and revision IDs.
-- [ ] Explore a clinician-reviewed configuration workflow for supported tracheostomy and G-tube setups.
+- [ ] Verify direct silicone insert fit and retention in the customized torso openings.
+- [ ] Verify the R6 torso assembly, including flush mating surfaces and rear fastening.
+- [ ] Validate V5.2 mold, bridge and funnel geometry across supported tube presets.
+- [ ] Test bridge positioning, clamp access, vent clearance, injection leakage and demolding.
+- [ ] Document repeatable fabrication settings and actual print/casting results.
+- [ ] Confirm tube specifications, anatomical placement and configuration with clinical collaborators.
+- [ ] Retain small panel samples for demonstration and selection, not as a requirement for the final product.
+- [ ] Explore a clinician-reviewed configuration workflow.
 
 ## Longer-term direction
 

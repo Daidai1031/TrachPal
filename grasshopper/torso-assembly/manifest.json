@@ -1,0 +1,117 @@
+{
+  "session_dates_local": "2026-11-17 to 2026-11-18",
+  "timezone": "America/New_York",
+  "latest": "TrachPal_Torso_OptionB_DoubleRim_FlatBase_R6.ghx",
+  "files": [
+    {
+      "path": "grasshopper/torso-assembly/archive/TrachPal_Torso_BackScrew_SlideLock_R3.ghx",
+      "filename": "TrachPal_Torso_BackScrew_SlideLock_R3.ghx",
+      "size_bytes": 122925,
+      "sha256": "307bbde563ba055dc6415cbae50a1ef11ccedffa220c05a1c4acce0dbe42aeb8",
+      "git_blob_sha1": "d5f53db285c31fc31f7459a7a3d87b8d8ce61e88",
+      "embedded_python_scripts": 1,
+      "xml_guid_reference_check": "passed",
+      "python_syntax_check": "passed",
+      "status": "historical archive; see VERSION_HISTORY.md"
+    },
+    {
+      "path": "grasshopper/torso-assembly/archive/TrachPal_Torso_CompactRing_Pins_OptionB_R4.ghx",
+      "filename": "TrachPal_Torso_CompactRing_Pins_OptionB_R4.ghx",
+      "size_bytes": 151241,
+      "sha256": "9ddbaadef3cd53752d9c5f68220a43e0428d178ea888c8578d37f4956ff74820",
+      "git_blob_sha1": "b5a12d34df8ab6ceadc74fed658ed6b120c0dc74",
+      "embedded_python_scripts": 1,
+      "xml_guid_reference_check": "passed",
+      "python_syntax_check": "passed",
+      "status": "historical archive; see VERSION_HISTORY.md"
+    },
+    {
+      "path": "grasshopper/torso-assembly/archive/TrachPal_Torso_DirectInserts_SnapAssembly_R1_FIX1.ghx",
+      "filename": "TrachPal_Torso_DirectInserts_SnapAssembly_R1_FIX1.ghx",
+      "size_bytes": 139202,
+      "sha256": "3f1181dcb45058860e032d9f2d86b609552cbecd4fc7be6e75173d674127bc85",
+      "git_blob_sha1": "eae3bc045d38cce9e2165e7a073b8c0e3fe4a88e",
+      "embedded_python_scripts": 1,
+      "xml_guid_reference_check": "passed",
+      "python_syntax_check": "passed",
+      "status": "historical archive; see VERSION_HISTORY.md"
+    },
+    {
+      "path": "grasshopper/torso-assembly/archive/TrachPal_Torso_DirectInserts_SnapAssembly_R1_FIX2.ghx",
+      "filename": "TrachPal_Torso_DirectInserts_SnapAssembly_R1_FIX2.ghx",
+      "size_bytes": 143783,
+      "sha256": "c4c53527c48784044c716c5481380a97aeafc80aa7f620ff245f1609ace40827",
+      "git_blob_sha1": "06252a6d2fe728eef02f0a36a021dd761913227c",
+      "embedded_python_scripts": 1,
+      "xml_guid_reference_check": "passed",
+      "python_syntax_check": "passed",
+      "status": "historical archive; see VERSION_HISTORY.md"
+    },
+    {
+      "path": "grasshopper/torso-assembly/archive/TrachPal_Torso_DirectInserts_SnapAssembly_R1_FIX3.ghx",
+      "filename": "TrachPal_Torso_DirectInserts_SnapAssembly_R1_FIX3.ghx",
+      "size_bytes": 145234,
+      "sha256": "0db51fa1eee7c046fca5337c2eb8ce394d7e9bb4089b245f7ebe5e65f81a76c4",
+      "git_blob_sha1": "46fdf9c67eacedb15c9cc4920f57eedad870bc7b",
+      "embedded_python_scripts": 1,
+      "xml_guid_reference_check": "passed",
+      "python_syntax_check": "passed",
+      "status": "historical archive; see VERSION_HISTORY.md"
+    },
+    {
+      "path": "grasshopper/torso-assembly/archive/TrachPal_Torso_DirectInserts_SnapAssembly_R1_WIP.ghx",
+      "filename": "TrachPal_Torso_DirectInserts_SnapAssembly_R1_WIP.ghx",
+      "size_bytes": 137227,
+      "sha256": "f936aa959e1875f92187bc3037eec268201b9ce8751ab75bd3b33322fa026ae9",
+      "git_blob_sha1": "9092b78dd98d2869498b4e6c5bb118dac7367d34",
+      "embedded_python_scripts": 1,
+      "xml_guid_reference_check": "passed",
+      "python_syntax_check": "passed",
+      "status": "historical archive; see VERSION_HISTORY.md"
+    },
+    {
+      "path": "grasshopper/torso-assembly/TrachPal_Torso_OptionB_DoubleRim_FlatBase_R6.ghx",
+      "filename": "TrachPal_Torso_OptionB_DoubleRim_FlatBase_R6.ghx",
+      "size_bytes": 163430,
+      "sha256": "8049b40becb15e340846222bb58f7d501b5920689800fd06d0f5aac384d51851",
+      "git_blob_sha1": "1e937a3217a6496714b5342af1d5daf6cf08e698",
+      "embedded_python_scripts": 1,
+      "xml_guid_reference_check": "passed",
+      "python_syntax_check": "passed",
+      "status": "latest prototype; physical fit unverified"
+    },
+    {
+      "path": "grasshopper/torso-assembly/archive/TrachPal_Torso_OptionB_FlatBase_R5.ghx",
+      "filename": "TrachPal_Torso_OptionB_FlatBase_R5.ghx",
+      "size_bytes": 154977,
+      "sha256": "6aa2783daa8db2746e5b2add9a667f1885ad28a998f2cba6a1a261dafdf5b7ad",
+      "git_blob_sha1": "9cea91c56d5000f8ca987bd946d724c2cc153e0f",
+      "embedded_python_scripts": 1,
+      "xml_guid_reference_check": "passed",
+      "python_syntax_check": "passed",
+      "status": "historical archive; see VERSION_HISTORY.md"
+    },
+    {
+      "path": "grasshopper/torso-assembly/archive/TrachPal_Torso_SeamOnly_R2.ghx",
+      "filename": "TrachPal_Torso_SeamOnly_R2.ghx",
+      "size_bytes": 119865,
+      "sha256": "dd0046e1453a7b2b6f05df7adeb044e6fa73b21374b76197735229af08515cea",
+      "git_blob_sha1": "4d41cc6d7dbdfdf2b92d573806199770250f0d76",
+      "embedded_python_scripts": 1,
+      "xml_guid_reference_check": "passed",
+      "python_syntax_check": "passed",
+      "status": "historical archive; see VERSION_HISTORY.md"
+    },
+    {
+      "path": "grasshopper/torso-assembly/archive/TrachPal_Torso_SeamOnly_R2_FIX1.ghx",
+      "filename": "TrachPal_Torso_SeamOnly_R2_FIX1.ghx",
+      "size_bytes": 123476,
+      "sha256": "1f6e37b5979474b849c3737ee76cd8633a2bd5c301af93a50dced6b80dcf97a4",
+      "git_blob_sha1": "5ef315fa654609fbc728892259de46a45939a79f",
+      "embedded_python_scripts": 1,
+      "xml_guid_reference_check": "passed",
+      "python_syntax_check": "passed",
+      "status": "historical archive; see VERSION_HISTORY.md"
+    }
+  ]
+}
