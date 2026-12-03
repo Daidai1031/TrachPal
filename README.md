@@ -121,6 +121,17 @@ The full torso prototype uses an already-opened hollow torso, compact mating rin
 
 Following [Freda's visit on November 24](https://drive.google.com/drive/folders/1ALIB0cXzcmaz_qWTBq2KKIiyFqhWOT_Y), the team decided not to develop small removable panels as the final product. Small samples remain useful for demonstrating options and helping prospective users or purchasers choose configurations. The intended final kit uses silicone inserts fitted directly into the corresponding openings of the customized torso, without an intermediate removable panel.
 
+#### Hands-on feedback after Freda's demonstration
+
+After a hands-on trial of the torso, further problems were identified. They are listed in the planned order of work.
+
+1. **Lower the upper/lower split line.** The current split sits too high, so pressing on the torso during practice can push it apart into two halves. The line should move down, to just above the G-tube opening.
+2. **Add side split lines for packaging.** The kit may ship as a small box that users assemble. Cutting along the sides turns the two-piece torso into four pieces, which is easier to pack and hand out. This will be tested together with an alternative that relies on the lowered split line: the lower part slides directly into the upper torso. Both options will be kept and compared.
+3. **Scale the chest height.** The chest area of the current child model is slightly too tall. It will be scaled down vertically (flattened) to better match a typical child's proportions.
+4. **Simulate the airway.** A transparent tube could connect to the back of the tracheostomy insert to represent the airway, so that a caregiver practising suction can see how deep the catheter should go.
+
+All four are design intentions from the trial, not yet modelled or tested. Final proportions, split positions and tube dimensions should be confirmed with clinical collaborators.
+
 #### Mold and funnel iterations — December 2
 
 The standalone Grasshopper definition isolates silicone insert and mold fabrication from the historical panel experiments. A fourth tracheostomy tube preset (6.0) was added alongside 4.0, 4.5 and 5.0. The earlier twist-lock funnel was fragile; a raised socket experiment was abandoned after vent interference. The subsequent iterations change both the mold and the pouring assembly, so they are numbered as V5 product subversions rather than separate funnel releases.
@@ -188,6 +199,10 @@ A frontend-only kit configurator (see [web/](web/)) walks through five stages: P
 
 - [ ] Verify direct silicone insert fit and retention in the customized torso openings.
 - [ ] Verify the R6 torso assembly, including flush mating surfaces and rear fastening.
+- [ ] Move the upper/lower torso split down, to just above the G-tube opening, so pressing does not separate the halves.
+- [ ] Add side split lines (four-piece torso) for boxed packaging, and test the lowered-split option where the lower part slides into the upper torso.
+- [ ] Scale the chest height down to better match a child's proportions.
+- [ ] Prototype a transparent airway tube connected to the tracheostomy insert to show suction depth.
 - [ ] Validate V5.2 mold, bridge and funnel geometry across supported tube presets.
 - [ ] Test bridge positioning, clamp access, vent clearance, injection leakage and demolding.
 - [ ] Document repeatable fabrication settings and actual print/casting results.
