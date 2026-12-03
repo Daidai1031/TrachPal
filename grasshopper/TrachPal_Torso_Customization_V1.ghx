@@ -208,6 +208,12 @@
                             </chunk>
                           </chunks>
                         </chunk>
+</chunks>
+</chunk>
+</chunks>
+</chunk>
+</chunks>
+</chunk>
 <chunk name="Object" index="3">
               <items count="2">
                 <item name="GUID" type_name="gh_guid" type_code="9">fbac3e32-f100-4292-8692-77240a42fd1a</item>
@@ -253,6 +259,12 @@
                             </chunk>
                           </chunks>
                         </chunk>
+</chunks>
+</chunk>
+</chunks>
+</chunk>
+</chunks>
+</chunk>
 <chunk name="Object" index="4">
               <items count="2">
                 <item name="GUID" type_name="gh_guid" type_code="9">57da07bd-ecab-415d-9d86-af36d7073abc</item>
@@ -662,6 +674,10 @@
                         </chunk>
                       </chunks>
                     </chunk>
+</chunks>
+</chunk>
+</chunks>
+</chunk>
 <chunk name="Object" index="7">
               <items count="2">
                 <item name="GUID" type_name="gh_guid" type_code="9">1e936df3-0eea-4246-8549-514cb8862b7a</item>
@@ -792,11 +808,9 @@
                 </chunk>
               </chunks>
             </chunk>
-              </chunks>
-            </chunk>
-          </chunks>
-        </chunk>
-      </chunks>
-    </chunk>
-  </chunks>
+</chunks>
+</chunk>
+</chunks>
+</chunk>
+</chunks>
 </Archive>
