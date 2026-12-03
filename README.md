@@ -141,6 +141,7 @@ The standalone Grasshopper definition isolates silicone insert and mold fabricat
 | **V5.0** | External removable bridge replaces fragile twist-lock; separate funnel, core and two mold halves. | 42m 11s; 15.69 g |
 | **V5.1** | Add bridge locating stops and a shallow anti-spill ring with matching funnel recess; shorten bridge legs and stops to accommodate external clamps. | 50m 35s; 15.91 g including 0.09 g support |
 | **V5.2** | Move four locating stops to the mold roof, keeping outer print faces flush; retain short bridge legs, anti-spill interface and clamp access. | 42m 49s; 15.66 g |
+| **V5.3** | Reverse the anti-spill interface: a thin raised collar surrounds the funnel nozzle, with increased slip clearance and local vent relief. | Pending slicing |
 
 The estimates are from the three user-provided Bambu Studio previews, not measured print results. The association of V5.1 with the intermediate locating-stop/short-leg CAD revisions and V5.2 with the roof-stop revision follows the design sequence; the exact exported STL provenance has not been independently confirmed.
 
@@ -152,10 +153,10 @@ The estimates are from the three user-provided Bambu Studio previews, not measur
   </tr>
 </table>
 
-- [Latest V5.2 mold and pouring assembly GHX](grasshopper/TrachPal_Insert_Only_Funnel_V3_3_Flat_Print_Faces_1202.ghx)
+- [Latest V5.3 mold and pouring assembly GHX](grasshopper/TrachPal_V5_3_External_Collar_1202.ghx)
 - [V5 mold development: CAD aliases, debugging, slicing and validation](docs/INSERT_AND_FUNNEL_PROGRESS.md)
 
-The bridge prototype was physically printed and its lack of longitudinal positioning was reported. The latest designs have slicing-preview evidence, but complete Rhino checks across presets, fit, leakage and repeat-use casting remain to be verified.
+The bridge prototype was physically printed and its lack of longitudinal positioning was reported. V5.2 was also printed; the user reported that printing tolerances prevented the funnel from fitting over the inner ring. V5.3 reverses the interface to an external collar; fit and casting remain unverified. The latest designs have slicing-preview evidence, but complete Rhino checks across presets, fit, leakage and repeat-use casting remain to be verified.
 
 ## Detailed notes
 
@@ -185,7 +186,7 @@ STL does not encode units: **all model dimensions should be checked in millimete
 | [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) | Historical sample and mechanism studies |
 | [GHX organization](docs/TrachPal_GHX_整理说明.md) | Historical Grasshopper component organization |
 
-Original GHX filenames retain their engineering revision identifiers for traceability; V5.0–V5.2 are the product-facing mold iteration labels.
+Original GHX filenames retain their engineering revision identifiers for traceability; V5.0–V5.3 are the product-facing mold iteration labels.
 
 ## Configurator web prototype
 
@@ -203,7 +204,7 @@ A frontend-only kit configurator (see [web/](web/)) walks through five stages: P
 - [ ] Add side split lines (four-piece torso) for boxed packaging, and test the lowered-split option where the lower part slides into the upper torso.
 - [ ] Scale the chest height down to better match a child's proportions.
 - [ ] Prototype a transparent airway tube connected to the tracheostomy insert to show suction depth.
-- [ ] Validate V5.2 mold, bridge and funnel geometry across supported tube presets.
+- [ ] Validate V5.3 mold, bridge and funnel geometry across supported tube presets.
 - [ ] Test bridge positioning, clamp access, vent clearance, injection leakage and demolding.
 - [ ] Document repeatable fabrication settings and actual print/casting results.
 - [ ] Confirm tube specifications, anatomical placement and configuration with clinical collaborators.
