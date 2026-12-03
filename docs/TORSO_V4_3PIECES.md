@@ -71,15 +71,15 @@ Totals use the slicer's displayed Total values; rounding accounts for the 0.01 g
 
 <table>
   <tr>
-    <td align="center"><img src="../assets/torso-v4-3pieces/plate1_lower.png" width="380"><br><sub>Plate 1 — 107.45 g / 3h30m</sub></td>
-    <td align="center"><img src="../assets/torso-v4-3pieces/plate3_upper.png" width="380"><br><sub>Plate 3 — 157.66 g / 4h56m</sub></td>
-    <td align="center"><img src="../assets/torso-v4-3pieces/plate4_upper.png" width="380"><br><sub>Plate 4 — 217.17 g / 8h19m</sub></td>
+    <td align="center"><img src="../assets/torso-v4/plate1_lower.png" width="380"><br><sub>Plate 1 — 107.45 g / 3h30m</sub></td>
+    <td align="center"><img src="../assets/torso-v4/plate3_upper.png" width="380"><br><sub>Plate 3 — 157.66 g / 4h56m</sub></td>
+    <td align="center"><img src="../assets/torso-v4/plate4_upper.png" width="380"><br><sub>Plate 4 — 217.17 g / 8h19m</sub></td>
   </tr>
 </table>
 
-![Support settings — tree auto, 30 degrees](../assets/torso-v4-3pieces/support_settings.png)
+![Support settings — tree auto, 30 degrees](../assets/torso-v4/support_settings.png)
 
-Screenshot paths are reserved for PNG uploads. Physical printing, assembly and durability remain unverified.
+Screenshots are stored in `assets/torso-v4/`. Physical printing, assembly and durability remain unverified.
 
 ### Combined upper shells — Plate 5
 
@@ -91,9 +91,9 @@ Screenshot paths are reserved for PNG uploads. Physical printing, assembly and d
 
 December 3 preview: preparation 5m25s, model printing 13h8m, displayed total 13h13m. The screenshot confirms H2S, PLA Basic, 0.4 mm nozzle, 0.20 mm Standard, Tree (auto) / Default, 30° threshold, all three support restrictions off, raft 0, initial layer density 90% and initial layer expansion -1 mm. The 8 mm brim cannot be independently verified from this screenshot.
 
-![Plate 5 — Both upper shells on one plate](../assets/torso-v4-3pieces/plate5_upper_combined.png)
+![Plate 5 — Both upper shells on one plate](../assets/torso-v4/plate5_upper_combined.png)
 
-Screenshot upload pending.
+
 
 ### Complete print layout comparison
 

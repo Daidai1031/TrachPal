@@ -86,9 +86,9 @@ Standalone CPython tests used the repository hollow torso and historical diagnos
 
 Plate 2 confirms Bambu Lab H2S, PLA Basic, 0.4 mm Standard nozzle, 0.20 mm Standard profile, Tree (auto) / Default support, 30° threshold, all three support restriction options off (On build plate only, Support critical regions only, Remove small overhangs), 0 raft layers, 90% initial layer density and -1 mm initial layer expansion. Support base and interface filament are Default. The previously documented 8 mm outer brim is a project slicing setting but is not visible in this screenshot.
 
-![Plate 2 — Full Upper slicing preview](../assets/torso-v4-3pieces/plate2_upper_2pieces.png)
+![Plate 2 — Full Upper slicing preview](../assets/torso-v4/plate2_upper_2pieces.png)
 
-Screenshot upload pending. These are slicer estimates, not evidence of physical print success.
+These are slicer estimates, not evidence of physical print success.
 
 ## Print layout comparison
 
@@ -121,9 +121,9 @@ The three-piece design may offer more compact packaging and easier access to int
 
 December 3 preview: preparation 5m25s, model printing 13h8m, displayed total 13h13m. The screenshot confirms H2S, PLA Basic, 0.4 mm nozzle, 0.20 mm Standard, Tree (auto) / Default, 30° threshold, all three support restrictions off, raft 0, initial layer density 90% and expansion -1 mm. Brim settings are not visible.
 
-![Plate 5 — Both upper shells on one plate](../assets/torso-v4-3pieces/plate5_upper_combined.png)
+![Plate 5 — Both upper shells on one plate](../assets/torso-v4/plate5_upper_combined.png)
 
-Screenshot upload pending. [Detailed three-piece printing record](TORSO_V4_3PIECES.md).
+[Detailed three-piece printing record](TORSO_V4_3PIECES.md).
 
 ## Files
 
