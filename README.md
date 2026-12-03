@@ -70,13 +70,9 @@ Tools: Rhino 8 + Grasshopper, Bambu Studio (PLA), Formlabs PreForm (resin). Use 
 <table>
 <tr>
 <td width="50%"><img src="assets/torso-v4/torso_depth_overlay_086.png" alt="Original and scaled torso overlay"><br><sub>Depth comparison (0.86 intermediate test)</sub></td>
-<td width="50%"><img src="assets/torso-v4/torso_depth_preview_086.png" alt="Scaled torso and reference points"><br><sub>Customized torso and mapped points</sub></td>
+<td width="50%"><img src="assets/guide/bake%20back.png" alt="Baking the upper back shell in Grasshopper"><br><sub>Three-piece torso: baking the upper back shell</sub></td>
 </tr>
 </table>
-
-<img src="assets/guide/bake%20back.png" alt="Baking the upper back shell in Grasshopper" width="720">
-
-*Three-piece torso: baking the upper back shell.*
 
 - Two-piece V4 runs in Rhino; three-piece V4 uses an additional upper front/back split.
 - Assemble the upper shells first, then attach the lower torso.
