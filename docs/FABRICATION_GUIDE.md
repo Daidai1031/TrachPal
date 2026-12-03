@@ -2,6 +2,12 @@
 
 Rhino 8 + Grasshopper + Bambu Studio | December 2026 | Research prototype
 
+## Before you start: Download the base model
+
+[Download the basic Rhino model (Scale 1.0)](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/models/torso_scale_1.0.3dm)
+
+Open the downloaded .3dm file in Rhino 8 before starting the tutorial. It contains the original torso and two reference points for the tracheostomy and G-tube locations. Keep the original geometry and points unchanged for the Grasshopper inputs. Confirm the model units are millimeters.
+
 ## Overview
 
 This guide covers two independent fabrication workflows: silicone inserts and their casting molds (Part A), and the customized three-piece torso (Part B). The silicone inserts sit directly in the torso openings. This is a training-model prototype, not a clinically validated medical device. Confirm tube specifications and placement with clinical collaborators.
@@ -16,7 +22,7 @@ Repository: https://github.com/Daidai1031/TrachPal
 
 ## A1. Open the insert definition
 
-Download [TrachPal_V5_3_External_Collar_1202.ghx](../grasshopper/TrachPal_V5_3_External_Collar_1202.ghx). Open Rhino in millimeters, launch Grasshopper, and open the GHX. Locate the input presets, silicone insert reference geometry, and final mold outputs. Check for errors before baking.
+[Download the Insert & Mold Grasshopper file](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_V5_3_External_Collar_1202.ghx). Open Rhino in millimeters, launch Grasshopper, and open the GHX. Locate the input presets, silicone insert reference geometry, and final mold outputs. Check for errors before baking.
 
 [Figure A1 — Full Grasshopper canvas with input and final output groups]
 
@@ -77,14 +83,14 @@ Example mixed silicone estimates: Trach 5.0: net 2.39 mL, prepare 2.63–2.75 mL
 
 ## B1. Demonstrate overall scale and chest depth
 
-Open [TrachPal_Torso_Customization_V1.ghx](../grasshopper/TrachPal_Torso_Customization_V1.ghx). Reference the original torso and the two original trach/G-tube site points. Overall Scale changes all dimensions uniformly; Chest Depth Scale changes front-to-back thickness along World Y, not height or width. At Overall Scale 1.00, a depth factor of 0.88 reduces depth by 12%. The reference points move with the torso. Compare original and customized geometry.
+[Download the Torso Customization Grasshopper file](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_Torso_Customization_V1.ghx). Reference the original torso and the two original trach/G-tube site points. Overall Scale changes all dimensions uniformly; Chest Depth Scale changes front-to-back thickness along World Y, not height or width. At Overall Scale 1.00, a depth factor of 0.88 reduces depth by 12%. The reference points move with the torso. Compare original and customized geometry.
 
 [Figure B1a — Original torso and customization inputs]
 [Figure B1b — Overall scale and depth slider comparison]
 
 ## B2. Generate the three-piece torso
 
-Open [TrachPal_Torso_V4_3Pieces.ghx](../grasshopper/TrachPal_Torso_V4_3Pieces.ghx). This definition already includes customization: use the original uncut hollow torso and original site points, not the previously scaled output. With RUN=0, set the mesh and both points, enter the chosen Overall Scale and Chest Depth Scale, and verify opening diameters against the inserts. The default opening diameters are 16.3 and 24.3 mm; these are not nominal tube IDs. The waist seam defaults to 25 mm above the upper edge of the G-tube opening, and Upper SIDE Split Ratio defaults to 0.50. Set MODE=2 and RUN=1. Inspect all three parts and check the openings, walls and seams.
+[Download the Three-Piece Torso Grasshopper file](https://github.com/Daidai1031/TrachPal/raw/refs/heads/main/grasshopper/TrachPal_Torso_V4_3Pieces.ghx). This definition already includes customization: use the original uncut hollow torso and original site points, not the previously scaled output. With RUN=0, set the mesh and both points, enter the chosen Overall Scale and Chest Depth Scale, and verify opening diameters against the inserts. The default opening diameters are 16.3 and 24.3 mm; these are not nominal tube IDs. The waist seam defaults to 25 mm above the upper edge of the G-tube opening, and Upper SIDE Split Ratio defaults to 0.50. Set MODE=2 and RUN=1. Inspect all three parts and check the openings, walls and seams.
 
 [Figure B2a — Three-piece definition inputs and stages]
 [Figure B2b — Upper front, upper back and lower torso preview]
