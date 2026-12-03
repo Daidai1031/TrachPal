@@ -184,6 +184,13 @@ The designer confirmed that the two-piece V4 runs in Rhino. It is retained uncha
 
 [Three-piece use and validation notes](docs/TORSO_V4_3PIECES.md). Independent geometry checks passed; Rhino host execution of the new three-piece stage, slicing and physical fit remain pending.
 
+#### Torso V4 — Bambu Studio slicing note (December 3)
+
+- **Observed:** The two-piece upper STL (`torsov4_2pieces_upper_0.88d.stl`) triggered an unsupported-overhang warning for five regions. The three-piece upper shell was also reviewed for print orientation and its limited bed-contact area.
+- **User-confirmed adjustment:** Add a **brim with an 8 mm width** in Bambu Studio. This helped with the slicing/setup issue reported during the torso print preparation.
+- Recommended starting point for thin, upright torso shells: use an outer brim, 8 mm wide, and inspect the first layer and support coverage in Preview. A brim improves bed adhesion; it does not replace overhang supports.
+- Physical print completion, exact brim type used, and whether every overhang warning was eliminated have not been confirmed.
+
 #### Mold and funnel iterations — December 2
 
 The standalone Grasshopper definition isolates silicone insert and mold fabrication from the historical panel experiments. A fourth tracheostomy tube preset (6.0) was added alongside 4.0, 4.5 and 5.0. The earlier twist-lock funnel was fragile; a raised socket experiment was abandoned after vent interference. The subsequent iterations change both the mold and the pouring assembly, so they are numbered as V5 product subversions rather than separate funnel releases.
