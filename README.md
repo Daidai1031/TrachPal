@@ -11,6 +11,15 @@ The current prototype combines a 3D-printed torso or small torso test section wi
 
 **This repository documents design experiments and fabrication files. TrachPal is a research prototype, not a clinically validated medical device or a substitute for professional training.** Clinical collaborators must review anatomical locations, tube compatibility, training tasks, and any proposed caregiver-facing use.
 
+## 2026-12-02 — Standalone inserts and external bridge funnel
+
+The current insert/mold fabrication track is independent of the panel connection tests and the full torso assembly. The standalone definition adds the Shiley 6.0 PELF preset alongside the previous 4.0/4.5/5.0 PEF entries. The original twist-lock was reported unstable and fragile; the raised socket V2 encountered vent interference in Grasshopper. The selected V3 uses a separate external bridge and funnel for each mold type, preserving the pour and vent layout without a roof collar.
+
+- [Latest insert and bridge funnel GHX](grasshopper/TrachPal_Insert_Only_Funnel_V3_Bridge_1202.ghx)
+- [Insert and funnel progress, version history and print checklist](docs/INSERT_AND_FUNNEL_PROGRESS.md)
+
+V3 is committed to GitHub but still requires Rhino execution and physical casting tests. The older definitions remain available. Funnel version numbers are separate from panel and overall prototype version numbers.
+
 ## 2026-11-17–18 — Full torso assembly session
 
 A separate full-torso prototype track now uses an already-opened hollow torso mesh, direct silicone inserts, compact mating rings, six locator pins, small rigid front stops, and one rear screw/nut. The latest archived definition is **R6**; the upper half has coplanar print footprints and a second inner receiving rim.
@@ -88,19 +97,21 @@ The versions below describe **physical design iterations**, not software release
 
 **Design consideration:** The torso can be assembled by the fabrication/clinical team; caregivers should not need to assemble the torso themselves. Different split and joining strategies may be needed for different configurations.
 
-### V5 — Connection-method comparison + GitHub workflow (current)
+### V5 — Connection-method comparison + GitHub workflow (historical panel track)
 
-**Current focus:** Use the successful *small torso section + panel* test scale to compare three connections before reprinting a complete torso.
+**Focus at that stage:** Use the successful *small torso section + panel* test scale to compare three connections before reprinting a complete torso.
 
 | Test | Connection concept | Main evaluation questions |
 | --- | --- | --- |
 | **A — Magnetic** | Round magnet pockets + locating pins + seating ledge | Does the panel stay flush and resist tube insertion/removal without slipping or detaching? |
 | **B — Battery-cover snap** | Fixed hooks on one side + releasable flexible latch on the other | Can it be assembled and released reliably without broken clips? |
-| **C — Push-to-snap** | Direct-press flexible clips | Can it be installed repeatedly without excessive force or loss of retention? |
+| **C — Slide lock + magnets** | Mushroom-head pins and keyhole slots with magnetic assistance | Does the panel remain flush and resist dislodgement while allowing release? |
 
 **Shared requirements:** The panel perimeter and torso opening must match; the panel must not sink or leave a pronounced upper gap; alignment and depth stops must be independent of the retaining mechanism.
 
 **Known modeling blocker:** The V1 magnetic Grasshopper definition currently reports errors when constructing the locating-pin mesh patch (`patch boundary too close to the feature`). The test parts are **not yet print-ready**. The error must be fixed, and closed meshes, socket alignment, assembly clearance, and flush seating must be checked in Rhino before printing.
+
+See [actual panel test designs and unresolved issues](docs/PANEL_CONNECTION_TESTS.md) for the detailed history.
 
 ## Current CAD and fabrication workflow
 
@@ -123,12 +134,16 @@ TrachPal/
 ├── README.md
 ├── grasshopper/
 │   ├── TrachPal_Full.ghx
+│   ├── TrachPal_Insert_Only_1202.ghx
+│   ├── TrachPal_Insert_Only_Funnel_V2_1202.ghx
+│   ├── TrachPal_Insert_Only_Funnel_V3_Bridge_1202.ghx
 │   └── TrachPal_V1_Magnetic.ghx
 ├── models/
 │   ├── torso_basic.stl
 │   ├── trach_center.3dm
 │   └── gtube_center.3dm
 ├── docs/
+│   ├── INSERT_AND_FUNNEL_PROGRESS.md
 │   ├── TrachPal_GHX_整理说明.md
 │   ├── TrachPal_CLEANUP_AUDIT.json
 │   ├── DEBUG_LOG.md                 # planned
@@ -142,9 +157,9 @@ The tree describes the **intended layout**; some files may still be in the repos
 
 - [ ] Resolve the locating-pin mesh-patch errors in the magnetic-panel test definition.
 - [ ] Verify a closed, printable torso test section and matching flush panel, with no vertical sinking.
-- [ ] Print and evaluate magnetic, battery-cover snap, and push-to-snap variants under the same test conditions.
+- [ ] Print and evaluate magnetic, battery-cover snap, and slide-lock variants under the same test conditions.
 - [ ] Measure assembly force, resistance to dislodging, repeated-use wear, visible gaps, and part failures.
-- [ ] Strengthen the funnel twist-lock and confirm that it can stay attached during silicone pouring.
+- [ ] Validate the V3 external bridge funnel in Rhino and test stability, vent clearance and leakage during silicone pouring.
 - [ ] Improve resin mold demolding and document a repeatable release/coating/clamping process.
 - [ ] Revisit the full-torso split and joining mechanism after the panel connection is selected.
 - [ ] Define a consistent system for engraved part dates, dimensions, and revision IDs.
