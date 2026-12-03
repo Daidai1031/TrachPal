@@ -28,7 +28,58 @@
 
 默认三片分别通过闭合、定向、单一连通、STL往返和独立 rhino3dm 转换检查。独立检查覆盖七组整体／深度／腰部距离组合（侧切比例保持默认0.50；其他侧切位置需另行检查）。装配终点三对实体无干涉；分别检查了侧扣和腰部卡钩在1 mm退出时的几何阻挡。原前三个组件的脚本与已确认的两片 V4 完全一致，下半身 Rhino 输出为直接传递。
 
-这些检查不是弹性变形、装配力或耐久仿真。集成三片版尚未在 Rhino 主程序中运行，也未完成切片、打印、实物压合和拆卸测试。原 R2 卡扣没有新增外部释放按钮，不能承诺轻松反复拆卸。先测试侧接缝配合，再决定完整打印方向与支撑；两片版的打印摆放不必然适用于三片版。
+这些检查不是弹性变形、装配力或耐久仿真。截至 12 月 3 日已获得三片式切片预览；Rhino 主程序完整验证、实际打印、实物压合和拆卸测试仍待确认。原 R2 卡扣没有新增外部释放按钮，不能承诺轻松反复拆卸。先测试侧接缝配合，再决定完整打印方向与支撑；两片版的打印摆放不必然适用于三片版。
+
+## Bambu Studio 切片记录 — 2026-12-03
+
+三片式 Torso 已导出并完成三个打印板的切片预览。本次为切片估算，不是实测打印结果。
+
+### 打印参数
+
+| 设置 | 实际使用值 |
+| --- | --- |
+| Printer | Bambu Lab H2S |
+| Build plate | Textured PEI Plate |
+| Filament | PLA Basic |
+| Nozzle / Flow | 0.4 mm / Standard |
+| Process | 0.20 mm Standard @BBL H2S |
+| Enable support | On |
+| Type / Style | Tree (auto) / Default |
+| Threshold angle | **30°** |
+| On build plate only | Off |
+| Support critical regions only | Off |
+| Remove small overhangs | Off |
+| Skirt loops / height | 2 / 1 layer |
+| Brim type | Outer brim |
+| Brim width | **8 mm** |
+| Brim-object gap | 0.1 mm |
+
+用户确认 8 mm brim 对当前打印准备有帮助。薄壳竖放时优先保证底部附着，支撑仍需单独检查。以上 30° 为本次实际切片设置，不是此前建议的 35°。
+
+### 耗材与时间
+
+| 打印板 | 模型 (g) | 支撑 (g) | 总耗材 (g) | 总长度 (m) | 总时间 | 软件估算成本 |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| Plate 1 — Lower | 101.13 | 6.32 | 107.45 | 35.45 | 3h30m | 1.72 |
+| Plate 3 — Upper shell | 130.80 | 26.86 | 157.66 | 52.02 | 4h56m | 2.52 |
+| Plate 4 — Upper shell | 163.63 | 53.55 | 217.17 | 71.66 | 8h19m | 3.47 |
+| **合计** | **395.56** | **86.73** | **482.28** | **159.13** | **16h45m** | **7.71** |
+
+总耗材按各板软件显示的 Total 相加；模型与支撑分项合计相差 0.01 g，来自显示精度。支撑约占总耗材 18.0%。三板时间为顺序打印估算之和，含各板准备时间；成本币种未在截图标注。Plate 3/4 的前后片对应关系尚未确认，暂按打印板编号记录。
+
+### 切片截图
+
+<table>
+  <tr>
+    <td align="center"><img src="../assets/torso-v4-3pieces/plate1_lower.png" width="380"><br><sub>Plate 1 — 107.45 g / 3h30m</sub></td>
+    <td align="center"><img src="../assets/torso-v4-3pieces/plate3_upper.png" width="380"><br><sub>Plate 3 — 157.66 g / 4h56m</sub></td>
+    <td align="center"><img src="../assets/torso-v4-3pieces/plate4_upper.png" width="380"><br><sub>Plate 4 — 217.17 g / 8h19m</sub></td>
+  </tr>
+</table>
+
+![Support settings — tree auto, 30 degrees](../assets/torso-v4-3pieces/support_settings.png)
+
+图片路径已预留，等待用户上传 PNG 文件。实际打印、装配及耐久性验证仍待完成。
 
 ## 版本关系
 
