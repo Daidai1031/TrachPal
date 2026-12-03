@@ -100,17 +100,17 @@ Small torso sections and removable panels were used to compare magnetic retentio
 
 ![Panel connection tests: V1 magnetic, V2 snap fit, V3 slide lock|700](assets/diagrams/connection_concepts.svg)
 
-![V1 torso test with replaceable panel](<assets/v1_torso(replaceble panel).jpg>)
+![Torso joining test 1: screws and pins](<assets/v1_torso(replaceble panel).jpg>)
 
-*V1 (magnetic): torso test section with a replaceable panel.*
+*Torso joining test 1: two-part torso joined with screws and locating pins.*
 
-![V2 torso test without screw, laid down](<assets/v2_torso(no screw-laydown).jpg>)
+![Torso joining test 2: rear screw and snap openings](<assets/v2_torso(no screw-laydown).jpg>)
 
-*V2 (snap fit): torso test section without a screw, laid down.*
+*Torso joining test 2: rear screw plus snap-fit openings along the seam.*
 
-![V3 torso test with screw](<assets/v3_torso(have screw).jpg>)
+![Torso joining test 3: fully locked](<assets/v3_torso(have screw).jpg>)
 
-*V3 (slide lock): torso test section with screw.*
+*Torso joining test 3: fully locked two-part torso.*
 
 #### Full torso assembly — November 17–18
 
