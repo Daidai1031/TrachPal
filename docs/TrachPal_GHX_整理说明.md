@@ -2,14 +2,14 @@
 
 依据：`TrachPal_V1_Magnetic_TestBlocks_FIX7.ghx`（原始文件保留不覆盖）。
 
-## 2026-12-02 更新：独立 Insert 与 Funnel V3
+## 2026-12-02 更新：V5 独立 Insert 与模具迭代
 
-本页以下内容为早期完整定义和磁吸 Panel 整理记录，不能作为最新 Insert 打印入口。
+本页以下内容为早期完整定义和磁吸 Panel 整理记录，不能作为最新 Insert 打印入口。11/24 Freda Visit 后，小 Panel 仅作为展示、选型样品；正式产品方向为 Silicone Insert 直接安装在定制 Torso 开口内。
 
-- [最新独立 Insert + 外部桥式 Funnel V3](../grasshopper/TrachPal_Insert_Only_Funnel_V3_Bridge_1202.ghx)
-- [Insert / Funnel 版本、参数、报错与打印检查](INSERT_AND_FUNNEL_PROGRESS.md)
+- [最新 V5.2 GHX（原工程文件名 V3.3）](../grasshopper/TrachPal_Insert_Only_Funnel_V3_3_Flat_Print_Faces_1202.ghx)
+- [V5.0–V5.2 模具版本、参数、报错及切片记录](INSERT_AND_FUNNEL_PROGRESS.md)
 
-独立定义移除磁吸 Panel 的错误依赖，增加 Shiley 6.0 PELF 选项。V2 套筒因排气孔干涉被替代；V3 使用独立外部桥架，Trach 和 G-tube 分别生成适配件。V3 尚未完成 Rhino 运行及实物验证。原文件及历史记录保留。
+保留旧 GHX 文件名以便追溯，产品迭代采用 V5.0–V5.2 编号。最新版本的实际装配、浇筑和重复使用仍待验证。
 
 ## 交付文件（历史整理记录）
 
