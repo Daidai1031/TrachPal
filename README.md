@@ -145,15 +145,15 @@ The initial depth factor was 0.78. After visual testing in Rhino, the designer p
 
 <table>
   <tr>
-    <td align="center"><img src="assets/torso-customization/torso_depth_overlay_086.png" alt="Original and resized torso overlay" width="440"><br><sub>Original vs. scaled torso — 0.86</sub></td>
-    <td align="center"><img src="assets/torso-customization/torso_depth_preview_086.png" alt="Customized torso and mapped reference points" width="440"><br><sub>Customized torso and mapped points — 0.86</sub></td>
+    <td align="center"><img src="assets/torso-v4/torso_depth_overlay_086.png" alt="Original and resized torso overlay" width="440"><br><sub>Original vs. scaled torso — 0.86</sub></td>
+    <td align="center"><img src="assets/torso-v4/torso_depth_preview_086.png" alt="Customized torso and mapped reference points" width="440"><br><sub>Customized torso and mapped points — 0.86</sub></td>
   </tr>
 </table>
 
 - [Standalone Torso Customization GHX](grasshopper/TrachPal_Torso_Customization_V1.ghx)
 - [Customization parameters, visual tests and standalone demo](docs/TORSO_CUSTOMIZATION.md)
 
-The module has been opened and visually tested in Rhino 8. Screenshot uploads are pending. Clinical placement, downstream integration and physical fabrication remain unverified.
+The module has been opened and visually tested in Rhino 8. Clinical placement, downstream integration and physical fabrication remain unverified.
 
 #### Lowered snap seam — December 3
 
@@ -186,54 +186,30 @@ The designer confirmed that the two-piece V4 runs in Rhino. It is retained uncha
 
 #### Torso V4 — Bambu Studio slicing note (December 3)
 
-- **Observed:** The two-piece upper STL (`torsov4_2pieces_upper_0.88d.stl`) triggered an unsupported-overhang warning for five regions. The three-piece upper shell was also reviewed for print orientation and its limited bed-contact area.
-- **User-confirmed adjustment:** Add a **brim with an 8 mm width** in Bambu Studio. This helped with the slicing/setup issue reported during the torso print preparation.
-- Recommended starting point for thin, upright torso shells: use an outer brim, 8 mm wide, and inspect the first layer and support coverage in Preview. A brim improves bed adhesion; it does not replace overhang supports.
-- December 3 three-piece slicing previews confirm Outer brim (8 mm), brim-object gap 0.1 mm, Tree (auto) support at 30°, and PLA Basic on a Bambu Lab H2S with a 0.4 mm nozzle and 0.20 mm Standard profile. Physical print completion and elimination of every overhang warning remain unconfirmed.
+- **Observed:** The two-piece upper STL (`torsov4_2pieces_upper_0.88d.stl`) triggered an unsupported-overhang warning for five regions. The three-piece upper shells were also reviewed for print orientation and their limited bed-contact area.
+- **User-confirmed adjustment:** Add an **outer brim, 8 mm wide**, in Bambu Studio. A brim improves bed adhesion; it does not replace overhang supports.
+- **Settings in the previews:** Bambu Lab H2S, 0.4 mm nozzle, 0.20 mm Standard, PLA Basic, brim-object gap 0.1 mm, Tree (auto) support at 30°.
 
-| Three-piece print plate | Total filament | Support filament | Estimated time |
-| --- | ---: | ---: | --- |
-| Plate 1 — Lower | 107.45 g | 6.32 g | 3h30m |
-| Plate 3 — Upper shell | 157.66 g | 26.86 g | 4h56m |
-| Plate 4 — Upper shell | 217.17 g | 53.55 g | 8h19m |
-| **Total** | **482.28 g** | **86.73 g** | **16h45m** |
+<table>
+  <tr>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/plate1_lower.png" alt="Plate 1 lower torso slicing" width="230"><br><sub>Plate 1 — Lower<br>107.45 g · 3h30m</sub></td>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/plate2_upper_2pieces.png" alt="Plate 2 two-piece upper slicing" width="230"><br><sub>Plate 2 — Upper (two-piece)<br>343.18 g · 11h12m</sub></td>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/plate3_upper.png" alt="Plate 3 upper front shell slicing" width="230"><br><sub>Plate 3 — Upper front<br>157.66 g · 4h56m</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/plate4_upper.png" alt="Plate 4 upper back shell slicing" width="230"><br><sub>Plate 4 — Upper back<br>217.17 g · 8h19m</sub></td>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/plate5_upper_combined.png" alt="Plate 5 both upper shells slicing" width="230"><br><sub>Plate 5 — Both upper shells<br>375.33 g · 13h13m</sub></td>
+    <td align="center" valign="bottom"><img src="assets/torso-v4/support_settings.png" alt="Support settings" width="230"><br><sub>Support: tree (auto), 30° threshold</sub></td>
+  </tr>
+</table>
 
-[Full slicing parameters, material breakdown and screenshot references](docs/TORSO_V4_3PIECES.md#bambu-studio-slicing-record--2026-12-03). Upper front/back plate mapping is not yet confirmed. These figures are slicer estimates, not measured fabrication results.
+| Layout (shared lower torso, Plate 1) | Plates | Total filament | Support | Est. time |
+| --- | ---: | ---: | ---: | ---: |
+| Two-piece (1 + 2) | 2 | **450.63 g** | 65.01 g | **14h42m** |
+| Three-piece, separate uppers (1 + 3 + 4) | 3 | 482.28 g | 86.73 g | 16h45m |
+| Three-piece, combined upper (1 + 5) | 2 | 482.78 g | 87.38 g | 16h43m |
 
-**Two-piece vs. three-piece slicing comparison (shared lower torso):**
-
-| Metric | Two-piece | Three-piece | Three-piece increase |
-| --- | ---: | ---: | ---: |
-| Model filament | 385.62 g | 395.56 g | 9.94 g |
-| Support filament | 65.01 g | 86.73 g | 21.72 g |
-| Total filament | **450.63 g** | **482.28 g** | **31.65 g (+7.0%)** |
-| Filament length | 148.69 m | 159.13 m | 10.44 m |
-| Estimated print time | **14h42m** | **16h45m** | **2h03m (+13.9%)** |
-| Estimated cost (currency unspecified) | 7.21 | 7.71 | 0.50 (+6.9%) |
-
-Plate 2 (complete upper, two-piece variant): 343.18 g total, including 58.69 g support, 11h12m estimated time. Both totals reuse Plate 1 because the three-piece GHX passes through the original lower torso; identical lower slicing settings are assumed. Most of the additional material is support. Packaging benefits and physical assembly remain to be tested.
-
-![Two-piece upper slicing preview](assets/torso-v4-3pieces/plate2_upper_2pieces.png)
-
-[Two-piece detailed slicing record and comparison](docs/TORSO_V4.md#bambu-studio-two-piece-slicing-record--2026-12-03). Screenshot upload pending.
-
-**Alternative: three-piece upper shells printed together (Plate 5).** The December 3 preview estimates 375.33 g (294.27 g model + 81.06 g support), 123.84 m, 13h13m and cost 6.00 for both upper shells on one plate.
-
-| Complete torso metric | Two-piece (1+2) | Three-piece separate (1+3+4) | Three-piece combined upper (1+5) |
-| --- | ---: | ---: | ---: |
-| Plates | 2 | 3 | 2 |
-| Model filament | 385.62 g | 395.56 g | 395.40 g |
-| Support filament | 65.01 g | 86.73 g | 87.38 g |
-| Total filament | **450.63 g** | **482.28 g** | **482.78 g** |
-| Filament length | 148.69 m | 159.13 m | 159.29 m |
-| Estimated time | **14h42m** | **16h45m** | **16h43m** |
-| Estimated cost (currency unspecified) | 7.21 | 7.71 | 7.72 |
-
-Combined upper printing saves one plate and 2 minutes versus separate upper printing, at 0.50 g additional filament. Compared with the two-piece torso it adds 32.15 g (7.1%) and 2h01m (13.7%). The primary benefit is fewer print starts and plate changes, not a substantial material or time saving. These are slicer estimates using the same lower plate; physical reliability remains unverified.
-
-![Plate 5 — Both upper shells on one plate](assets/torso-v4-3pieces/plate5_upper_combined.png)
-
-Screenshot upload pending. [Detailed Plate 5 settings and comparison](docs/TORSO_V4_3PIECES.md).
+The three-piece layout adds about 31–32 g (+7%) and roughly 2 h (+14%) over the two-piece torso, mostly as support material. Printing both upper shells on one plate saves a plate change, not meaningful material or time. These are slicer estimates, not measured results; physical printing, assembly and packaging benefits remain to be tested. Full settings and comparison: [two-piece record](docs/TORSO_V4.md#bambu-studio-two-piece-slicing-record--2026-12-03) · [three-piece record](docs/TORSO_V4_3PIECES.md#bambu-studio-slicing-record--2026-12-03).
 
 #### Mold and funnel iterations — December 2
 
@@ -244,17 +220,22 @@ The standalone Grasshopper definition isolates silicone insert and mold fabricat
 | **V5.0** | External removable bridge replaces fragile twist-lock; separate funnel, core and two mold halves. | 42m 11s; 15.69 g |
 | **V5.1** | Add bridge locating stops and a shallow anti-spill ring with matching funnel recess; shorten bridge legs and stops to accommodate external clamps. | 50m 35s; 15.91 g including 0.09 g support |
 | **V5.2** | Move four locating stops to the mold roof, keeping outer print faces flush; retain short bridge legs, anti-spill interface and clamp access. | 42m 49s; 15.66 g |
-| **V5.3** | Reverse the anti-spill interface: a thin raised collar surrounds the funnel nozzle, with increased slip clearance and local vent relief. | Pending slicing |
+| **V5.3** | Reverse the anti-spill interface: a thin raised collar surrounds the funnel nozzle, with increased slip clearance and local vent relief. | 42m 1s; 15.28 g |
 
-The estimates are from the three user-provided Bambu Studio previews, not measured print results. The association of V5.1 with the intermediate locating-stop/short-leg CAD revisions and V5.2 with the roof-stop revision follows the design sequence; the exact exported STL provenance has not been independently confirmed.
+The estimates are from the four user-provided Bambu Studio previews, not measured print results. The association of V5.1 with the intermediate locating-stop/short-leg CAD revisions and V5.2 with the roof-stop revision follows the design sequence; the exact exported STL provenance has not been independently confirmed.
 
 <table>
   <tr>
-    <td align="center"><img src="assets/v5/v5.0_bambu-slicing.png" alt="V5.0 Bambu Studio slicing preview" width="260"><br><sub>V5.0 — 42m 11s; 15.69 g</sub></td>
-    <td align="center"><img src="assets/v5/v5.1_bambu-slicing.png" alt="V5.1 Bambu Studio slicing preview" width="260"><br><sub>V5.1 — 50m 35s; 15.91 g</sub></td>
-    <td align="center"><img src="assets/v5/v5.2_bambu-slicing.png" alt="V5.2 Bambu Studio slicing preview" width="260"><br><sub>V5.2 — 42m 49s; 15.66 g</sub></td>
+    <td align="center"><img src="assets/insert-v5/v5.0_bambu-slicing.png" alt="V5.0 Bambu Studio slicing preview" width="200"><br><sub>V5.0 — 42m 11s; 15.69 g</sub></td>
+    <td align="center"><img src="assets/insert-v5/v5.1_bambu-slicing.png" alt="V5.1 Bambu Studio slicing preview" width="200"><br><sub>V5.1 — 50m 35s; 15.91 g</sub></td>
+    <td align="center"><img src="assets/insert-v5/v5.2_bambu-slicing.png" alt="V5.2 Bambu Studio slicing preview" width="200"><br><sub>V5.2 — 42m 49s; 15.66 g</sub></td>
+    <td align="center"><img src="assets/insert-v5/v5.3_bambu-slicing.png" alt="V5.3 Bambu Studio slicing preview" width="200"><br><sub>V5.3 — 42m 1s; 15.28 g</sub></td>
   </tr>
 </table>
+
+<p align="center"><img src="models/mold_v5/mold_v5.3_printed.jpg" alt="V5.3 printed mold, funnel and bridge" width="620"></p>
+
+*V5.3 printed parts. Left: disassembled mold halves, bridge-mounted funnel and pin. Centre: assembled in black. Right: the assembly printed in white.*
 
 - [Latest V5.3 mold and pouring assembly GHX](grasshopper/TrachPal_V5_3_External_Collar_1202.ghx)
 - [V5 mold development: CAD aliases, debugging, slicing and validation](docs/INSERT_AND_FUNNEL_PROGRESS.md)
@@ -311,7 +292,7 @@ Volumes are per insert, calculated analytically from V5.3 geometry (including th
 | Document | Contents |
 | --- | --- |
 | [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) | Magnetic, snap-fit, and slide-lock samples |
-| [Grasshopper organization](docs/TrachPal_GHX_整理说明.md) | Early component layout, data flow, and legacy cleanup |
+| [Grasshopper organization](docs/GHX_ORGANIZATION.md) | Early component layout, data flow, and legacy cleanup |
 | [Torso assembly archive](docs/torso-assembly/README.md) | Historical R1–R6 definitions and documentation index |
 | [Design decisions](docs/torso-assembly/DECISIONS.md) | Requirements, rejected concepts, and rationale |
 | [Revision history](docs/torso-assembly/VERSION_HISTORY.md) | GHX revisions, status, and file hashes |
@@ -340,7 +321,7 @@ STL does not encode units: **all model dimensions should be checked in millimete
 | [Torso customization](docs/TORSO_CUSTOMIZATION.md) | Overall size, chest depth, point remapping and standalone visual test |
 | [Torso assembly](docs/torso-assembly/README.md) | Historical R1–R6 revisions and current V5 lowered R2 FIX1 continuation |
 | [Panel connection tests](docs/PANEL_CONNECTION_TESTS.md) | Historical sample and mechanism studies |
-| [GHX organization](docs/TrachPal_GHX_整理说明.md) | Historical Grasshopper component organization |
+| [GHX organization](docs/GHX_ORGANIZATION.md) | Historical Grasshopper component organization |
 
 Original GHX filenames retain their engineering revision identifiers for traceability; V5.0–V5.3 are the product-facing mold iteration labels.
 
