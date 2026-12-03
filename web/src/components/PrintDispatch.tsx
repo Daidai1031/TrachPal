@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import { AlertTriangle, Check, Loader2, Lock, Minus, Plus, Printer as PrinterIcon, X } from 'lucide-react'
 import { useStore, type PrintJob } from '../store/configurationStore'
 import { PRINTERS, fitsBuildVolume, type Printer } from '../data/printers'
-import { displayScale } from '../data/siteGeometry'
 import type { PlannedOutput } from '../lib/readiness'
 import { Badge, Button, FieldLabel, Group, SelectField } from './ui/primitives'
 
@@ -110,7 +109,6 @@ export function PrintDispatch({ outputs, ready }: { outputs: PlannedOutput[]; re
   const sendToPrinter = useStore((s) => s.sendToPrinter)
   const setStage = useStore((s) => s.setStage)
   const method = config.fabrication.method
-  const scale = displayScale(config.torso.ageRange, config.torso.customScale)
 
   const parts = useMemo(() => outputs.filter((o) => o.kind === 'stl'), [outputs])
 
@@ -133,7 +131,7 @@ export function PrintDispatch({ outputs, ready }: { outputs: PlannedOutput[]; re
   const material = printer?.materials.includes(materialChoice) ? materialChoice : (printer?.materials[0] ?? '')
 
   const fit = (p: PlannedOutput) =>
-    !printer || !p.approxSizeMm || fitsBuildVolume(p.approxSizeMm.map((v) => v * scale) as [number, number, number], printer.buildVolumeMm)
+    !printer || !p.approxSizeMm || fitsBuildVolume(p.approxSizeMm, printer.buildVolumeMm)
   const selectedParts = parts.filter((p) => !excluded.has(p.file))
   const oversized = selectedParts.filter((p) => !fit(p))
 
@@ -197,7 +195,7 @@ export function PrintDispatch({ outputs, ready }: { outputs: PlannedOutput[]; re
         <div>
           <FieldLabel
             hint={`${selectedParts.length} of ${parts.length}`}
-            info="Fit is checked against approximate part sizes at the current display scale. Real dimensions come from the generated STL."
+            info="Fit is checked against approximate part sizes for the customized torso (molds are fixed mm). Real dimensions come from the generated STL."
           >
             Parts
           </FieldLabel>

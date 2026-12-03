@@ -1,18 +1,19 @@
 import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { useLoader } from '@react-three/fiber'
-import { CameraControls, ContactShadows } from '@react-three/drei'
+import { CameraControls, ContactShadows, Line } from '@react-three/drei'
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js'
 import { Group, Vector3 } from 'three'
 import { useStore } from '../../store/configurationStore'
-import { MM, SITES, TORSO_FRAME, displayScale } from '../../data/siteGeometry'
+import { MM, SITES, TORSO_FRAME, presetCenterXZ, waistSeamZ } from '../../data/siteGeometry'
 import type { SiteId, ViewPreset } from '../../types/configuration'
 import { prepareDisplayGeometry } from '../../lib/stl'
 import { activeSites } from '../../lib/readiness'
-import { NO_PLANES, TorsoPiece, useCropPlanes, useSplitPlanes } from './TorsoModel'
+import { NO_PLANES, TorsoPiece, useCropPlanes, usePiecePlanes } from './TorsoModel'
+import { planeSection, scaleTorsoGeometry, sideSplitY, type Tuple3 } from '../../lib/seams'
 import { SiteAssembly } from './SiteAssembly'
 import { MoldTray } from './MoldTray'
 import { siteWorldPositions, useEasedPosition, useSitePoses } from './hooks'
-import { modelUrl } from './palette'
+import { COLORS, modelUrl } from './palette'
 
 const VIEWS: Record<ViewPreset, { pos: [number, number, number]; target: [number, number, number] }> = {
   iso: { pos: [4.6, 1.5, 8.1], target: [0.45, -0.18, 0] },
@@ -39,9 +40,12 @@ function CameraRig({ scale }: { scale: number }) {
     } else {
       const t = siteWorldPositions[command.site]
       if (!t) return
-      const d = (command.angle === 'oblique' ? 3.1 : 3.3) * scale
-      const [ox, oy, oz] = command.angle === 'oblique' ? [0.85, 0.3, 0.75] : [0.38, 0.16, 1]
-      c.setLookAt(t.x + d * ox, t.y + d * oy, t.z + d * oz, t.x, t.y, t.z, true)
+      const d = (command.angle === 'oblique' ? 3.1 : command.angle === 'side' ? 4.4 : 3.3) * scale
+      const [ox, oy, oz] =
+        command.angle === 'oblique' ? [0.85, 0.3, 0.75] : command.angle === 'side' ? [0.82, 0.12, 0.56] : [0.38, 0.16, 1]
+      // The side view looks a little below the stoma, where the airway runs.
+      const ty = command.angle === 'side' ? t.y - 0.35 * scale : t.y
+      c.setLookAt(t.x + d * ox, ty + d * oy, t.z + d * oz, t.x, ty, t.z, true)
     }
   }, [command, scale])
 
@@ -55,6 +59,23 @@ function CameraRig({ scale }: { scale: number }) {
       dollySpeed={0.6}
       minPolarAngle={0.15}
       maxPolarAngle={Math.PI - 0.35}
+    />
+  )
+}
+
+type PieceId = 'lower' | 'upper' | 'upperFront' | 'upperBack'
+
+function SeamLine({ points, emphasized }: { points: Tuple3[]; emphasized: boolean }) {
+  if (points.length < 2) return null
+  return (
+    <Line
+      points={points}
+      segments
+      color={COLORS.accent}
+      lineWidth={emphasized ? 3.2 : 1.8}
+      transparent
+      opacity={emphasized ? 1 : 0.75}
+      depthTest
     />
   )
 }
@@ -85,28 +106,49 @@ function ModelRoot() {
   }, [trachPanel, gtubePanel])
 
   const isDemo = !(config.torso.source === 'upload' && uploaded)
-  const torso = isDemo ? demo : uploaded!
-  const poses = useSitePoses(torso, config.placement, isDemo)
+  const source = isDemo ? demo : uploaded!
+  const { overallScale, chestDepthScale } = config.torso
+  // Torso V4 stage 1: X = overall, Y = overall × chest depth, Z = overall, about the bottom centre.
+  const torso = useMemo(
+    () => scaleTorsoGeometry(source, [overallScale, overallScale * chestDepthScale, overallScale]),
+    [source, overallScale, chestDepthScale],
+  )
+  useEffect(() => () => torso.dispose(), [torso])
 
-  const scale = displayScale(config.torso.ageRange, config.torso.customScale)
-  const s = MM * scale
+  const iface = config.insertInterface
+  const poses = useSitePoses(torso, config.placement, config.torso, iface, isDemo)
+
+  const s = MM
+  const centerZ = TORSO_FRAME.bottomZ + (TORSO_FRAME.centerZ - TORSO_FRAME.bottomZ) * overallScale
   const sites = activeSites(config)
   const fab = config.fabrication
   const cropped = fab.scope === 'cropped'
-  const split = !cropped && fab.splitTorso
-  const connectionFocus = stage === 4 && focusPart === 'connection'
+  const three = !cropped && fab.pieces === 3
+  const connectionFocus = stage === 4 && focusPart === 'connection' && iface === 'panel'
+  const seamFocus = stage === 4 && focusPart === 'seams'
+  const airwayFocus = focusPart === 'airway' && config.airway.enabled && sites.includes('trach')
   const exploded = explode || connectionFocus
-  const gap = split ? (explode ? 40 : 3) : 0
-  const upperRef = useEasedPosition<Group>(0, 0, gap)
+  const lift = !cropped && explode ? 40 : 0
+  const spread = three && explode ? 34 : 0
+  const upperRef = useEasedPosition<Group>(0, 0, lift)
+  const frontRef = useEasedPosition<Group>(0, -spread, lift)
+  const backRef = useEasedPosition<Group>(0, spread, lift)
 
-  const splitPlanes = useSplitPlanes(TORSO_FRAME.splitZ)
+  const waistZ = waistSeamZ(config)
+  const sideY = useMemo(() => sideSplitY(torso, waistZ, config.seam.sideSplitRatio), [torso, waistZ, config.seam.sideSplitRatio])
+  const piecePlanes = usePiecePlanes(waistZ, sideY)
+  const waistLine = useMemo(() => (cropped ? [] : planeSection(torso, 2, waistZ)), [torso, waistZ, cropped])
+  const sideLine = useMemo(
+    () => (three ? planeSection(torso, 1, sideY, (p) => p[2] > waistZ) : []),
+    [torso, sideY, waistZ, three],
+  )
   const trachCrop = useCropPlanes(poses.trach.panelFront.x, poses.trach.panelFront.z, poses.trach.panelFront.y, SITES.trach.cropHalf)
   const gtubeCrop = useCropPlanes(poses.gtube.panelFront.x, poses.gtube.panelFront.z, poses.gtube.panelFront.y, SITES.gtube.cropHalf)
 
   const pickable = stage === 3 && placeMode && selectedSite !== null
   const onPick = (p: Vector3) => {
     if (!selectedSite) return
-    const c = SITES[selectedSite].panelCenterXZ
+    const c = presetCenterXZ(selectedSite, config.torso)
     setSiteOffset(selectedSite, p.x - c[0], p.z - c[1])
   }
 
@@ -114,7 +156,7 @@ function ModelRoot() {
     geometry: torso,
     method: fab.method,
     xray,
-    highlighted: focusPart === 'torso',
+    highlighted: focusPart === 'torso' || seamFocus,
     pickable,
     onPick,
   }
@@ -123,18 +165,20 @@ function ModelRoot() {
     <SiteAssembly
       key={id}
       site={id}
+      iface={iface}
+      openingMm={id === 'trach' ? config.advanced.trachOpeningMm : config.advanced.gtubeOpeningMm}
       panelGeometry={panels[id]}
       panelFront={poses[id].panelFront}
       method={fab.method}
       connection={config.connection}
-      moduleSize={[config.advanced.moduleWidth, config.advanced.moduleHeight]}
-      insertDepth={config.advanced.insertDepth}
       trachSize={config.trachTube.size}
       gtubeFr={config.gtube.sizeFr}
       stomaLengthCm={config.gtube.stomaLengthCm}
       show={layers}
       exploded={exploded}
-      showMechanism={exploded || xray}
+      showMechanism={iface === 'panel' && (exploded || xray)}
+      airway={id === 'trach' ? config.airway : undefined}
+      airwayFocus={airwayFocus}
       emphasizeConnection={connectionFocus}
       highlighted={focusPart === id || (stage === 3 && selectedSite === id)}
       selected={selectedSite === id}
@@ -144,37 +188,66 @@ function ModelRoot() {
     />
   )
 
-  const inUpper = (id: SiteId) => split && poses[id].panelFront.z > TORSO_FRAME.splitZ
+  const pieceOf = (id: SiteId): PieceId => {
+    const p = poses[id].panelFront
+    if (cropped || p.z <= waistZ) return 'lower'
+    if (!three) return 'upper'
+    return p.y < sideY ? 'upperFront' : 'upperBack'
+  }
+  const sitesIn = (piece: PieceId) => sites.filter((id) => pieceOf(id) === piece).map(renderSite)
+  // While the airway is in focus, the piece holding the trach site turns semi-transparent.
+  const fadedPiece: PieceId | null = airwayFocus ? pieceOf('trach') : null
+  const fade = (piece: PieceId) => fadedPiece === piece
+  const showLines = layers.torso && !xray
 
   return (
     <>
-      <group position={[0, -TORSO_FRAME.centerZ * s, 0]} rotation-x={-Math.PI / 2} scale={s}>
-        {/* Lower (or only) section */}
+      <group position={[0, -centerZ * s, 0]} rotation-x={-Math.PI / 2} scale={s}>
+        {/* Lower torso (or the cropped test sections) */}
         <group>
-          {layers.torso && !cropped && (
-            <TorsoPiece {...torsoCommon} localPlanes={split ? splitPlanes.lower : NO_PLANES} />
-          )}
+          {layers.torso && !cropped && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.lower} faded={fade('lower')} />}
           {layers.torso && cropped && (
             <>
-              <TorsoPiece {...torsoCommon} localPlanes={trachCrop} />
+              <TorsoPiece {...torsoCommon} localPlanes={trachCrop} faded={airwayFocus} />
               {sites.includes('gtube') && <TorsoPiece {...torsoCommon} localPlanes={gtubeCrop} />}
               <TorsoPiece {...torsoCommon} localPlanes={NO_PLANES} ghost pickable={false} />
             </>
           )}
-          {sites.filter((id) => !inUpper(id)).map(renderSite)}
+          {showLines && <SeamLine points={waistLine} emphasized={seamFocus} />}
+          {sitesIn('lower')}
         </group>
 
-        {/* Upper section, offset when the torso is split */}
-        <group ref={upperRef}>
-          {layers.torso && split && <TorsoPiece {...torsoCommon} localPlanes={splitPlanes.upper} />}
-          {sites.filter(inUpper).map(renderSite)}
-        </group>
+        {/* Two-piece: one upper shell */}
+        {!cropped && !three && (
+          <group ref={upperRef}>
+            {layers.torso && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.upper} faded={fade('upper')} />}
+            {sitesIn('upper')}
+          </group>
+        )}
+
+        {/* Three-piece: upper front and upper back shells, split along both sides */}
+        {three && (
+          <>
+            <group ref={frontRef}>
+              {layers.torso && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.upperFront} faded={fade('upperFront')} />}
+              {showLines && <SeamLine points={sideLine} emphasized={seamFocus} />}
+              {sitesIn('upperFront')}
+            </group>
+            <group ref={backRef}>
+              {layers.torso && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.upperBack} />}
+              {sitesIn('upperBack')}
+            </group>
+          </>
+        )}
 
         {fab.includeMolds && layers.molds && (
           <Suspense fallback={null}>
             <MoldTray
               method={fab.method}
               gtube={sites.includes('gtube')}
+              trachSize={config.trachTube.size}
+              gtubeFr={config.gtube.sizeFr}
+              offsetX={Math.max(0, overallScale - 1) * 105}
               highlighted={stage === 4 && (focusPart === 'fabrication' || focusPart === 'molds')}
             />
           </Suspense>
@@ -182,7 +255,7 @@ function ModelRoot() {
       </group>
 
       <ContactShadows
-        position={[0, (TORSO_FRAME.bottomZ - TORSO_FRAME.centerZ) * s - 0.004, 0]}
+        position={[0, (TORSO_FRAME.bottomZ - centerZ) * s - 0.004, 0]}
         scale={9}
         blur={2.6}
         far={3.5}
@@ -190,7 +263,7 @@ function ModelRoot() {
         resolution={512}
         color="#3A2F28"
       />
-      <CameraRig scale={scale} />
+      <CameraRig scale={overallScale} />
     </>
   )
 }

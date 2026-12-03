@@ -12,17 +12,19 @@ interface TorsoPieceProps {
   xray: boolean
   highlighted: boolean
   ghost?: boolean
+  /** Semi-transparent, so parts inside (the airway) stay visible. */
+  faded?: boolean
   onPick?: (localPoint: Vector3) => void
   pickable: boolean
 }
 
 /** One rendered copy of the torso mesh, optionally clipped by planes defined in the reference frame. */
-export function TorsoPiece({ geometry, localPlanes, method, xray, highlighted, ghost, onPick, pickable }: TorsoPieceProps) {
+export function TorsoPiece({ geometry, localPlanes, method, xray, highlighted, ghost, faded, onPick, pickable }: TorsoPieceProps) {
   const ref = useRef<Mesh>(null)
   const planes = useWorldPlanes(ref, localPlanes)
   const look = torsoColor(method)
-  const transparent = xray || ghost
-  const opacity = ghost ? 0.07 : xray ? 0.22 : 1
+  const transparent = xray || ghost || faded
+  const opacity = ghost ? 0.07 : xray ? 0.22 : faded ? 0.3 : 1
 
   const onClick = (e: ThreeEvent<MouseEvent>) => {
     if (!pickable || !onPick || e.delta > 4) return
@@ -72,14 +74,21 @@ export function useCropPlanes(cx: number, cz: number, frontY: number, half: [num
   )
 }
 
-export function useSplitPlanes(splitZ: number) {
-  return useMemo(
-    () => ({
-      lower: [new Plane(new Vector3(0, 0, -1), splitZ)],
-      upper: [new Plane(new Vector3(0, 0, 1), -splitZ)],
-    }),
-    [splitZ],
-  )
+/**
+ * Clipping planes for the Torso V4 pieces, in the reference frame. three.js clips where the signed
+ * distance is negative, and a piece with several planes keeps only the region inside all of them.
+ */
+export function usePiecePlanes(waistZ: number, sideY: number) {
+  return useMemo(() => {
+    const below = new Plane(new Vector3(0, 0, -1), waistZ)
+    const above = new Plane(new Vector3(0, 0, 1), -waistZ)
+    return {
+      lower: [below],
+      upper: [above],
+      upperFront: [above, new Plane(new Vector3(0, -1, 0), sideY)],
+      upperBack: [above, new Plane(new Vector3(0, 1, 0), -sideY)],
+    }
+  }, [waistZ, sideY])
 }
 
 export const NO_PLANES: Plane[] = []

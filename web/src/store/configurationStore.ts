@@ -2,14 +2,17 @@ import { create } from 'zustand'
 import type { BufferGeometry } from 'three'
 import type {
   AdvancedSettings,
-  AgeRange,
   CameraCommand,
   Configuration,
   ConnectionType,
+  FocusAngle,
+  AirwaySettings,
   FocusPart,
   GtubeSelection,
+  InsertInterface,
   Layers,
   ReviewStatus,
+  SeamSettings,
   SiteId,
   StageId,
   TorsoSource,
@@ -17,7 +20,7 @@ import type {
   TrainingModule,
   ViewPreset,
 } from '../types/configuration'
-import { SAMPLE_PROJECTS, demoDefaults } from '../data/mockConfigurations'
+import { SAMPLE_PROJECTS, demoDefaults, migrateConfiguration } from '../data/mockConfigurations'
 import { SITES } from '../data/siteGeometry'
 import { connectionOption } from '../data/connectionOptions'
 
@@ -34,7 +37,8 @@ function readDraft(): Draft | null {
     const raw = localStorage.getItem(DRAFT_KEY)
     if (!raw) return null
     const d = JSON.parse(raw) as Draft
-    return d?.config?.schemaVersion === 1 ? d : null
+    const v = (d?.config as { schemaVersion?: number } | undefined)?.schemaVersion
+    return v === 1 || v === 2 ? { ...d, config: migrateConfiguration(d.config) } : null
   } catch {
     return null
   }
@@ -86,21 +90,23 @@ interface State {
   setPlaceMode: (v: boolean) => void
   requestView: (v: ViewPreset) => void
   zoom: (factor: number) => void
-  focusSite: (site: SiteId, angle?: 'front' | 'oblique') => void
+  focusSite: (site: SiteId, angle?: FocusAngle) => void
 
   setProjectName: (name: string) => void
   loadSample: (id: string) => void
   setTorsoSource: (s: TorsoSource) => void
   setUploadedTorso: (geometry: BufferGeometry, fileName: string) => void
-  setAgeRange: (a: AgeRange) => void
-  setCustomScale: (v: number) => void
+  setTorsoScale: (patch: Partial<Pick<Configuration['torso'], 'overallScale' | 'chestDepthScale'>>) => void
   setTraining: (t: TrainingModule) => void
   setSiteOffset: (site: SiteId, x: number, z: number) => void
   resetSite: (site: SiteId) => void
   setReviewStatus: (site: SiteId, status: ReviewStatus, reviewerRole?: string) => void
   setTrachTube: (patch: Partial<TrachTubeSelection>) => void
   setGtube: (patch: Partial<GtubeSelection>) => void
+  setInsertInterface: (i: InsertInterface) => void
   setConnection: (c: ConnectionType) => void
+  setSeam: (patch: Partial<SeamSettings>) => void
+  setAirway: (patch: Partial<AirwaySettings>) => void
   setFabrication: (patch: Partial<Configuration['fabrication']>) => void
   setAdvanced: (patch: Partial<AdvancedSettings>) => void
 
@@ -128,7 +134,7 @@ export const useStore = create<State>((set, get) => {
     stage: 1,
     selectedSite: null,
     focusPart: null,
-    layers: { torso: true, panels: true, inserts: true, devices: true, molds: true, markers: true },
+    layers: { torso: true, panels: true, inserts: true, devices: true, airway: true, molds: true, markers: true },
     xray: false,
     explode: false,
     placeMode: false,
@@ -189,9 +195,7 @@ export const useStore = create<State>((set, get) => {
       }))
     },
 
-    setAgeRange: (ageRange) =>
-      update((c) => ({ ...c, torso: { ...c.torso, ageRange } }), `Age range: ${ageRange}`),
-    setCustomScale: (customScale) => update((c) => ({ ...c, torso: { ...c.torso, customScale } })),
+    setTorsoScale: (patch) => update((c) => ({ ...c, torso: { ...c.torso, ...patch } })),
 
     setTraining: (trainingModule) => {
       update(
@@ -267,6 +271,22 @@ export const useStore = create<State>((set, get) => {
         (c) => ({ ...c, gtube: { ...c.gtube, ...patch } }),
         patch.sizeFr ? `G-tube ${patch.sizeFr} Fr` : patch.stomaLengthCm ? `Stoma length ${patch.stomaLengthCm.toFixed(1)} cm` : 'G-tube updated',
       ),
+    setInsertInterface: (insertInterface) =>
+      update(
+        (c) => ({
+          ...c,
+          insertInterface,
+          // Cropped test sections only exist for the legacy panel interface.
+          fabrication: insertInterface === 'direct' ? { ...c.fabrication, scope: 'full' } : c.fabrication,
+        }),
+        insertInterface === 'direct' ? 'Inserts seat directly in the torso (V5)' : 'Legacy removable panels (demo samples)',
+      ),
+    setSeam: (patch) => update((c) => ({ ...c, seam: { ...c.seam, ...patch } })),
+    setAirway: (patch) =>
+      update(
+        (c) => ({ ...c, airway: { ...c.airway, ...patch } }),
+        patch.enabled === undefined ? undefined : patch.enabled ? 'Transparent airway added' : 'Transparent airway removed',
+      ),
     setConnection: (connection) => update((c) => ({ ...c, connection }), `Connection: ${connectionOption(connection).label}`),
     setFabrication: (patch) => {
       const msg =
@@ -280,10 +300,10 @@ export const useStore = create<State>((set, get) => {
               ? patch.includeMolds
                 ? 'Silicone molds included'
                 : 'Silicone molds removed'
-              : patch.splitTorso !== undefined
-                ? patch.splitTorso
-                  ? 'Torso split into two sections'
-                  : 'Torso as one piece'
+              : patch.pieces !== undefined
+                ? patch.pieces === 3
+                  ? 'Three-piece torso: upper front + upper back + lower'
+                  : 'Two-piece torso: upper + lower'
                 : undefined
       update((c) => ({ ...c, fabrication: { ...c.fabrication, ...patch } }), msg)
     },
@@ -299,15 +319,7 @@ export const useStore = create<State>((set, get) => {
     restoreDraft: () => {
       const d = readDraft()
       if (!d) return false
-      const base = demoDefaults()
-      const config: Configuration = {
-        ...base,
-        ...d.config,
-        torso: { ...base.torso, ...d.config.torso },
-        placement: { ...base.placement, ...d.config.placement },
-        fabrication: { ...base.fabrication, ...d.config.fabrication },
-        advanced: { ...base.advanced, ...d.config.advanced },
-      }
+      const config = d.config
       const keepUpload = config.torso.source === 'upload' && get().uploadedGeometry !== null
       set({
         config,

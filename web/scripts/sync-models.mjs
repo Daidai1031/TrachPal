@@ -9,14 +9,27 @@ const out = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'mo
 
 const files = {
   'torso_basic.stl': 'models/torso_basic.stl',
+  // Legacy removable-panel demo samples.
   'trach_panel_v1_2.stl': 'tests/v1_model/V1.2_trach_panel.STL',
   'gtube_panel_v1_2.stl': 'tests/v1_model/V1.2_G_panel.STL',
-  'mold_trach_left.stl': 'models/mold_v4/left part_05+funnel4.0+tapered.stl',
-  'mold_trach_right.stl': 'models/mold_v4/right part_05+funnel4.0+tapered.stl',
-  'mold_funnel.stl': 'models/mold_v4/funnel 4.0.stl',
-  'mold_gtube_left.stl': 'models/mold_v4/Gtube_left part2.0.stl',
-  'mold_gtube_right.stl': 'models/mold_v4/Gtube_right part2.0.stl',
-  'mold_gtube_core.stl': 'models/mold_v4/Gtube_core2.0.stl',
+  // V5.3 external-collar molds (trach 5.0 / 6.0 halves; 4.0 / 5.0 / 6.0 core pins; G12 / G14).
+  'v53_trach_a_5.stl': 'models/mold_v5/mold_left_v5.3_5.stl',
+  'v53_trach_b_5.stl': 'models/mold_v5/mold_right_v5.3_5.stl',
+  'v53_trach_a_6.stl': 'models/mold_v5/mold_left_v5.3_6.stl',
+  'v53_trach_b_6.stl': 'models/mold_v5/mold_right_v5.3_6.stl',
+  'v5_trach_pin_4.stl': 'models/mold_v5/mold_pin_v5_4.stl',
+  'v5_trach_pin_5.stl': 'models/mold_v5/mold_pin_v5_5.stl',
+  'v5_trach_pin_6.stl': 'models/mold_v5/mold_pin_v5_6.stl',
+  'v53_trach_funnel.stl': 'models/mold_v5/funnel_v5.3.stl',
+  'v53_trach_bridge.stl': 'models/mold_v5/funnel_stand_v5.3.stl',
+  'v53_g12_a.stl': 'models/mold_v5/G12_mold_left_v5.3.stl',
+  'v53_g12_b.stl': 'models/mold_v5/G12_mold_right_v5.3.stl',
+  'v5_g12_core.stl': 'models/mold_v5/G12_mold_pin_V5.stl',
+  'v53_g14_a.stl': 'models/mold_v5/G14_mold_left_v5.3.stl',
+  'v53_g14_b.stl': 'models/mold_v5/G14_mold_right_v5.3.stl',
+  'v5_g14_core.stl': 'models/mold_v5/G14_mold_pin_V5.stl',
+  'v53_g_funnel.stl': 'models/mold_v5/G_funnel_v5.3.stl',
+  'v53_g_bridge.stl': 'models/mold_v5/G_funnel_stand_v5.3.stl',
 }
 
 mkdirSync(out, { recursive: true })

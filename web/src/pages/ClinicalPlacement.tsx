@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, Crosshair, RotateCcw, ShieldCheck } from 'lucide-react'
 import { useStore } from '../store/configurationStore'
-import { SITES } from '../data/siteGeometry'
+import { SITES, siteCenterXZ } from '../data/siteGeometry'
 import type { ReviewStatus, SiteId } from '../types/configuration'
 import { activeSites } from '../lib/readiness'
 import { Badge, Button, Group, Segmented, SliderField, StageHeading } from '../components/ui/primitives'
@@ -260,8 +260,8 @@ export function ClinicalPlacement() {
             <div className="mb-4 grid grid-cols-3 gap-px overflow-hidden rounded-md border border-line bg-line text-center">
               {(
                 [
-                  ['X', SITES[site].panelCenterXZ[0] + config.placement[site].offsetX],
-                  ['Z', SITES[site].panelCenterXZ[1] + config.placement[site].offsetZ],
+                  ['X', siteCenterXZ(site, config)[0]],
+                  ['Z', siteCenterXZ(site, config)[1]],
                   ['Region', SITES[site].region],
                 ] as const
               ).map(([k, v]) => (

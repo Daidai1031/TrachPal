@@ -15,29 +15,52 @@ import {
   Toggle,
 } from '../components/ui/primitives'
 import { InfoTip } from '../components/ui/InfoTip'
-import { ConnectionDiagram } from '../components/ui/diagrams'
-import { TrainingModulePicker } from './ModelSetup'
+import { ConnectionDiagram, InterfaceDiagram, PiecesDiagram } from '../components/ui/diagrams'
+import { TorsoSizeControls, TrainingModulePicker } from './ModelSetup'
 import {
   GTUBE_BRANDS,
-  GTUBE_FR_SIZES,
+  GTUBE_FR_RANGE,
   GTUBE_STOMA_LENGTHS_CM,
   TRACH_BRANDS,
   TRACH_DISPLAY_DIMENSIONS,
+  TRACH_PRESET_LABEL,
   TRACH_SIZES,
   gtubeBrand,
   trachBrand,
 } from '../data/tubeOptions'
 import { CONNECTION_OPTIONS, connectionOption } from '../data/connectionOptions'
+import { TORSO_FRAME, TORSO_LIMITS, hoseDropMm, siteCenterXZ, trachTipInHoseMm, waistSeamZ } from '../data/siteGeometry'
+import { moldReference } from '../components/viewer/MoldTray'
 
-type SectionId = 'modules' | 'trach' | 'gtube' | 'connection' | 'fabrication' | 'advanced'
+/** Bambu Studio estimates recorded in docs/TORSO_V4_3PIECES.md (H2S, PLA Basic, 0.20 mm, tree supports). */
+const PIECE_OPTIONS = [
+  {
+    pieces: 2 as const,
+    title: 'Two-piece',
+    description: 'Upper + lower, joined at the waist',
+    estimate: '2 plates · 450.6 g · 14h42m',
+    ghx: 'TrachPal_Torso_V4.ghx',
+  },
+  {
+    pieces: 3 as const,
+    title: 'Three-piece',
+    description: 'Upper front + upper back + lower',
+    estimate: '2–3 plates · 482.3 g · 16h45m',
+    ghx: 'TrachPal_Torso_V4_3Pieces.ghx',
+  },
+]
+
+type SectionId = 'modules' | 'trach' | 'airway' | 'gtube' | 'torso' | 'interface' | 'fabrication' | 'advanced'
 
 const FOCUS: Record<SectionId, FocusPart | null> = {
   modules: null,
   trach: 'trach',
+  airway: 'airway',
   gtube: 'gtube',
-  connection: 'connection',
+  torso: 'seams',
+  interface: 'connection',
   fabrication: 'fabrication',
-  advanced: 'trach',
+  advanced: 'seams',
 }
 
 export function KitCustomization() {
@@ -49,6 +72,9 @@ export function KitCustomization() {
   const setTrachTube = useStore((s) => s.setTrachTube)
   const setGtube = useStore((s) => s.setGtube)
   const setConnection = useStore((s) => s.setConnection)
+  const setInsertInterface = useStore((s) => s.setInsertInterface)
+  const setSeam = useStore((s) => s.setSeam)
+  const setAirway = useStore((s) => s.setAirway)
   const setFabrication = useStore((s) => s.setFabrication)
   const setAdvanced = useStore((s) => s.setAdvanced)
   const [open, setOpen] = useState<SectionId | null>('trach')
@@ -58,8 +84,9 @@ export function KitCustomization() {
     const next = open === id ? null : id
     setOpen(next)
     setFocusPart(next ? FOCUS[next] : null)
-    if (next === 'connection') focusSite('trach', 'oblique')
-    else if (open === 'connection') requestView('iso')
+    if (next === 'interface') focusSite('trach', 'oblique')
+    else if (next === 'airway') focusSite('trach', 'side')
+    else if (open === 'interface' || open === 'airway') requestView('iso')
   }
 
   const gEnabled = c.trainingModule === 'trach_gtube'
@@ -69,6 +96,15 @@ export function KitCustomization() {
   const gBrand = gtubeBrand(c.gtube.brandId)
   const gModel = gBrand.models.find((m) => m.id === c.gtube.modelId) ?? gBrand.models[0]
   const fab = c.fabrication
+  const panel = c.insertInterface === 'panel'
+  const full = fab.scope === 'full'
+  const seamZ = waistSeamZ(c)
+  const molds = moldReference(c.trachTube.size, c.gtube.sizeFr)
+  const tipInHose = trachTipInHoseMm(dims.lengthMm)
+  const airwayShort = tipInHose > c.airway.lengthMm
+  const airwayNarrow = c.airway.innerDiameterMm < dims.odMm + 1
+  const trachZ = siteCenterXZ('trach', c)[1]
+  const airwayCrossesWaist = full && trachZ - hoseDropMm(c.airway.lengthMm) < seamZ
 
   return (
     <div>
@@ -108,14 +144,14 @@ export function KitCustomization() {
             info={tModel.note}
           />
           <div>
-            <FieldLabel info="Illustrative size options. The outer diameter and length below come from the TrachPal Grasshopper preset and have not been checked against manufacturer instructions for use.">
+            <FieldLabel info="Shiley presets from the V5.3 GHX dropdown. Outer diameter and length are values entered in the definition and have not been checked against manufacturer instructions for use.">
               Size (ID, mm)
             </FieldLabel>
             <Segmented
               label="Tube size"
               value={c.trachTube.size}
               onChange={(size) => setTrachTube({ size })}
-              options={TRACH_SIZES.map((s) => ({ value: s, label: s }))}
+              options={TRACH_SIZES.map((s) => ({ value: s, label: TRACH_PRESET_LABEL[s] }))}
             />
           </div>
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line text-xs">
@@ -132,6 +168,74 @@ export function KitCustomization() {
 
         <ConfigSection
           index="C"
+          title="Transparent airway"
+          summary={
+            c.airway.enabled
+              ? `${c.airway.lengthMm} mm · ID ${c.airway.innerDiameterMm} mm${airwayShort || airwayNarrow ? ' · check fit' : ''}`
+              : 'Not included'
+          }
+          open={open === 'airway'}
+          onToggle={() => toggle('airway')}
+          badge={c.airway.enabled && (airwayShort || airwayNarrow) ? <Badge tone="warn">Check</Badge> : undefined}
+        >
+          <Toggle
+            label="Clear hose on the trach insert"
+            info="A soft transparent hose attached to the body-side (inner) face of the trach insert, so learners can see where the trach tube goes and how far it reaches. Training aid only; not an anatomical airway. While this section is open, the torso piece in front turns semi-transparent."
+            checked={c.airway.enabled}
+            onChange={(enabled) => setAirway({ enabled })}
+          />
+          {c.airway.enabled && (
+            <>
+              <SliderField
+                label="Hose length"
+                info="Measured along the hose from the inner face of the trach insert: a short run inward, a bend, then straight down. Rings on the model mark every 10 mm."
+                value={c.airway.lengthMm}
+                min={TORSO_LIMITS.airwayLengthMm.min}
+                max={TORSO_LIMITS.airwayLengthMm.max}
+                step={5}
+                unit="mm"
+                hint={`Trach tube ${TRACH_PRESET_LABEL[c.trachTube.size]} reaches ≈ ${Math.round(tipInHose)} mm into the hose (red ring) · hose ends ${Math.round(hoseDropMm(c.airway.lengthMm))} mm below the stoma`}
+                onChange={(lengthMm) => setAirway({ lengthMm })}
+              />
+              <SliderField
+                label="Inner diameter"
+                value={c.airway.innerDiameterMm}
+                min={TORSO_LIMITS.airwayInnerDiameterMm.min}
+                max={TORSO_LIMITS.airwayInnerDiameterMm.max}
+                step={0.5}
+                unit="mm"
+                format={(v) => v.toFixed(1)}
+                hint={`Trach tube OD ${dims.odMm} mm`}
+                onChange={(innerDiameterMm) => setAirway({ innerDiameterMm })}
+              />
+              {(airwayShort || airwayNarrow || airwayCrossesWaist) && (
+                <ul className="space-y-1 text-[11px] text-warn-ink">
+                  {airwayShort && (
+                    <li className="flex gap-1.5">
+                      <AlertTriangle className="mt-px size-3 shrink-0 text-warn" />
+                      The tube tip goes past the end of the hose. Lengthen it to at least {Math.ceil(tipInHose / 5) * 5 + 5} mm.
+                    </li>
+                  )}
+                  {airwayNarrow && (
+                    <li className="flex gap-1.5">
+                      <AlertTriangle className="mt-px size-3 shrink-0 text-warn" />
+                      Inner diameter leaves less than 1 mm around the tube.
+                    </li>
+                  )}
+                  {airwayCrossesWaist && (
+                    <li className="flex gap-1.5">
+                      <AlertTriangle className="mt-px size-3 shrink-0 text-warn" />
+                      The hose reaches below the waist seam; it must pass between the upper and lower torso.
+                    </li>
+                  )}
+                </ul>
+              )}
+            </>
+          )}
+        </ConfigSection>
+
+        <ConfigSection
+          index="D"
           title="G-tube configuration"
           summary={gEnabled ? `${gBrand.label} · ${c.gtube.sizeFr} Fr × ${c.gtube.stomaLengthCm.toFixed(1)} cm` : 'Not included'}
           open={open === 'gtube'}
@@ -160,18 +264,17 @@ export function KitCustomization() {
                 options={gBrand.models.map((m) => ({ value: m.id, label: m.label }))}
                 onChange={(modelId) => setGtube({ modelId })}
               />
-              <div>
-                <div className="mb-1.5 flex items-baseline justify-between">
-                  <span className="text-xs font-medium text-ink">French size</span>
-                  <span className="text-[11px] tabular-nums text-subtle">≈ {(c.gtube.sizeFr / 3).toFixed(1)} mm OD</span>
-                </div>
-                <Segmented
-                  label="French size"
-                  value={c.gtube.sizeFr}
-                  onChange={(sizeFr) => setGtube({ sizeFr })}
-                  options={GTUBE_FR_SIZES.map((s) => ({ value: s, label: `${s} Fr` }))}
-                />
-              </div>
+              <SliderField
+                label="French size"
+                info="GH G Tube Fr slider, 12–24 Fr. The repository holds V5.3 G-tube mold meshes for 12 and 14 Fr; the GHX generates the others."
+                value={c.gtube.sizeFr}
+                min={GTUBE_FR_RANGE.min}
+                max={GTUBE_FR_RANGE.max}
+                step={GTUBE_FR_RANGE.step}
+                unit="Fr"
+                hint={`≈ ${(c.gtube.sizeFr / 3).toFixed(1)} mm OD`}
+                onChange={(sizeFr) => setGtube({ sizeFr })}
+              />
               <div>
                 <FieldLabel info="Illustrative options.">Stoma length (cm)</FieldLabel>
                 <Segmented
@@ -186,41 +289,174 @@ export function KitCustomization() {
         </ConfigSection>
 
         <ConfigSection
-          index="D"
-          title="Panel connection"
-          summary={connectionOption(c.connection).label}
-          open={open === 'connection'}
-          onToggle={() => toggle('connection')}
-          badge={<Badge tone="warn">Prototype</Badge>}
+          index="E"
+          title="Torso split & seams"
+          summary={
+            full
+              ? `${fab.pieces}-piece · waist +${c.seam.waistOffsetMm} mm${fab.pieces === 3 ? ` · side ${c.seam.sideSplitRatio.toFixed(2)}` : ''} · ${c.torso.overallScale.toFixed(2)}× / ${c.torso.chestDepthScale.toFixed(2)}`
+              : 'Cropped test sections (legacy)'
+          }
+          open={open === 'torso'}
+          onToggle={() => toggle('torso')}
         >
-          <div className="flex items-center gap-1.5 text-xs font-medium text-warn-ink">
-            <AlertTriangle className="size-3.5 text-warn" />
-            Prototype · not validated
-            <InfoTip>
-              These are experimental connection designs still under physical testing. The viewer separates the panels to
-              show where each mechanism acts.
-            </InfoTip>
+          <div>
+            <FieldLabel info="Same transform as stage 02. The red lines on the model are the seams; they follow the sliders below.">
+              Torso size
+            </FieldLabel>
+            <TorsoSizeControls />
           </div>
-          <div className="space-y-2">
-            {CONNECTION_OPTIONS.map((o) => (
-              <OptionCard
-                key={o.id}
-                name="connection"
-                title={o.label}
-                description={o.description}
-                selected={c.connection === o.id}
-                onSelect={() => setConnection(o.id)}
-                visual={<ConnectionDiagram type={o.id} active={c.connection === o.id} />}
-                aside={<Badge tone={o.statusTone === 'warn' ? 'warn' : 'outline'}>{o.status}</Badge>}
+
+          {!full ? (
+            <p className="text-xs text-muted">
+              Cropped test sections have no torso seams. Switch to a full torso under Insert interface.
+            </p>
+          ) : (
+            <>
+              <div>
+                <FieldLabel info="Torso V4 joins at the waist with four R2 FIX1 latches. The three-piece variant also splits the upper torso along both sides; assemble the upper shells first, then press onto the lower torso.">
+                  Torso pieces
+                </FieldLabel>
+                <div className="space-y-2">
+                  {PIECE_OPTIONS.map((o) => (
+                    <OptionCard
+                      key={o.pieces}
+                      name="pieces"
+                      title={o.title}
+                      description={
+                        <>
+                          {o.description}
+                          <span className="block text-[11px] text-subtle">{o.estimate}</span>
+                        </>
+                      }
+                      selected={fab.pieces === o.pieces}
+                      onSelect={() => setFabrication({ pieces: o.pieces })}
+                      visual={<PiecesDiagram pieces={o.pieces} active={fab.pieces === o.pieces} />}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <SliderField
+                label="Waist seam above G-tube opening"
+                info="GHX Seam Offset ABOVE GTUBE TOP, measured along +Z from the upper edge of the outer G-tube opening. The GHX finds that edge on the mesh; the preview approximates it as centre + radius."
+                value={c.seam.waistOffsetMm}
+                min={TORSO_LIMITS.waistOffsetMm.min}
+                max={TORSO_LIMITS.waistOffsetMm.max}
+                step={1}
+                unit="mm"
+                hint={`Seam ≈ ${Math.round(seamZ - TORSO_FRAME.bottomZ)} mm above the base`}
+                onChange={(waistOffsetMm) => setSeam({ waistOffsetMm })}
               />
-            ))}
-          </div>
+
+              {fab.pieces === 3 && (
+                <div className="space-y-2">
+                  <SliderField
+                    label="Upper side split"
+                    info="GHX Upper SIDE Split Ratio: position of the side plane across the upper torso depth, measured from the front. The trach opening must stay entirely in the front shell, and the GHX rejects planes without safe latch surfaces."
+                    value={c.seam.sideSplitRatio}
+                    min={TORSO_LIMITS.sideSplitRatio.min}
+                    max={TORSO_LIMITS.sideSplitRatio.max}
+                    step={0.01}
+                    format={(v) => v.toFixed(2)}
+                    hint={`Front shell ${Math.round(c.seam.sideSplitRatio * 100)}% · back shell ${Math.round((1 - c.seam.sideSplitRatio) * 100)}% of the depth`}
+                    onChange={(sideSplitRatio) => setSeam({ sideSplitRatio })}
+                  />
+                  {c.seam.sideSplitRatio !== TORSO_LIMITS.sideSplitRatio.default && (
+                    <div className="flex items-start gap-1.5 text-[11px] text-warn-ink">
+                      <AlertTriangle className="mt-px size-3 shrink-0 text-warn" />
+                      Only 0.50 has been geometry-checked. Other ratios need a separate run in Rhino.
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={
+                  c.seam.waistOffsetMm === TORSO_LIMITS.waistOffsetMm.default &&
+                  c.seam.sideSplitRatio === TORSO_LIMITS.sideSplitRatio.default
+                }
+                onClick={() =>
+                  setSeam({
+                    waistOffsetMm: TORSO_LIMITS.waistOffsetMm.default,
+                    sideSplitRatio: TORSO_LIMITS.sideSplitRatio.default,
+                  })
+                }
+              >
+                Reset seams to 25 mm / 0.50
+              </Button>
+            </>
+          )}
         </ConfigSection>
 
         <ConfigSection
-          index="E"
+          index="F"
+          title="Insert interface"
+          summary={panel ? `Legacy panel · ${connectionOption(c.connection).label}` : 'Direct silicone insert (V5)'}
+          open={open === 'interface'}
+          onToggle={() => toggle('interface')}
+          badge={panel ? <Badge tone="warn">Legacy</Badge> : undefined}
+        >
+          <div className="space-y-2">
+            <OptionCard
+              name="interface"
+              title="Direct insert"
+              description="Silicone inserts seat in round openings cut into the torso. Current V5 design."
+              selected={!panel}
+              onSelect={() => setInsertInterface('direct')}
+              visual={<InterfaceDiagram type="direct" active={!panel} />}
+              aside={<Badge tone="accent">Current</Badge>}
+            />
+            <OptionCard
+              name="interface"
+              title="Removable panel"
+              description="V1.2 panels with connection features. Kept as demonstration and selection samples only."
+              selected={panel}
+              onSelect={() => setInsertInterface('panel')}
+              visual={<InterfaceDiagram type="panel" active={panel} />}
+              aside={<Badge tone="outline">Legacy demo sample</Badge>}
+            />
+          </div>
+
+          {panel && (
+            <>
+              <div className="flex items-center gap-1.5 text-xs font-medium text-warn-ink">
+                <AlertTriangle className="size-3.5 text-warn" />
+                Panel connection · not validated
+                <InfoTip>
+                  Experimental connection designs from docs/PANEL_CONNECTION_TESTS.md. The viewer separates the panels to
+                  show where each mechanism acts.
+                </InfoTip>
+              </div>
+              <div className="space-y-2">
+                {CONNECTION_OPTIONS.map((o) => (
+                  <OptionCard
+                    key={o.id}
+                    name="connection"
+                    title={o.label}
+                    description={o.description}
+                    selected={c.connection === o.id}
+                    onSelect={() => setConnection(o.id)}
+                    visual={<ConnectionDiagram type={o.id} active={c.connection === o.id} />}
+                    aside={<Badge tone={o.statusTone === 'warn' ? 'warn' : 'outline'}>{o.status}</Badge>}
+                  />
+                ))}
+              </div>
+              <Toggle
+                label="Cropped test sections"
+                info="Prints only the torso around each panel, for connection fit tests."
+                checked={fab.scope === 'cropped'}
+                onChange={(v) => setFabrication({ scope: v ? 'cropped' : 'full' })}
+              />
+            </>
+          )}
+        </ConfigSection>
+
+        <ConfigSection
+          index="G"
           title="Fabrication"
-          summary={`${fab.method === 'fdm' ? 'FDM' : 'Resin'} · ${fab.scope === 'full' ? 'Full torso' : 'Cropped section'}${fab.includeMolds ? ' · molds' : ''}`}
+          summary={`${fab.method === 'fdm' ? 'FDM' : 'Resin'}${fab.includeMolds ? ' · V5.3 molds' : ''}`}
           open={open === 'fabrication'}
           onToggle={() => toggle('fabrication')}
         >
@@ -238,103 +474,66 @@ export function KitCustomization() {
               ]}
             />
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <OptionCard
-              name="scope"
-              title="Full torso"
-              description="For hand placement during care"
-              selected={fab.scope === 'full'}
-              onSelect={() => setFabrication({ scope: 'full' })}
-            />
-            <OptionCard
-              name="scope"
-              title="Cropped section"
-              description="Panel fit tests"
-              selected={fab.scope === 'cropped'}
-              onSelect={() => setFabrication({ scope: 'cropped' })}
-            />
-          </div>
           <Toggle
-            label="Include silicone molds"
-            info="Two-part insert molds with a pour funnel."
+            label="Include V5.3 silicone molds"
+            info="Per insert: two mold halves with external collar, core pin, funnel and bridge. Molds keep fixed mm and do not scale with the torso."
             checked={fab.includeMolds}
             onChange={(includeMolds) => setFabrication({ includeMolds })}
           />
+          {fab.includeMolds && (!molds.exact.trach || (gEnabled && !molds.exact.gtube)) && (
+            <p className="text-[11px] leading-relaxed text-subtle">
+              Preview shows the nearest repository mesh (trach {molds.halves}.0
+              {gEnabled ? `, G${molds.g}` : ''}). The V5.3 GHX generates the selected size.
+            </p>
+          )}
           <Toggle
-            label="Split torso"
-            info="Prints the full torso as upper and lower sections to fit the printer."
-            disabledReason="Full torso only"
-            checked={fab.splitTorso && fab.scope === 'full'}
-            disabled={fab.scope === 'cropped'}
-            onChange={(splitTorso) => setFabrication({ splitTorso })}
+            label="Engrave date and tube size"
+            info="Size and date engraving on the V5.3 mold halves."
+            checked={c.advanced.engraveStamp}
+            onChange={(engraveStamp) => setAdvanced({ engraveStamp })}
           />
         </ConfigSection>
 
         <ConfigSection
           index="+"
           title="Advanced settings"
-          summary="Module size, insert depth, clearances"
+          summary={`Openings ${c.advanced.trachOpeningMm} / ${c.advanced.gtubeOpeningMm} mm · guides ${c.advanced.latchGuides ? 'on' : 'off'}`}
           open={open === 'advanced'}
           onToggle={() => toggle('advanced')}
         >
           <div className="flex items-center gap-1 text-xs text-muted">
-            Saved to the export only
+            Torso V4 GHX inputs
             <InfoTip>
-              These values are recorded in the exported configuration. Module size rescales the trach panel preview; the
-              other values are not applied to geometry in this prototype.
+              Final mm, applied after scaling. Opening diameters come from historical R2 tests, not from tube sizes or
+              validated insert fit; check them against the cast inserts. The preview resizes the openings and inserts.
             </InfoTip>
           </div>
           <SliderField
-            label="Trach module width"
-            value={c.advanced.moduleWidth}
-            min={28}
-            max={44}
-            step={1}
+            label="Trach opening diameter"
+            value={c.advanced.trachOpeningMm}
+            min={TORSO_LIMITS.trachOpeningMm.min}
+            max={TORSO_LIMITS.trachOpeningMm.max}
+            step={0.1}
             unit="mm"
-            onChange={(moduleWidth) => setAdvanced({ moduleWidth })}
+            format={(v) => v.toFixed(1)}
+            onChange={(trachOpeningMm) => setAdvanced({ trachOpeningMm })}
           />
           <SliderField
-            label="Trach module height"
-            value={c.advanced.moduleHeight}
-            min={28}
-            max={44}
-            step={1}
+            label="G-tube opening diameter"
+            value={c.advanced.gtubeOpeningMm}
+            min={TORSO_LIMITS.gtubeOpeningMm.min}
+            max={TORSO_LIMITS.gtubeOpeningMm.max}
+            step={0.1}
             unit="mm"
-            onChange={(moduleHeight) => setAdvanced({ moduleHeight })}
-          />
-          <SliderField
-            label="Insert depth"
-            value={c.advanced.insertDepth}
-            min={6}
-            max={20}
-            step={0.5}
-            unit="mm"
-            onChange={(insertDepth) => setAdvanced({ insertDepth })}
-          />
-          <SliderField
-            label="Panel fit clearance"
-            value={c.advanced.fitClearance}
-            min={0}
-            max={0.6}
-            step={0.05}
-            unit="mm"
-            format={(v) => v.toFixed(2)}
-            onChange={(fitClearance) => setAdvanced({ fitClearance })}
-          />
-          <SliderField
-            label="Mold wall thickness"
-            value={c.advanced.moldWallThickness}
-            min={2}
-            max={6}
-            step={0.5}
-            unit="mm"
-            onChange={(moldWallThickness) => setAdvanced({ moldWallThickness })}
+            format={(v) => v.toFixed(1)}
+            hint="Also moves the waist seam, which is measured from this opening's upper edge."
+            onChange={(gtubeOpeningMm) => setAdvanced({ gtubeOpeningMm })}
           />
           <Toggle
-            label="Engrave date and tube size"
-            info="Identification stamp on molds and panels."
-            checked={c.advanced.engraveStamp}
-            onChange={(engraveStamp) => setAdvanced({ engraveStamp })}
+            label="Short latch guides"
+            info="Four waist guides (6 mm); the three-piece variant adds two side guides."
+            checked={c.advanced.latchGuides}
+            onChange={(latchGuides) => setAdvanced({ latchGuides })}
           />
         </ConfigSection>
       </div>

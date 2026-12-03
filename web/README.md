@@ -24,20 +24,20 @@ npm run preview    # serve the build locally
 | Viewer asset | Source in the repository |
 | --- | --- |
 | Demo torso | `models/torso_basic.stl` |
-| Trach panel | `tests/v1_model/V1.2_trach_panel.STL` |
-| G-tube panel | `tests/v1_model/V1.2_G_panel.STL` |
-| Mold tray | `models/mold_v4/*.stl` (trach left/right, funnel, G-tube left/right/core) |
+| Trach panel (legacy demo sample) | `tests/v1_model/V1.2_trach_panel.STL` |
+| G-tube panel (legacy demo sample) | `tests/v1_model/V1.2_G_panel.STL` |
+| Mold tray | `models/mold_v5/*v5.3*.stl` and core pins (trach 5.0 / 6.0 halves, G12 / G14, funnels, bridges); the nearest size is shown |
 
-The site coordinates come from the **Neck Center** and **G-Tube Center** points in `grasshopper/TrachPal_Full.ghx`. The tube presets (Shiley 4.0 / 4.5 / 5.0, OD 6.0 / 6.7 / 7.3 mm, length 41 / 42 / 44 mm; G-tube 12–24 Fr, default 14) come from the same file.
+The site coordinates come from the **Neck Center** and **G-Tube Center** points in `grasshopper/TrachPal_Full.ghx`. The tube presets (Shiley 4.0 / 4.5 / 5.0 PEF and 6.0 PELF, OD 6.0 / 6.7 / 7.3 / 8.5 mm, length 41 / 42 / 44 / 54 mm; G-tube 12–24 Fr, default 14) come from `TrachPal_V5_3_External_Collar_1202.ghx`. Torso scale, opening, seam and side-split limits come from `TrachPal_Torso_V4.ghx` and `TrachPal_Torso_V4_3Pieces.ghx`.
 
 ## Workflow
 
 | Stage | What you can do |
 | --- | --- |
 | 01 Create project | Name the configuration. Start from a sample kit or a blank configuration, or load a local STL. Restore a saved draft. |
-| 02 Set up model | Choose the demo torso or an uploaded STL, the age range (shown as a display scale), and the training modules. |
+| 02 Set up model | Choose the demo torso or an uploaded STL, then customize it with **Overall scale** (0.50–1.50, default 1.00) and **Chest depth** (front-to-back only, 0.50–1.20, default 0.88), as in Torso V4 stage 1. Pick the training modules. |
 | 03 Confirm placement | Select a site by clicking its marker or card. Move it with sliders, arrow keys or the nudge pad, or by clicking the torso. Reset it. Run the simulated review: Not reviewed → Pending → Confirmed (demo). Moving a site clears its review. |
-| 04 Customize kit | A: training modules · B: trach tube · C: G-tube (disabled for trach-only kits) · D: panel connection · E: fabrication · Advanced settings. Opening a category highlights its part. Opening D moves the panels out and shows the mechanism. |
+| 04 Customize kit | A: training modules · B: trach tube · C: G-tube · D: torso split & seams (torso size, **two-piece or three-piece**, waist seam 10–50 mm above the G-tube opening, upper side split 0.35–0.65) · E: insert interface (direct insert, or the legacy removable panel with its connection options and cropped test sections) · F: fabrication (V5.3 molds) · Advanced: opening diameters and latch guides. The seams are drawn as red lines on the model and follow the sliders. |
 | 05 Review & print | Summary, readiness checks, the planned export package, a real JSON download, and a simulated **Send to printer** step: choose a demo printer (FDM or resin, matching the kit), a material, which parts to print, and how many copies. Each part is checked against the printer's build volume, then a mock job goes through Preparing → Queued → Printing. |
 
 Viewer controls: drag to orbit, scroll to zoom, right-drag to pan. The toolbar has Front, Side and Back views, zoom, camera reset, Explode, X-ray, and a Visibility menu (torso, panels, inserts, tubes, mold tray, markers).
@@ -51,8 +51,8 @@ Viewer controls: drag to orbit, scroll to zoom, right-drag to pan. The toolbar h
 | JSON export of the full configuration and derived data | Connection mechanisms are schematic glyphs, not the CAD features |
 | Local STL loading and preview (stays in the browser) | Tubes and inserts are simple shapes; their dimensions are unverified presets |
 | Display of the repository's torso, panel and mold meshes | Moving a site translates the existing panel mesh along the torso surface; nothing is regenerated |
-| | Age range is a uniform display scale |
-| | Cropped section and split torso are clipping-plane previews |
+| | Torso scale uses the GHX transform, but pieces are clipping-plane previews: no latches, guides or wall checks |
+| | The waist seam uses G-tube centre + radius; the GHX finds the actual outer opening edge |
 | | STL outputs are listed as planned files, marked "Coming soon". No fake STL downloads. |
 | | Printers, their status and queues, and print jobs are mock data. No printer is contacted and nothing is transmitted. Sending is locked until every active site is "Confirmed (demo)". |
 

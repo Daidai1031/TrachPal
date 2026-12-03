@@ -1,7 +1,7 @@
 import type { Configuration } from '../types/configuration'
-import { TRACH_DISPLAY_DIMENSIONS, gtubeLabel, trachLabel } from '../data/tubeOptions'
+import { TRACH_DISPLAY_DIMENSIONS, TRACH_PRESET_LABEL, gtubeLabel, trachLabel } from '../data/tubeOptions'
 import { connectionOption } from '../data/connectionOptions'
-import { SITES, displayScale } from '../data/siteGeometry'
+import { SITES, siteCenterXZ, torsoScale, torsoSizeMm, waistSeamZ } from '../data/siteGeometry'
 import { activeSites, getReadiness, plannedOutputs, slugify } from './readiness'
 
 export function buildExport(c: Configuration, uploadAvailable: boolean) {
@@ -15,13 +15,39 @@ export function buildExport(c: Configuration, uploadAvailable: boolean) {
       'No CAD or STL geometry was generated. Not a medical device.',
     configuration: c,
     derived: {
-      displayScale: displayScale(c.torso.ageRange, c.torso.customScale),
+      torso: {
+        scaleXYZ: torsoScale(c.torso),
+        approxSizeMm: c.torso.source === 'demo' ? torsoSizeMm(c.torso).map((v) => Math.round(v)) : null,
+        anchor: 'bounding-box bottom centre (as Torso V4 stage 1)',
+        pieces: c.fabrication.scope === 'full' ? c.fabrication.pieces : null,
+        ghx: c.fabrication.pieces === 3 ? 'grasshopper/TrachPal_Torso_V4_3Pieces.ghx' : 'grasshopper/TrachPal_Torso_V4.ghx',
+        ghxInputs: {
+          'Overall Scale': c.torso.overallScale,
+          'Chest Depth Scale': c.torso.chestDepthScale,
+          'Trach Opening DIAMETER': c.advanced.trachOpeningMm,
+          'G-tube Opening DIAMETER': c.advanced.gtubeOpeningMm,
+          'Seam Offset ABOVE GTUBE TOP': c.seam.waistOffsetMm,
+          ...(c.fabrication.pieces === 3 ? { 'Upper SIDE Split Ratio': c.seam.sideSplitRatio } : {}),
+          Guides: c.advanced.latchGuides,
+        },
+        approxWaistSeamZmm: Math.round(waistSeamZ(c) * 10) / 10,
+      },
       trachTube: {
         label: trachLabel(c.trachTube),
-        displayDimensions: { ...TRACH_DISPLAY_DIMENSIONS[c.trachTube.size], source: 'TrachPal_Full.ghx preset (unverified)' },
+        ghxPreset: `Shiley ${TRACH_PRESET_LABEL[c.trachTube.size]}`,
+        displayDimensions: { ...TRACH_DISPLAY_DIMENSIONS[c.trachTube.size], source: 'TrachPal_V5_3_External_Collar_1202.ghx preset (unverified)' },
       },
+      airway: c.airway.enabled
+        ? {
+            lengthAlongHoseMm: c.airway.lengthMm,
+            startsAt: 'inner (body-side) face of the trach insert',
+            innerDiameterMm: c.airway.innerDiameterMm,
+            note: 'Soft transparent hose; training aid, not anatomical.',
+          }
+        : null,
       gtube: c.trainingModule === 'trach_gtube' ? { label: gtubeLabel(c.gtube) } : null,
-      connection: connectionOption(c.connection),
+      insertInterface: c.insertInterface === 'direct' ? 'Direct silicone insert (V5)' : 'Legacy removable panel (demo sample)',
+      connection: c.insertInterface === 'panel' ? connectionOption(c.connection) : null,
       sites: sites.map((id) => {
         const s = SITES[id]
         const p = c.placement[id]
@@ -29,6 +55,7 @@ export function buildExport(c: Configuration, uploadAvailable: boolean) {
           id,
           referenceFrame: 'models/torso_basic.stl (mm, Z up, front = -Y)',
           presetCenterMm: s.anchor,
+          customizedCenterXZmm: siteCenterXZ(id, c).map((v) => Math.round(v * 10) / 10),
           offsetMm: { x: p.offsetX, z: p.offsetZ },
           reviewStatus: p.status,
           reviewStatusIsSimulated: true,

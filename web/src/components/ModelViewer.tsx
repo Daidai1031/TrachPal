@@ -5,8 +5,7 @@ import { Scene, INITIAL_CAMERA } from './viewer/Scene'
 import { ModelControls } from './ModelControls'
 import { useStore } from '../store/configurationStore'
 import { connectionOption } from '../data/connectionOptions'
-import { displayScale } from '../data/siteGeometry'
-import { TRACH_DISPLAY_DIMENSIONS } from '../data/tubeOptions'
+import { TRACH_DISPLAY_DIMENSIONS, TRACH_PRESET_LABEL } from '../data/tubeOptions'
 import { COLORS } from './viewer/palette'
 import { MousePointerClick } from 'lucide-react'
 
@@ -46,12 +45,17 @@ function ConfigChips() {
   return (
     <div className="pointer-events-none absolute left-4 top-4 flex max-w-[60%] flex-wrap gap-1.5">
       <Chip label="Module" value={g ? 'Trach + G-tube' : 'Trach only'} />
-      <Chip label="Trach" value={`${c.trachTube.size} · OD ${TRACH_DISPLAY_DIMENSIONS[c.trachTube.size].odMm} mm`} />
+      <Chip label="Trach" value={`${TRACH_PRESET_LABEL[c.trachTube.size]} · OD ${TRACH_DISPLAY_DIMENSIONS[c.trachTube.size].odMm} mm`} />
       {g && <Chip label="G-tube" value={`${c.gtube.sizeFr} Fr × ${c.gtube.stomaLengthCm.toFixed(1)} cm`} />}
-      <Chip label="Connection" value={conn.label.replace(' (experimental)', '')} tone={conn.statusTone} />
+      <Chip label="Torso" value={`${c.torso.overallScale.toFixed(2)}× · depth ${c.torso.chestDepthScale.toFixed(2)}`} />
+      {c.insertInterface === 'panel' ? (
+        <Chip label="Panel" value={conn.label.replace(' (experimental)', '')} tone="warn" />
+      ) : (
+        <Chip label="Insert" value="Direct (V5)" />
+      )}
       <Chip
         label="Build"
-        value={`${c.fabrication.method === 'fdm' ? 'FDM' : 'Resin'} · ${c.fabrication.scope === 'full' ? (c.fabrication.splitTorso ? 'Full, split' : 'Full') : 'Cropped'}`}
+        value={`${c.fabrication.method === 'fdm' ? 'FDM' : 'Resin'} · ${c.fabrication.scope === 'full' ? `${c.fabrication.pieces}-piece` : 'Cropped'}`}
       />
     </div>
   )
@@ -100,7 +104,6 @@ export function ModelViewer() {
   const c = useStore((s) => s.config)
   const hasUpload = useStore((s) => s.uploadedGeometry !== null)
   const uploadMissing = c.torso.source === 'upload' && !hasUpload
-  const scale = displayScale(c.torso.ageRange, c.torso.customScale)
 
   return (
     <section className="relative h-full min-h-[420px] w-full overflow-hidden bg-viewer" aria-label="3D model viewer">
@@ -132,7 +135,8 @@ export function ModelViewer() {
         Illustrative geometry. Not anatomically accurate and not a medical device.
       </div>
       <div className="pointer-events-none absolute bottom-4 right-4 text-right text-[11px] tabular-nums text-subtle">
-        {c.torso.source === 'demo' ? 'torso_basic.stl' : (c.torso.uploadFileName ?? 'Local STL')} · {scale.toFixed(2)}× · mm
+        {c.torso.source === 'demo' ? 'torso_basic.stl' : (c.torso.uploadFileName ?? 'Local STL')} · {c.torso.overallScale.toFixed(2)}× · depth{' '}
+        {c.torso.chestDepthScale.toFixed(2)} · mm
       </div>
 
       <ModelControls />

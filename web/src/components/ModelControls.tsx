@@ -32,9 +32,10 @@ function IconButton({
 
 const LAYER_LABELS: { key: keyof Layers; label: string }[] = [
   { key: 'torso', label: 'Torso' },
-  { key: 'panels', label: 'Panels' },
+  { key: 'panels', label: 'Panels (legacy)' },
   { key: 'inserts', label: 'Silicone inserts' },
   { key: 'devices', label: 'Tubes (illustrative)' },
+  { key: 'airway', label: 'Clear hose (airway)' },
   { key: 'molds', label: 'Mold tray' },
   { key: 'markers', label: 'Site markers' },
 ]
@@ -132,7 +133,7 @@ export function ModelControls() {
         <RotateCcw className="size-4" />
       </IconButton>
       <div className="mx-1 h-5 w-px bg-line" />
-      <IconButton label="Explode panels" active={explode} onClick={() => setExplode(!explode)}>
+      <IconButton label="Explode parts" active={explode} onClick={() => setExplode(!explode)}>
         <SeparatorHorizontal className="size-4" />
       </IconButton>
       <IconButton label="X-ray torso" active={xray} onClick={() => setXray(!xray)}>
