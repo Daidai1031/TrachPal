@@ -334,7 +334,7 @@
                         <item name="Max" type_name="gh_double" type_code="6">1.2</item>
                         <item name="Min" type_name="gh_double" type_code="6">0.5</item>
                         <item name="SnapCount" type_name="gh_int32" type_code="3">0</item>
-                        <item name="Value" type_name="gh_double" type_code="6">0.78</item>
+                        <item name="Value" type_name="gh_double" type_code="6">0.88</item>
                       </items>
                     </chunk>
                   </chunks>
