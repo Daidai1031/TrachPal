@@ -5,6 +5,8 @@ import { getReadiness, plannedOutputs, type CheckState } from '../lib/readiness'
 import { buildExport, downloadConfigurationJson } from '../lib/exportJson'
 import { ConfigurationSummary } from '../components/ConfigurationSummary'
 import { PrintDispatch } from '../components/PrintDispatch'
+import { DEMO_PACKAGES } from '../data/demoLibrary'
+import { modelUrl } from '../components/viewer/palette'
 import { Badge, Button, Group, StageHeading } from '../components/ui/primitives'
 import { InfoTip } from '../components/ui/InfoTip'
 
@@ -23,8 +25,8 @@ export function ReviewExport() {
   return (
     <div>
       <StageHeading eyebrow="Stage 05" title="Review & print">
-        Check the configuration, download it as JSON, then send the parts to a printer. Printing is simulated, and CAD/STL
-        generation is not part of this prototype.
+        Check the configuration, download it as JSON, or take a pre-generated demo STL. Printing is simulated, and STL files
+        are not generated from your settings in this prototype.
       </StageHeading>
 
       <div
@@ -106,6 +108,42 @@ export function ReviewExport() {
             {json}
           </pre>
         )}
+      </Group>
+
+      <Group
+        title="Demo downloads"
+        info="Real STL files exported earlier from the repository's GHX definitions at fixed settings. They are not regenerated from your configuration. Sets marked 'Matches' were made with the same values as your current selection. A four-piece set is not available yet."
+        aside={<Badge tone="warn">Pre-generated</Badge>}>
+        <ul className="space-y-2">
+          {[...DEMO_PACKAGES]
+            .sort((a, b) => Number(b.matches?.(config) ?? false) - Number(a.matches?.(config) ?? false))
+            .map((pkg) => {
+              const match = pkg.matches?.(config) ?? false
+              return (
+                <li key={pkg.id} className={`rounded-lg border p-3 ${match ? 'border-accent/40 bg-accent-soft' : 'border-line'}`}>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="text-[12.5px] font-medium text-ink">{pkg.title}</div>
+                      <div className="text-[11px] text-subtle">{pkg.detail}</div>
+                    </div>
+                    {match && <Badge tone="accent">Matches</Badge>}
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {pkg.files.map((f) => (
+                      <a
+                        key={f.name}
+                        href={modelUrl(f.src)}
+                        download={f.name}
+                        className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-white px-2.5 text-xs font-medium text-ink transition-colors hover:border-line-strong">
+                        <Download className="size-3" />
+                        {f.label}
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              )
+            })}
+        </ul>
       </Group>
 
       <PrintDispatch outputs={outputs} ready={readiness.ready} />
