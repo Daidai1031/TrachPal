@@ -124,13 +124,14 @@ function ModelRoot() {
   const fab = config.fabrication
   const cropped = fab.scope === 'cropped'
   // Three-piece splits the upper torso front/back; four-piece splits the lower torso the same way.
+  const one = !cropped && fab.pieces === 1
   const three = !cropped && fab.pieces >= 3
   const four = !cropped && fab.pieces === 4
   const connectionFocus = stage === 4 && focusPart === 'connection' && iface === 'panel'
   const seamFocus = stage === 4 && focusPart === 'seams'
   const airwayFocus = focusPart === 'airway' && config.airway.enabled && sites.includes('trach')
   const exploded = explode || connectionFocus
-  const lift = !cropped && explode ? 40 : 0
+  const lift = !cropped && !one && explode ? 40 : 0
   const spread = three && explode ? 34 : 0
   const upperRef = useEasedPosition<Group>(0, 0, lift)
   const frontRef = useEasedPosition<Group>(0, -spread, lift)
@@ -141,7 +142,7 @@ function ModelRoot() {
   const waistZ = waistSeamZ(config)
   const sideY = useMemo(() => sideSplitY(torso, waistZ, config.seam.sideSplitRatio), [torso, waistZ, config.seam.sideSplitRatio])
   const piecePlanes = usePiecePlanes(waistZ, sideY)
-  const waistLine = useMemo(() => (cropped ? [] : planeSection(torso, 2, waistZ)), [torso, waistZ, cropped])
+  const waistLine = useMemo(() => (cropped || one ? [] : planeSection(torso, 2, waistZ)), [torso, waistZ, cropped, one])
   // Four-piece: contour-balanced side seams from the packaging GHX instead of the flat three-piece plane.
   const trachSurface = poses.trach.surface ?? poses.trach.panelFront
   const profiles = useMemo(
@@ -217,7 +218,7 @@ function ModelRoot() {
   const pieceOf = (id: SiteId): PieceId => {
     const p = poses[id].panelFront
     if (!cropped && p.z <= waistZ && four) return p.y < sideAt(p.z) ? 'lowerFront' : 'lowerBack'
-    if (cropped || p.z <= waistZ) return 'lower'
+    if (cropped || one || p.z <= waistZ) return 'lower'
     if (!three) return 'upper'
     return p.y < sideAt(p.z) ? 'upperFront' : 'upperBack'
   }
@@ -238,7 +239,8 @@ function ModelRoot() {
       <group position={[0, -centerZ * s, 0]} rotation-x={-Math.PI / 2} scale={s}>
         {/* Lower torso (or the cropped test sections) */}
         <group>
-          {layers.torso && !cropped && !four && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.lower} faded={fade('lower')} />}
+          {layers.torso && one && <TorsoPiece {...torsoCommon} localPlanes={NO_PLANES} faded={fade('lower')} />}
+          {layers.torso && !cropped && !one && !four && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.lower} faded={fade('lower')} />}
           {layers.torso && cropped && (
             <>
               <TorsoPiece {...torsoCommon} localPlanes={trachCrop} faded={airwayFocus} />
@@ -262,8 +264,8 @@ function ModelRoot() {
           </>
         )}
 
-        {/* Two-piece: one upper shell */}
-        {!cropped && !three && (
+        {/* Two-piece: one upper shell (none for the one-piece torso) */}
+        {!cropped && !one && !three && (
           <group ref={upperRef}>
             {layers.torso && <TorsoPiece {...torsoCommon} localPlanes={piecePlanes.upper} faded={fade('upper')} />}
           </group>

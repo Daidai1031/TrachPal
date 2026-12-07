@@ -32,7 +32,7 @@ export function demoDefaults(): Configuration {
     gtube: { brandId: 'mic_key', modelId: 'low_profile_balloon', sizeFr: 14, stomaLengthCm: 1.5 },
     insertInterface: 'direct',
     connection: 'magnetic_pins',
-    fabrication: { method: 'fdm', scope: 'full', includeMolds: true, pieces: 3 },
+    fabrication: { method: 'fdm', scope: 'full', includeMolds: true, pieces: 1 },
     seam: {
       waistOffsetMm: TORSO_LIMITS.waistOffsetMm.default,
       sideSplitRatio: TORSO_LIMITS.sideSplitRatio.default,
@@ -64,7 +64,7 @@ export function migrateConfiguration(input: unknown): Configuration {
       method: fab.method ?? base.fabrication.method,
       scope: fab.scope ?? base.fabrication.scope,
       includeMolds: fab.includeMolds ?? base.fabrication.includeMolds,
-      pieces: fab.pieces === 2 || fab.pieces === 3 || fab.pieces === 4 ? fab.pieces : v1 ? 2 : base.fabrication.pieces,
+      pieces: fab.pieces === 1 || fab.pieces === 2 || fab.pieces === 3 || fab.pieces === 4 ? fab.pieces : v1 ? 2 : base.fabrication.pieces,
     },
     seam: { ...base.seam, ...raw.seam },
     airway: { ...base.airway, ...raw.airway },
@@ -87,7 +87,7 @@ export const SAMPLE_PROJECTS: SampleProject[] = [
   {
     id: 'demo-full-kit',
     title: 'V5 kit: trach + G-tube',
-    summary: 'Three-piece torso · direct inserts · V5.3 molds · FDM',
+    summary: 'One-piece torso · direct inserts · V5.3 molds · FDM',
     build: () => ({ ...demoDefaults(), projectName: 'V5 kit: trach + G-tube', sampleId: 'demo-full-kit' }),
   },
   {

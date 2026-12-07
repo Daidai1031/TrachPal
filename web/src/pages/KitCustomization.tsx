@@ -35,6 +35,13 @@ import { moldReference } from '../components/viewer/MoldTray'
 /** Bambu Studio estimates recorded in docs/TORSO_V4_3PIECES.md (H2S, PLA Basic, 0.20 mm, tree supports). */
 const PIECE_OPTIONS = [
   {
+    pieces: 1 as const,
+    title: 'Full torso (one piece)',
+    description: 'Uncut torso, no seams or latches. The default until you choose a split',
+    estimate: 'Single print · scale and chest depth only',
+    ghx: 'TrachPal_Torso_Customization_V1.ghx',
+  },
+  {
     pieces: 2 as const,
     title: 'Two-piece',
     description: 'Upper + lower, joined at the waist',
@@ -300,7 +307,7 @@ export function KitCustomization() {
           title="Torso split & seams"
           summary={
             full
-              ? `${fab.pieces}-piece · waist +${c.seam.waistOffsetMm} mm${fab.pieces >= 3 ? ` · side ${c.seam.sideSplitRatio.toFixed(2)}` : ''} · ${c.torso.overallScale.toFixed(2)}× / ${c.torso.chestDepthScale.toFixed(2)}`
+              ? `${fab.pieces === 1 ? 'Full torso' : `${fab.pieces}-piece · waist +${c.seam.waistOffsetMm} mm`}${fab.pieces >= 3 ? ` · side ${c.seam.sideSplitRatio.toFixed(2)}` : ''} · ${c.torso.overallScale.toFixed(2)}× / ${c.torso.chestDepthScale.toFixed(2)}`
               : 'Cropped test sections (legacy)'
           }
           open={open === 'torso'}
@@ -343,6 +350,8 @@ export function KitCustomization() {
                 </div>
               </div>
 
+              {fab.pieces >= 2 && (
+              <>
               <SliderField
                 label="Waist seam above G-tube opening"
                 info="GHX Seam Offset ABOVE GTUBE TOP, measured along +Z from the upper edge of the outer G-tube opening. The GHX finds that edge on the mesh; the preview approximates it as centre + radius."
@@ -403,6 +412,8 @@ export function KitCustomization() {
               >
                 Reset seams to 25 mm / 0.50
               </Button>
+              </>
+              )}
             </>
           )}
         </ConfigSection>

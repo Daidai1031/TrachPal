@@ -55,7 +55,7 @@ function ConfigChips() {
       )}
       <Chip
         label="Build"
-        value={`${c.fabrication.method === 'fdm' ? 'FDM' : 'Resin'} · ${c.fabrication.scope === 'full' ? `${c.fabrication.pieces}-piece` : 'Cropped'}`}
+        value={`${c.fabrication.method === 'fdm' ? 'FDM' : 'Resin'} · ${c.fabrication.scope === 'full' ? (c.fabrication.pieces === 1 ? 'Full torso' : `${c.fabrication.pieces}-piece`) : 'Cropped'}`}
       />
     </div>
   )

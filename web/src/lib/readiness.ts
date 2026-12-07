@@ -70,9 +70,11 @@ export function getReadiness(c: Configuration, uploadAvailable: boolean) {
   if (c.fabrication.scope === 'full') {
     checks.push({
       id: 'torso-assembly',
-      label: `${['Two', 'Three', 'Four'][c.fabrication.pieces - 2]}-piece fit validated`,
+      label: c.fabrication.pieces === 1 ? 'One-piece torso (uncut)' : `${['Two', 'Three', 'Four'][c.fabrication.pieces - 2]}-piece fit validated`,
       detail:
-        c.fabrication.pieces === 4
+        c.fabrication.pieces === 1
+          ? 'Uncut torso: no seams or latches. Print orientation, supports and bed size are not yet confirmed for every scale.'
+          : c.fabrication.pieces === 4
           ? 'Packaging study only. Junction coupons are still being printed; seam snaps, assembly and the final four-piece interface are not confirmed.'
           : c.fabrication.pieces === 3
             ? 'Geometry checks passed at side ratio 0.50 only. Printing, side-seam fit and repeated disassembly are not yet confirmed.'
@@ -133,7 +135,9 @@ export function plannedOutputs(c: Configuration): PlannedOutput[] {
     const waist = waistSeamZ(c) - TORSO_FRAME.bottomZ
     const upperH = r(h - waist)
     const lowerH = r(waist)
-    if (c.fabrication.pieces === 4) {
+    if (c.fabrication.pieces === 1) {
+      out.push({ file: `${slug}_torso_full.stl`, description: 'FULL TORSO · one piece, no seams', kind: 'stl', approxSizeMm: [r(w), r(d), r(h)] })
+    } else if (c.fabrication.pieces === 4) {
       const front = c.seam.sideSplitRatio
       out.push({ file: `${slug}_torso_upper_front.stl`, description: 'FINAL 1 · upper front', kind: 'stl', approxSizeMm: [r(w), r(d * front), upperH] })
       out.push({ file: `${slug}_torso_upper_back.stl`, description: 'FINAL 2 · upper back', kind: 'stl', approxSizeMm: [r(w), r(d * (1 - front)), upperH] })

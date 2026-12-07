@@ -21,7 +21,7 @@ export function PiecesDiagram({ pieces, active }: { pieces: TorsoPieces; active:
     <svg viewBox="0 0 64 52" className="h-12 w-[60px] text-subtle" aria-hidden>
       {/* front view */}
       <path d="M12 3h8v7c6 1 9 4 10 9l1 29H1l1-29c1-5 4-8 10-9z" {...stroke} />
-      <path d="M1.6 30h29" stroke={c} strokeWidth="1.6" />
+      {pieces >= 2 && <path d="M1.6 30h29" stroke={c} strokeWidth="1.6" />}
       {pieces >= 3 && (
         <>
           {/* side view: the upper (and for four-piece, the lower) torso splits front / back */}

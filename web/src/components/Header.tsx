@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, MoreHorizontal, Pencil } from 'lucide-react'
 import { useStore } from '../store/configurationStore'
-import { Badge, Button } from './ui/primitives'
+import { Button } from './ui/primitives'
 
 function Logo() {
   return (
@@ -102,9 +102,6 @@ export function Header() {
         />
         <Pencil className="pointer-events-none absolute right-2 size-3 text-subtle opacity-0 transition-opacity group-hover:opacity-100" />
       </div>
-      <span className="hidden lg:inline-flex">
-        <Badge tone="warn">Research prototype</Badge>
-      </span>
 
       <div className="ml-auto flex items-center gap-2">
         <span className="hidden xl:inline">

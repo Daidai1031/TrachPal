@@ -54,7 +54,7 @@ export const DEMO_PACKAGES: DemoPackage[] = [
     id: 'torso-scaled',
     title: 'Torso · uncut · scale 0.90, depth 0.88',
     detail: 'Whole scaled torso only. Not split, no latches.',
-    matches: (c) => torsoIs(c, 0.9, 0.88),
+    matches: (c) => c.fabrication.scope === 'full' && c.fabrication.pieces === 1 && torsoIs(c, 0.9, 0.88),
     files: [{ src: 'torso_scale_0.9_chest0.88.stl', name: 'torso_scale0.9_depth0.88_uncut.stl', label: 'Scaled torso' }],
   },
   {

@@ -37,7 +37,9 @@ export function includedParts(c: Configuration) {
         ? 'Torso: upper front + upper back + lower front + lower back'
         : f.pieces === 3
           ? 'Torso: upper front + upper back + lower'
-          : 'Torso: upper + lower'
+          : f.pieces === 1
+            ? 'Torso: one piece (uncut)'
+            : 'Torso: upper + lower'
       : g
         ? 'Cropped test sections (2)'
         : 'Cropped test section',
@@ -108,11 +110,13 @@ export function ConfigurationSummary({ config: c }: { config: Configuration }) {
               ? 'Four-piece (Torso V4 4Pieces packaging study)'
               : c.fabrication.pieces === 3
                 ? 'Three-piece (Torso V4 3Pieces)'
-                : 'Two-piece (Torso V4)'}
+                : c.fabrication.pieces === 1
+                  ? 'One piece (uncut torso)'
+                  : 'Two-piece (Torso V4)'}
             <div className="text-muted">
-              Waist {c.seam.waistOffsetMm} mm above G-tube opening
+              {c.fabrication.pieces === 1 ? 'No seams or latches' : `Waist ${c.seam.waistOffsetMm} mm above G-tube opening`}
               {c.fabrication.pieces >= 3 && ` · side split ${c.seam.sideSplitRatio.toFixed(2)}`}
-              {` · guides ${c.advanced.latchGuides ? 'on' : 'off'}`}
+              {c.fabrication.pieces >= 2 && ` · guides ${c.advanced.latchGuides ? 'on' : 'off'}`}
             </div>
           </>
         ) : (

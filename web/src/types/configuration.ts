@@ -10,8 +10,8 @@ export type ReviewStatus = 'not_reviewed' | 'pending' | 'confirmed_demo'
 export type ConnectionType = 'magnetic_pins' | 'battery_snap' | 'push_snap' | 'slide_lock'
 /** V5: silicone inserts seat directly in torso openings. Removable panels are legacy demo samples. */
 export type InsertInterface = 'direct' | 'panel'
-/** Torso V4 (two-piece), Torso V4 3Pieces, or the Torso V4 4Pieces packaging study. */
-export type TorsoPieces = 2 | 3 | 4
+/** One-piece (uncut, Torso Customization V1), Torso V4 (two-piece), Torso V4 3Pieces, or the Torso V4 4Pieces packaging study. */
+export type TorsoPieces = 1 | 2 | 3 | 4
 export type FabMethod = 'fdm' | 'resin'
 export type FabScope = 'full' | 'cropped'
 

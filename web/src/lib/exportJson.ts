@@ -20,7 +20,7 @@ export function buildExport(c: Configuration, uploadAvailable: boolean) {
         approxSizeMm: c.torso.source === 'demo' ? torsoSizeMm(c.torso).map((v) => Math.round(v)) : null,
         anchor: 'bounding-box bottom centre (as Torso V4 stage 1)',
         pieces: c.fabrication.scope === 'full' ? c.fabrication.pieces : null,
-        ghx: `grasshopper/${{ 2: 'TrachPal_Torso_V4.ghx', 3: 'TrachPal_Torso_V4_3Pieces.ghx', 4: 'TrachPal_Torso_V4_4Pieces_Packaging.ghx' }[c.fabrication.pieces]}`,
+        ghx: `grasshopper/${{ 1: 'TrachPal_Torso_Customization_V1.ghx', 2: 'TrachPal_Torso_V4.ghx', 3: 'TrachPal_Torso_V4_3Pieces.ghx', 4: 'TrachPal_Torso_V4_4Pieces_Packaging.ghx' }[c.fabrication.pieces]}`,
         ghxInputs: {
           'Overall Scale': c.torso.overallScale,
           'Chest Depth Scale': c.torso.chestDepthScale,
